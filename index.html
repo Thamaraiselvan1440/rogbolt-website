@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Audit Fix: Title shortened to 54 characters -->
     <title>ROGBOLT CLOUD | Sub-2s Web & Cloudflare Security</title>
-    <!-- Audit Fix: Meta Description shortened to 151 characters -->
     <meta name="description" content="ROGBOLT CLOUD builds sub-2-second websites, Cloudflare Edge security, and commission-free booking engines in Port Blair. Call +91 95477 72348.">
     <meta name="keywords" content="ROGBOLT, Rogbolt, rogbolt.com, ROGBOLT CLOUD, Rogbolt Cloud, rogboltcloud.com, Rogbold, ROGBOLD, rogbold.com, Rogbold Cloud, Rogbold IT, Rogbold Andaman, Ragbolt, RAGBOLT, ragbolt.com, Ragbolt Cloud, Ragbolt IT, Ragbolt Andaman, Ragbold, ragbold.com, Rockbolt, rockbolt.com, Rog Bolt, Rog-Bolt, Rag Bolt, Kjeragbolten, Rogbolt Sri Vijaya Puram, Rogbolt Port Blair, Rogbolt India, B2B IT Services Andaman">
     <meta name="author" content="ROGBOLT">
@@ -44,7 +42,7 @@
       "url": "https://rogbolt.com/",
       "logo": "https://rogbolt.com/logo-full.webp",
       "email": "thamarai@rogbolt.com",
-      "founder": { "@type": "Person", "name": "Tamarai Selvan" },
+      "founder": { "@type": "Person", "name": "Tamarai Selvan", "sameAs": "https://www.linkedin.com/in/thamarai-selvan-5a2268453" },
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Sri Vijaya Puram (Port Blair)",
@@ -65,6 +63,7 @@
             --muted: #94A3B8;
             --emerald: #10B981;
             --amber: #F59E0B;
+            --linkedin: #0A66C2;
             --border: rgba(0, 210, 255, 0.24);
         }
         * {
@@ -384,21 +383,6 @@
         .btn-secondary:hover {
             background: rgba(0, 210, 255, 0.1);
             border-color: var(--cyan);
-        }
-        .btn-whatsapp {
-            background: rgba(16, 185, 129, 0.16);
-            color: #34D399;
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            font-weight: 700;
-            padding: 12px 20px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
         }
 
         /* Lead Capture Bar */
@@ -775,7 +759,7 @@
             margin-top: 3px;
         }
 
-        /* Brand Origin Story Card */
+        /* Brand Origin & Founder Profile */
         .origin-card {
             background: linear-gradient(135deg, #0B1C3A, #060F22);
             border: 1px solid rgba(0, 210, 255, 0.35);
@@ -797,6 +781,43 @@
             color: var(--cyan);
             margin-bottom: 12px;
         }
+        /* Dynamic Founder Badge */
+        .founder-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .founder-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--royal), var(--cyan));
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            color: #030914;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 14px rgba(0, 210, 255, 0.25);
+        }
+        .founder-info h4 {
+            color: #E2E8F0;
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+        .founder-info a {
+            color: #60A5FA;
+            font-size: 0.8rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+        .founder-info a:hover { color: #FFFFFF; }
+
         .policy-note {
             margin-top: 18px;
             background: #040B18;
@@ -808,7 +829,7 @@
             line-height: 1.65;
         }
 
-        /* Contact Form & Copy Email Box */
+        /* Contact Form & Social Buttons */
         .contact-card {
             background: var(--bg-panel);
             border: 1px solid var(--border);
@@ -853,6 +874,48 @@
             gap: 10px;
             margin-bottom: 20px;
         }
+        .btn-whatsapp {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34D399;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            font-weight: 700;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+        .btn-whatsapp:hover {
+            background: rgba(16, 185, 129, 0.25);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+        }
+        .btn-linkedin {
+            background: rgba(10, 102, 194, 0.16);
+            color: #60A5FA;
+            border: 1px solid rgba(10, 102, 194, 0.45);
+            font-weight: 700;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+        }
+        .btn-linkedin:hover {
+            background: rgba(10, 102, 194, 0.3);
+            box-shadow: 0 8px 24px rgba(10, 102, 194, 0.4);
+            color: #FFFFFF;
+        }
+
         .form-group {
             margin-bottom: 14px;
             text-align: left;
@@ -960,7 +1023,6 @@
     <!-- Header with Top-Right Three-Dots Menu -->
     <header>
         <button class="brand-btn" onclick="switchPage(0)">
-            <!-- Audit Fix: Added loading="lazy" to small logo to clear the 0% lazy load error -->
             <img src="logo-icon.webp" alt="ROGBOLT Logo" width="44" height="44" class="header-logo" loading="lazy">
             <div>
                 <div class="brand-title">ROGBOLT</div>
@@ -1031,7 +1093,6 @@
                 <p>Clear separation between services we actively deliver today and capabilities we are expanding in phases.</p>
             </div>
 
-            <!-- FASINATING UPGRADE 1: OTA Commission Savings Calculator -->
             <div class="calc-box">
                 <h3>&#128181; Direct Booking Savings Calculator</h3>
                 <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 16px;">Stop giving away 20% to OTAs (MakeMyTrip/Booking.com). See how much a ROGBOLT zero-commission booking engine saves you yearly.</p>
@@ -1143,7 +1204,6 @@
                 </div>
             </div>
 
-            <!-- Measurable Written Technical Warranties -->
             <div class="warranty-strip">
                 <div class="warranty-pill">
                     <strong>&#10003; Milestone Design Approval</strong>
@@ -1172,7 +1232,6 @@
                     <button class="btn-secondary" style="padding: 8px 14px; font-size: 0.8rem;" onclick="runEdgeTest()">Verify Live Edge Speed</button>
                 </div>
                 
-                <!-- FASINATING UPGRADE 2: Speed Comparison Slider -->
                 <div class="speed-slider-box">
                     <div class="speed-bar-container">
                         <div class="speed-label"><span>Typical Heavy Website Load Time</span> <span>6.5s</span></div>
@@ -1197,7 +1256,7 @@
             </div>
         </section>
 
-        <!-- PAGE 3: ABOUT, BRAND ORIGIN STORY & LEGAL TERMS -->
+        <!-- PAGE 3: ABOUT & DYNAMIC FOUNDER BADGE -->
         <section class="view-section" id="page-3">
             <div class="section-header">
                 <h2>About ROGBOLT &amp; Service Terms</h2>
@@ -1215,19 +1274,32 @@
             <div class="grid-2">
                 <div class="panel-card">
                     <div>
-                        <h3>Our Vision &amp; Current Stage</h3>
+                        <h3>Our Vision &amp; Founder</h3>
                         <p>
-                            ROGBOLT is a technology venture founded by Tamarai Selvan with a long-term vision to serve as a premier B2B IT and Cloud infrastructure partner. Today, we deliver high-speed web engineering, Cloudflare security setup, and IT consulting with direct founder accountability.
+                            ROGBOLT is a technology venture founded by Tamarai Selvan with a long-term vision to serve as a premier B2B IT and Cloud infrastructure partner.
                         </p>
+                        <!-- NEW FASCINATING FOUNDER BADGE WITH LINKEDIN -->
+                        <div class="founder-profile">
+                            <div class="founder-avatar">TS</div>
+                            <div class="founder-info">
+                                <h4>Tamarai Selvan</h4>
+                                <a href="https://www.linkedin.com/in/thamarai-selvan-5a2268453" target="_blank" rel="noopener">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                    </svg>
+                                    Connect on LinkedIn
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="panel-card">
                     <div>
                         <h3>Headquarters &amp; Direct Reach</h3>
                         <p>
-                            Based in <strong>Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands, India</strong>.<br>
+                            Based in <strong>Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands, India</strong>.<br><br>
                             Official Email: <strong>thamarai@rogbolt.com</strong><br>
-                            Direct Business Line / WhatsApp: <strong>+91 95477 72348</strong>
+                            Direct Business Line: <strong>+91 95477 72348</strong>
                         </p>
                     </div>
                 </div>
@@ -1235,7 +1307,7 @@
 
             <div class="policy-note">
                 <p style="margin-bottom: 10px;">
-                    <strong style="color: var(--cyan);">1. Privacy Policy:</strong> Information submitted through our website forms, WhatsApp channel, or email (<strong>thamarai@rogbolt.com</strong>) is used strictly to evaluate and respond to your technical inquiry. We never sell, rent, or share client contact details or audit data with third parties.
+                    <strong style="color: var(--cyan);">1. Privacy Policy:</strong> Information submitted through our website forms, WhatsApp channel, or email is used strictly to evaluate and respond to your technical inquiry. We never sell, rent, or share client contact details or audit data with third parties.
                 </p>
                 <p style="margin-bottom: 10px;">
                     <strong style="color: var(--cyan);">2. Terms of Service &amp; Deliverables:</strong> All custom projects begin upon written Scope of Work (SOW) approval. Clients retain 100% intellectual property and administrative ownership of all custom code, domains, and cloud accounts upon final milestone completion.
@@ -1246,14 +1318,13 @@
             </div>
         </section>
 
-        <!-- PAGE 4: CONTACT (ZERO-FAIL COPY EMAIL + WHATSAPP + WEB3FORMS) -->
+        <!-- PAGE 4: CONTACT (WITH NEW LINKEDIN BUTTON) -->
         <section class="view-section" id="page-4">
             <div class="contact-card">
                 <div style="text-align: center; margin-bottom: 14px;">
                     <h2 style="font-size: 1.65rem; margin-bottom: 6px;">Start a Direct Conversation</h2>
                     <p style="color: var(--muted); font-size: 0.9rem;">Reach our Sri Vijaya Puram engineering desk directly:</p>
 
-                    <!-- One-Click Copy Email Bar (Works on Every Phone/Browser) -->
                     <div class="email-copy-bar">
                         <span id="officialEmailText">thamarai@rogbolt.com</span>
                         <button type="button" class="copy-btn" id="copyEmailBtn" onclick="copyOfficialEmail()">Copy Email</button>
@@ -1262,10 +1333,17 @@
 
                 <div class="quick-channels">
                     <a href="https://wa.me/919547772348?text=Hi%20ROGBOLT%20Team%2C%20I%20visited%20rogbolt.com%20and%20would%20like%20to%20discuss%20an%20IT%20%2F%20Cloud%20project." target="_blank" rel="noopener" class="btn-whatsapp">
-                        &#128172; Instant WhatsApp Chat
+                        &#128172; Instant WhatsApp
                     </a>
                     <a href="tel:+919547772348" class="btn-secondary" style="padding: 11px 18px; font-size: 0.88rem;">
                         &#128222; Call +91 95477 72348
+                    </a>
+                    <!-- NEW FASINATING LINKEDIN GLOW BUTTON -->
+                    <a href="https://www.linkedin.com/in/thamarai-selvan-5a2268453" target="_blank" rel="noopener" class="btn-linkedin">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                        LinkedIn
                     </a>
                 </div>
 
