@@ -8,7 +8,7 @@
     <meta name="keywords" content="ROGBOLT, Rogbolt, rogbolt.com, ROGBOLT CLOUD, Rogbolt Cloud, Ragbolt, Kjeragbolten, Rogbolt Sri Vijaya Puram, Rogbolt Port Blair, B2B IT Services Andaman, Cloud Security India">
     <meta name="author" content="ROGBOLT">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-    <meta name="theme-color" content="#050C1B">
+    <meta name="theme-color" content="#040916">
     <link rel="canonical" href="https://rogbolt.com/">
 
     <!-- PWA App Manifest & Apple Touch Support -->
@@ -31,7 +31,7 @@
     <meta property="og:title" content="ROGBOLT CLOUD | Enterprise IT & Sub-2s Cloud Architecture">
     <meta property="og:description" content="Anchored like Kjeragbolten, Engineered like a Ragbolt. Sub-2-second web platforms, Cloudflare Edge security, and direct booking engines.">
     <meta property="og:url" content="https://rogbolt.com/">
-    <meta property="og:image" content="https://rogbolt.com/logo-full.png">
+    <meta property="og:image" content="https://rogbolt.com/logo-full.webp">
 
     <!-- Organization Structured Data -->
     <script type="application/ld+json">
@@ -39,7 +39,7 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "ROGBOLT",
-      "legalName": "ROGBOLT CLOUD PRIVATE LIMITED",
+      "legalName": "ROGBOLT CLOUD (OPC) PRIVATE LIMITED",
       "alternateName": ["Rogbolt", "ROGBOLT CLOUD", "Rogbolt Cloud", "Rogbolt IT", "Rogbolt Andaman"],
       "url": "https://rogbolt.com/",
       "logo": "https://rogbolt.com/logo-full.webp",
@@ -63,15 +63,14 @@
         :root {
             --bg-deep: #040916;
             --bg-panel: #0A152B;
-            --bg-card: rgba(12, 24, 48, 0.88);
+            --bg-card: rgba(11, 22, 44, 0.88);
             --cyan: #00D2FF;
             --royal: #0066FF;
-            --magenta: #E11D48;
             --muted: #94A3B8;
             --emerald: #10B981;
             --amber: #F59E0B;
             --linkedin: #0A66C2;
-            --border: rgba(0, 210, 255, 0.22);
+            --border: rgba(0, 210, 255, 0.24);
         }
         * {
             margin: 0;
@@ -81,7 +80,7 @@
             -webkit-tap-highlight-color: transparent;
         }
         body {
-            background: var(--bg-deep);
+            background: radial-gradient(circle at 50% 0%, #0D2247 0%, var(--bg-deep) 80%);
             color: #F8FAFC;
             min-height: 100vh;
             display: flex;
@@ -90,15 +89,27 @@
             overflow-x: hidden;
         }
 
-        /* Ambient Neural Cloud Canvas (Zero-Lag Motion Video Backdrop) */
-        #neuralCanvas {
+        /* Ambient Video Backdrop Layer */
+        .video-backdrop {
             position: fixed;
             inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .video-backdrop video {
             width: 100%;
             height: 100%;
+            object-fit: cover;
+            opacity: 0.26;
+            filter: saturate(1.2) contrast(1.1);
+        }
+        .video-overlay {
+            position: fixed;
+            inset: 0;
             z-index: -1;
             pointer-events: none;
-            background: radial-gradient(circle at 50% 0%, #0E2650 0%, #040916 78%);
+            background: radial-gradient(circle at 50% 25%, rgba(4, 9, 22, 0.55) 0%, rgba(4, 9, 22, 0.94) 85%);
         }
 
         /* Sticky Left-Edge Floating WhatsApp Icon */
@@ -123,7 +134,7 @@
             box-shadow: 0 12px 28px rgba(37, 211, 102, 0.6);
         }
 
-        /* ENTERPRISE HEADER (TCS-Style Top Bar on Desktop + Mobile 3-Dots) */
+        /* ENTERPRISE HEADER */
         header {
             padding: 13px 6%;
             display: flex;
@@ -315,7 +326,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* PAGE 0: TCS-INSPIRED ENTERPRISE HERO + IMPACT BAR */
+        /* PAGE 0: ENTERPRISE HERO */
         .hero-box {
             text-align: center;
             max-width: 880px;
@@ -347,8 +358,8 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(0, 210, 255, 0.12);
-            border: 1px solid rgba(0, 210, 255, 0.38);
+            background: rgba(0, 210, 255, 0.14);
+            border: 1px solid rgba(0, 210, 255, 0.4);
             color: var(--cyan);
             padding: 7px 16px;
             border-radius: 50px;
@@ -379,13 +390,13 @@
             -webkit-text-fill-color: transparent;
         }
         .lead {
-            color: var(--muted);
+            color: #CBD5E1;
             font-size: 1.03rem;
             line-height: 1.66;
             margin-bottom: 22px;
         }
 
-        /* TCS-Style Enterprise Metrics Strip */
+        /* Enterprise Metrics Strip */
         .metrics-ribbon {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -397,7 +408,7 @@
             border: 1px solid rgba(0, 210, 255, 0.25);
             border-radius: 14px;
             padding: 14px 12px;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(10px);
         }
         .metric-card strong {
             display: block;
@@ -436,12 +447,12 @@
             gap: 8px;
         }
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.08);
             color: #FFFFFF;
             font-weight: 700;
             padding: 13px 22px;
             border-radius: 12px;
-            border: 1px solid rgba(0, 210, 255, 0.32);
+            border: 1px solid rgba(0, 210, 255, 0.35);
             font-size: 0.93rem;
             cursor: pointer;
             text-decoration: none;
@@ -453,13 +464,14 @@
 
         /* Live Website Health Scanner */
         .lead-capture-box {
-            background: #081328;
-            border: 1px solid rgba(0, 210, 255, 0.32);
+            background: rgba(8, 19, 40, 0.92);
+            border: 1px solid rgba(0, 210, 255, 0.34);
             border-radius: 16px;
             padding: 20px;
             max-width: 620px;
             margin: 0 auto;
             box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(12px);
         }
         .lead-capture-label {
             font-size: 0.88rem;
@@ -504,7 +516,7 @@
         .scanner-result {
             display: none;
             margin-top: 16px;
-            background: rgba(3, 9, 20, 0.92);
+            background: rgba(3, 9, 20, 0.94);
             border: 1px dashed rgba(0, 210, 255, 0.4);
             border-radius: 12px;
             padding: 16px;
@@ -527,7 +539,7 @@
         .scan-metric.warn strong { color: #FB7185; }
         .scan-metric.good strong { color: var(--emerald); }
 
-        /* Section Headers & Cards */
+        /* Section Headers & Visual Industry Cards */
         .section-header {
             text-align: center;
             margin-bottom: 24px;
@@ -537,7 +549,7 @@
             margin-bottom: 8px;
         }
         .section-header p {
-            color: var(--muted);
+            color: #CBD5E1;
             max-width: 680px;
             margin: 0 auto;
             line-height: 1.6;
@@ -557,12 +569,7 @@
             content: "";
             flex: 1;
             height: 1px;
-            background: rgba(0, 210, 255, 0.2);
-        }
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 18px;
+            background: rgba(0, 210, 255, 0.25);
         }
         .grid-2 {
             display: grid;
@@ -573,35 +580,60 @@
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 22px 20px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            backdrop-filter: blur(10px);
-            transition: transform 0.2s, border-color 0.2s;
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
         .panel-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(0, 210, 255, 0.5);
+            transform: translateY(-4px);
+            border-color: rgba(0, 210, 255, 0.55);
+            box-shadow: 0 14px 32px rgba(0, 210, 255, 0.16);
         }
-        .badge-ready {
-            display: inline-block;
-            align-self: flex-start;
-            background: rgba(16, 185, 129, 0.16);
-            color: #34D399;
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 3px 10px;
+        .card-media {
+            width: 100%;
+            height: 165px;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+        }
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+            display: block;
+        }
+        .panel-card:hover .card-media img {
+            transform: scale(1.06);
+        }
+        .card-tag-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(4, 9, 22, 0.85);
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            color: var(--cyan);
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 4px 10px;
             border-radius: 50px;
-            margin-bottom: 10px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
         }
-        .panel-card h3 { color: #FFFFFF; font-size: 1.1rem; margin-bottom: 8px; }
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+        .panel-card h3 { color: #FFFFFF; font-size: 1.12rem; margin-bottom: 8px; }
         .panel-card p { color: var(--muted); font-size: 0.91rem; line-height: 1.58; margin-bottom: 12px; }
         .deliverable-box {
-            background: rgba(4, 11, 24, 0.85);
+            background: rgba(4, 11, 24, 0.88);
             border-left: 3px solid var(--cyan);
             padding: 10px 12px;
             border-radius: 0 8px 8px 0;
@@ -611,26 +643,14 @@
         }
         .deliverable-box strong { color: var(--cyan); }
 
-        /* TCS-Style Industry Transformation Cards */
-        .industry-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            background: rgba(0, 210, 255, 0.12);
-            border: 1px solid rgba(0, 210, 255, 0.3);
-            display: grid;
-            place-items: center;
-            font-size: 1.25rem;
-            margin-bottom: 12px;
-        }
-
         /* Interactive Quote Builder & OTA Calculator */
         .quote-builder-box {
-            background: linear-gradient(145deg, #0D1E3B, #061024);
+            background: linear-gradient(145deg, rgba(13, 30, 59, 0.94), rgba(6, 16, 36, 0.94));
             border: 1px solid rgba(0, 210, 255, 0.45);
             border-radius: 18px;
             padding: 22px;
-            margin: 20px 0;
+            margin: 22px 0;
+            backdrop-filter: blur(12px);
         }
         .quote-options {
             display: grid;
@@ -642,7 +662,7 @@
             display: flex;
             align-items: flex-start;
             gap: 10px;
-            background: rgba(3, 9, 20, 0.85);
+            background: rgba(3, 9, 20, 0.88);
             border: 1px solid rgba(0, 210, 255, 0.25);
             border-radius: 12px;
             padding: 12px 14px;
@@ -650,7 +670,7 @@
         }
         .quote-option.selected {
             border-color: var(--cyan);
-            background: rgba(0, 210, 255, 0.12);
+            background: rgba(0, 210, 255, 0.14);
         }
         .quote-option input[type="checkbox"] {
             margin-top: 3px;
@@ -666,7 +686,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 14px;
-            background: rgba(0, 210, 255, 0.08);
+            background: rgba(0, 210, 255, 0.1);
             border: 1px solid rgba(0, 210, 255, 0.35);
             border-radius: 14px;
             padding: 14px 18px;
@@ -674,7 +694,7 @@
         .quote-total-val { font-size: 1.45rem; font-weight: 800; color: #34D399; }
 
         .calc-box {
-            background: linear-gradient(145deg, #0A162D, #050C1B);
+            background: linear-gradient(145deg, rgba(10, 22, 45, 0.94), rgba(5, 12, 27, 0.94));
             border: 1px solid var(--cyan);
             border-radius: 16px;
             padding: 22px;
@@ -697,13 +717,50 @@
             font-size: 1rem;
         }
         .calc-result {
-            background: rgba(16, 185, 129, 0.12);
+            background: rgba(16, 185, 129, 0.14);
             border: 1px solid rgba(16, 185, 129, 0.4);
             padding: 14px;
             border-radius: 12px;
             text-align: center;
         }
         .calc-result span { display: block; font-size: 1.55rem; font-weight: 800; color: #34D399; margin-top: 4px; }
+
+        /* Global Cloud Video Showcase Banner (Page 2) */
+        .cloud-video-banner {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .cloud-video-banner video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            opacity: 0.65;
+        }
+        .cloud-video-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(4, 9, 22, 0.45), rgba(4, 9, 22, 0.88));
+            z-index: 1;
+        }
+        .cloud-banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 620px;
+        }
 
         /* Before / After Speed Slider */
         .compare-wrapper {
@@ -776,19 +833,20 @@
             margin-bottom: 20px;
         }
         .warranty-pill {
-            background: rgba(16, 185, 129, 0.08);
-            border: 1px solid rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.32);
             border-radius: 12px;
             padding: 14px;
             font-size: 0.82rem;
             color: #E2E8F0;
             line-height: 1.5;
+            backdrop-filter: blur(8px);
         }
         .warranty-pill strong { display: block; color: #34D399; font-size: 0.88rem; margin-bottom: 4px; }
 
         /* Origin, Founder & Contact */
         .origin-card {
-            background: linear-gradient(135deg, #0B1C3A, #060F22);
+            background: linear-gradient(135deg, rgba(11, 28, 58, 0.92), rgba(6, 15, 34, 0.92));
             border: 1px solid rgba(0, 210, 255, 0.35);
             border-radius: 20px;
             padding: 24px;
@@ -837,7 +895,7 @@
         }
         .policy-note {
             margin-top: 18px;
-            background: #040B18;
+            background: rgba(4, 11, 24, 0.92);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 14px;
             padding: 18px 20px;
@@ -853,6 +911,7 @@
             padding: 28px 24px;
             max-width: 620px;
             margin: 0 auto;
+            backdrop-filter: blur(12px);
         }
         .email-copy-bar {
             display: flex;
@@ -967,7 +1026,7 @@
         }
         footer a { color: var(--cyan); text-decoration: none; cursor: pointer; }
 
-        /* DESKTOP MODE ENHANCEMENTS (Preserves Mobile Unchanged) */
+        /* DESKTOP MODE ENHANCEMENTS */
         @media (min-width: 820px) {
             .menu-wrapper { display: none; }
             .dot-dock { display: none !important; }
@@ -980,8 +1039,13 @@
     </style>
 </head>
 <body>
-    <!-- Ambient Neural Cloud Motion Canvas (Video-like Enterprise Backdrop) -->
-    <canvas id="neuralCanvas"></canvas>
+    <!-- Live Ambient Circuit Video Backdrop -->
+    <div class="video-backdrop">
+        <video autoplay loop muted playsinline poster="logo-full.webp">
+            <source src="hero-processor.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-overlay"></div>
 
     <!-- Sticky Left-Edge Floating WhatsApp Icon -->
     <a href="https://wa.me/919547772348?text=Hi%20ROGBOLT%20Team%2C%20I%20visited%20rogbolt.com%20and%20would%20like%20to%20discuss%20an%20IT%20%2F%20Cloud%20solution." target="_blank" rel="noopener" class="wa-sticky-float" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
@@ -1003,7 +1067,7 @@
         <nav class="desktop-nav">
             <button class="desk-nav-item active" onclick="switchPage(0)">Overview</button>
             <button class="desk-nav-item" onclick="switchPage(1)">Industries &amp; Quote</button>
-            <button class="desk-nav-item" onclick="switchPage(2)">Proof &amp; Warranties</button>
+            <button class="desk-nav-item" onclick="switchPage(2)">Cloud Proof &amp; SLA</button>
             <button class="desk-nav-item" onclick="switchPage(3)">Leadership &amp; Terms</button>
             <button class="desk-nav-item" onclick="switchPage(4)">Contact</button>
         </nav>
@@ -1023,7 +1087,7 @@
                 <div class="dropdown-menu" id="dropdownMenu" role="menu">
                     <button class="menu-item active" onclick="switchPage(0)">Home</button>
                     <button class="menu-item" onclick="switchPage(1)">Industries &amp; Quote</button>
-                    <button class="menu-item" onclick="switchPage(2)">How We Work &amp; Proof</button>
+                    <button class="menu-item" onclick="switchPage(2)">Cloud Proof &amp; SLA</button>
                     <button class="menu-item" onclick="switchPage(3)">About &amp; Terms</button>
                     <button class="menu-item" onclick="switchPage(4)">Contact</button>
                 </div>
@@ -1044,10 +1108,9 @@
                 </div>
                 <h1>Building Greater Digital Futures Through Cloud &amp; Speed</h1>
                 <p class="lead">
-                    ROGBOLT CLOUD partners with hospitality leaders, healthcare clinics, and growing enterprises to deliver sub-2-second web platforms, Cloudflare Edge defense, and zero-commission booking architecture.
+                    ROGBOLT CLOUD partners with island resorts, hospitality leaders, and growing enterprises to engineer sub-2-second web platforms, Cloudflare Edge defense, and zero-commission booking systems.
                 </p>
 
-                <!-- TCS-Style Key Metrics Ribbon -->
                 <div class="metrics-ribbon">
                     <div class="metric-card">
                         <strong>&lt; 2.0s</strong>
@@ -1069,7 +1132,7 @@
 
                 <div class="action-row">
                     <button class="btn-primary" onclick="switchPage(1)">Explore Solutions &amp; Quote &rarr;</button>
-                    <button class="btn-secondary" onclick="switchPage(2)">Compare Performance</button>
+                    <button class="btn-secondary" onclick="switchPage(2)">Cloud Proof &amp; Warranties</button>
                 </div>
 
                 <!-- Live Website Health Scanner -->
@@ -1102,39 +1165,73 @@
             </div>
         </section>
 
-        <!-- PAGE 1: INDUSTRIES WE TRANSFORM, QUOTE BUILDER & CALCULATOR -->
+        <!-- PAGE 1: VISUAL INDUSTRIES SHOWCASE, QUOTE BUILDER & CALCULATOR -->
         <section class="view-section" id="page-1">
             <div class="section-header">
-                <h2>Industries &amp; Interactive Quote Builder</h2>
-                <p>Enterprise-grade engineering tailored for high-reliability businesses in the Andaman Islands and beyond.</p>
+                <h2>Solutions Showcase &amp; Quote Builder</h2>
+                <p>Visualizing enterprise-grade web engineering, cloud defense, and zero-commission hospitality engines.</p>
             </div>
 
-            <!-- TCS-Style Industries Grid -->
-            <div class="sub-divider">Industries We Transform</div>
-            <div class="grid-3">
+            <div class="sub-divider">Solutions &amp; Visual Architecture</div>
+            <div class="grid-2">
+                <!-- Card 1: Island Resorts (pexels-resort.webp) -->
                 <div class="panel-card">
-                    <div>
-                        <div class="industry-icon">&#127976;</div>
-                        <h3>Hospitality &amp; Island Resorts</h3>
-                        <p>Sub-2s mobile resort portals, zero-commission direct booking engines, and instant WhatsApp concierge flows.</p>
+                    <div class="card-media">
+                        <span class="card-tag-overlay">Hospitality &amp; Resorts</span>
+                        <img src="pexels-resort.webp" alt="Island Resort Direct Booking Engine" loading="lazy">
                     </div>
-                    <div class="deliverable-box"><strong>Impact:</strong> Eliminate 18–22% third-party OTA commissions.</div>
+                    <div class="card-body">
+                        <div>
+                            <h3>Zero-Commission Resort Booking</h3>
+                            <p>Ultra-fast mobile booking portals designed for island resorts and beach villas to capture direct guests without paying 20% OTA fees.</p>
+                        </div>
+                        <div class="deliverable-box"><strong>Deliverable:</strong> Direct booking flow + WhatsApp instant reservation alert.</div>
+                    </div>
                 </div>
+
+                <!-- Card 2: Tropical Hotels & Stays (pexels-hotel.webp) -->
                 <div class="panel-card">
-                    <div>
-                        <div class="industry-icon">&#127973;</div>
-                        <h3>Clinics &amp; Healthcare</h3>
-                        <p>Encrypted patient appointment portals, SSL/TLS 1.3 compliance hardening, and reliable appointment reminders.</p>
+                    <div class="card-media">
+                        <span class="card-tag-overlay">Hotels &amp; Retreats</span>
+                        <img src="pexels-hotel.webp" alt="Hotel Web Experience Optimization" loading="lazy">
                     </div>
-                    <div class="deliverable-box"><strong>Impact:</strong> Zero-downtime scheduling &amp; data privacy.</div>
+                    <div class="card-body">
+                        <div>
+                            <h3>High-Conversion Hotel Web Portals</h3>
+                            <p>Modernizing slow legacy hotel websites into crisp, gallery-rich experiences that load smoothly even on low island bandwidth.</p>
+                        </div>
+                        <div class="deliverable-box"><strong>Deliverable:</strong> WebP visual galleries + Google Maps &amp; local SEO schema.</div>
+                    </div>
                 </div>
+
+                <!-- Card 3: Sub-2s Code Engineering (pexels-code.webp) -->
                 <div class="panel-card">
-                    <div>
-                        <div class="industry-icon">&#128640;</div>
-                        <h3>SMEs &amp; Enterprise Cloud</h3>
-                        <p>Cloudflare WAF protection, DNSSEC hardening, and authenticated corporate email (SPF, DKIM, DMARC).</p>
+                    <div class="card-media">
+                        <span class="card-tag-overlay">Web Engineering</span>
+                        <img src="pexels-code.webp" alt="Sub-2s Latency Code Optimization" loading="lazy">
                     </div>
-                    <div class="deliverable-box"><strong>Impact:</strong> Block DDoS attacks &amp; prevent email spoofing.</div>
+                    <div class="card-body">
+                        <div>
+                            <h3>Sub-2-Second Latency Optimization</h3>
+                            <p>Eliminating render-blocking scripts and bloated code to achieve 100/100 Google PageSpeed scores and higher search rankings.</p>
+                        </div>
+                        <div class="deliverable-box"><strong>Deliverable:</strong> Before/after Core Web Vitals report + clean source code.</div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Enterprise Cloud & Security (pexels-cloud.webp) -->
+                <div class="panel-card">
+                    <div class="card-media">
+                        <span class="card-tag-overlay">Cloud &amp; Edge WAF</span>
+                        <img src="pexels-cloud.webp" alt="Cloudflare Edge Infrastructure" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3>Cloudflare Edge &amp; Enterprise Mail</h3>
+                            <p>Hardened DNSSEC routing, DDoS protection, TLS 1.3 encryption, and authenticated business email (SPF, DKIM, DMARC).</p>
+                        </div>
+                        <div class="deliverable-box"><strong>Deliverable:</strong> Full admin keys + 4-hour local emergency SLA in Port Blair.</div>
+                    </div>
                 </div>
             </div>
 
@@ -1201,13 +1298,26 @@
             </div>
         </section>
 
-        <!-- PAGE 2: PROOF & BEFORE/AFTER SLIDER -->
+        <!-- PAGE 2: GLOBAL CLOUD VIDEO SHOWCASE, BEFORE/AFTER SLIDER & WARRANTIES -->
         <section class="view-section" id="page-2">
             <div class="section-header">
-                <h2>Technical Proof &amp; Written Warranties</h2>
-                <p>Slide below to compare legacy heavy websites against ROGBOLT CLOUD architecture.</p>
+                <h2>Global Cloud Proof &amp; Written Warranties</h2>
+                <p>Enterprise edge delivery backed by measurable benchmarks and transparent SLAs.</p>
             </div>
 
+            <!-- Global Cloud Video Banner (hero-cloud.mp4) -->
+            <div class="cloud-video-banner">
+                <video autoplay loop muted playsinline poster="pexels-cloud.webp">
+                    <source src="hero-cloud.mp4" type="video/mp4">
+                </video>
+                <div class="cloud-banner-content">
+                    <div class="origin-badge" style="margin-bottom: 8px;">Global Edge CDN &bull; 300+ Cities</div>
+                    <h3 style="font-size: 1.35rem; color: #FFFFFF; margin-bottom: 6px;">Delivering Island Businesses to Global Travelers in Milliseconds</h3>
+                    <p style="font-size: 0.86rem; color: #E2E8F0;">Whether a guest books from Delhi, London, or Tokyo, Cloudflare Edge serves your site instantly.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Before / After Speed Slider -->
             <div class="compare-wrapper">
                 <div class="compare-img compare-before">
                     <div class="comp-title">Legacy Heavy Website</div>
@@ -1246,9 +1356,11 @@
 
             <div class="grid-2">
                 <div class="panel-card">
-                    <div>
-                        <h3>Founder &amp; Cloud Architect</h3>
-                        <p>Founded by Tamarai Selvan in Sri Vijaya Puram (Port Blair) to deliver enterprise-grade web engineering and cloud security.</p>
+                    <div class="card-body">
+                        <div>
+                            <h3>Founder &amp; Cloud Architect</h3>
+                            <p>Founded by Tamarai Selvan in Sri Vijaya Puram (Port Blair) to deliver enterprise-grade web engineering and cloud security.</p>
+                        </div>
                         <div class="founder-profile">
                             <div class="founder-avatar">TS</div>
                             <div class="founder-info">
@@ -1259,13 +1371,15 @@
                     </div>
                 </div>
                 <div class="panel-card">
-                    <div>
-                        <h3>Headquarters &amp; Direct Desk</h3>
-                        <p>
-                            <strong>Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands, India</strong><br><br>
-                            Email: <strong>thamarai@rogbolt.com</strong><br>
-                            Phone / WhatsApp: <strong>+91 95477 72348</strong>
-                        </p>
+                    <div class="card-body">
+                        <div>
+                            <h3>Headquarters &amp; Direct Desk</h3>
+                            <p>
+                                <strong>Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands, India</strong><br><br>
+                                Email: <strong>thamarai@rogbolt.com</strong><br>
+                                Phone / WhatsApp: <strong>+91 95477 72348</strong>
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1324,7 +1438,7 @@
         <button class="nav-arrow" onclick="stepPage(-1)" title="Previous">&lsaquo;</button>
         <div class="dots-wrap">
             <button class="page-dot active" onclick="switchPage(0)" aria-label="Home"></button>
-            <button class="page-dot" onclick="switchPage(1)" aria-label="Services"></button>
+            <button class="page-dot" onclick="switchPage(1)" aria-label="Solutions"></button>
             <button class="page-dot" onclick="switchPage(2)" aria-label="Proof"></button>
             <button class="page-dot" onclick="switchPage(3)" aria-label="About"></button>
             <button class="page-dot" onclick="switchPage(4)" aria-label="Contact"></button>
@@ -1340,53 +1454,6 @@
         let currentIndex = 0;
         const totalPages = 5;
         let deferredInstallPrompt = null;
-
-        // Ambient Neural Cloud Motion Backdrop (Lightweight 60fps Video-Like Mesh)
-        (function initNeuralMesh() {
-            const canvas = document.getElementById('neuralCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            let w, h, nodes = [];
-            function resize() {
-                w = canvas.width = window.innerWidth;
-                h = canvas.height = window.innerHeight;
-                const count = w < 768 ? 22 : 42;
-                nodes = Array.from({ length: count }, () => ({
-                    x: Math.random() * w,
-                    y: Math.random() * h,
-                    vx: (Math.random() - 0.5) * 0.35,
-                    vy: (Math.random() - 0.5) * 0.35
-                }));
-            }
-            window.addEventListener('resize', resize);
-            resize();
-            function draw() {
-                ctx.clearRect(0, 0, w, h);
-                for (let i = 0; i < nodes.length; i++) {
-                    const n = nodes[i];
-                    n.x += n.vx; n.y += n.vy;
-                    if (n.x < 0 || n.x > w) n.vx *= -1;
-                    if (n.y < 0 || n.y > h) n.vy *= -1;
-                    ctx.beginPath();
-                    ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(0, 210, 255, 0.45)';
-                    ctx.fill();
-                    for (let j = i + 1; j < nodes.length; j++) {
-                        const m = nodes[j];
-                        const dist = Math.hypot(n.x - m.x, n.y - m.y);
-                        if (dist < 135) {
-                            ctx.beginPath();
-                            ctx.moveTo(n.x, n.y);
-                            ctx.lineTo(m.x, m.y);
-                            ctx.strokeStyle = `rgba(0, 210, 255, ${0.14 * (1 - dist / 135)})`;
-                            ctx.stroke();
-                        }
-                    }
-                }
-                requestAnimationFrame(draw);
-            }
-            draw();
-        })();
 
         // PWA Install Handling
         if ('serviceWorker' in navigator) {
@@ -1479,7 +1546,7 @@
             });
             document.getElementById('quoteTotalDisplay').textContent = '₹ ' + total.toLocaleString('en-IN');
         }
-        function sendBuiltQuote) {
+        function sendBuiltQuote() {
             let total = 0, items = [];
             document.querySelectorAll('.quote-option input[type="checkbox"]:checked').forEach(cb => {
                 items.push('• ' + cb.getAttribute('data-name'));
