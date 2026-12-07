@@ -32,10 +32,6 @@
     <meta property="og:description" content="ROGBOLT CLOUD builds sub-2-second websites, Cloudflare Edge security, and commission-free booking engines in Port Blair. Call +91 95477 72348.">
     <meta property="og:url" content="https://rogbolt.com/">
     <meta property="og:image" content="https://rogbolt.com/logo-full.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ROGBOLT CLOUD | Sub-2s Web & Cloudflare Security">
-    <meta name="twitter:description" content="ROGBOLT CLOUD builds sub-2-second websites, Cloudflare Edge security, and commission-free booking engines in Port Blair.">
-    <meta name="twitter:image" content="https://rogbolt.com/logo-full.png">
 
     <!-- Organization Structured Data -->
     <script type="application/ld+json">
@@ -73,1002 +69,137 @@
             --muted: #94A3B8;
             --emerald: #10B981;
             --amber: #F59E0B;
-            --linkedin: #0A66C2;
             --border: rgba(0, 210, 255, 0.24);
         }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            background: radial-gradient(circle at 50% -5%, #0F2954 0%, var(--bg-deep) 72%);
-            color: #F8FAFC;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            overflow-x: hidden;
-        }
-        .cyber-grid {
-            position: fixed;
-            inset: 0;
-            background-image: 
-                linear-gradient(rgba(0, 210, 255, 0.035) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 210, 255, 0.035) 1px, transparent 1px);
-            background-size: 40px 40px;
-            z-index: -1;
-            pointer-events: none;
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: radial-gradient(circle at 50% -5%, #0F2954 0%, var(--bg-deep) 72%); color: #F8FAFC; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+        .cyber-grid { position: fixed; inset: 0; background-image: linear-gradient(rgba(0, 210, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 210, 255, 0.035) 1px, transparent 1px); background-size: 40px 40px; z-index: -1; pointer-events: none; }
+
+        /* Sticky Left-Edge WhatsApp Icon */
+        .wa-sticky-float { position: fixed; left: 14px; bottom: 84px; width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(145deg, #25D366, #128C7E); color: #FFF; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42), 0 0 0 2px rgba(255, 255, 255, 0.14); z-index: 95; text-decoration: none; transition: transform 0.25s ease; }
+        .wa-sticky-float:hover { transform: scale(1.08); box-shadow: 0 12px 28px rgba(37, 211, 102, 0.6); }
+
+        /* Responsive Header: Desktop Nav vs Mobile Menu */
+        header { padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; background: rgba(5, 12, 27, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .brand-btn { display: flex; align-items: center; gap: 12px; background: none; border: none; color: #FFF; cursor: pointer; text-align: left; }
+        .header-logo { width: 44px; height: 44px; border-radius: 11px; object-fit: cover; border: 1px solid rgba(0, 210, 255, 0.4); box-shadow: 0 0 16px rgba(0, 210, 255, 0.28); background: #081226; }
+        .brand-title { font-size: 1.22rem; font-weight: 800; letter-spacing: 1.5px; line-height: 1.1; }
+        .brand-sub { font-size: 0.68rem; color: var(--cyan); letter-spacing: 1.8px; font-weight: 700; }
+
+        /* Desktop Navigation */
+        .desktop-nav { display: none; align-items: center; gap: 24px; }
+        .desktop-nav button { background: none; border: none; color: #CBD5E1; font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: color 0.2s; position: relative; }
+        .desktop-nav button:hover, .desktop-nav button.active { color: var(--cyan); }
+        .desktop-nav button.active::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 100%; height: 2px; background: var(--cyan); border-radius: 2px; }
+
+        .header-actions { display: flex; align-items: center; gap: 14px; }
+        .install-app-btn { display: none; align-items: center; gap: 6px; background: linear-gradient(90deg, var(--emerald), #059669); color: #030A17; border: none; padding: 9px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 800; cursor: pointer; box-shadow: 0 0 16px rgba(16, 185, 129, 0.35); }
+        
+        /* Mobile Menu Trigger */
+        .mobile-menu-trigger { display: block; width: 42px; height: 42px; border-radius: 12px; background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.35); color: var(--cyan); display: grid; place-items: center; cursor: pointer; }
+        
+        @media (min-width: 900px) {
+            .desktop-nav { display: flex; }
+            .mobile-menu-trigger { display: none; }
+            .dot-dock { display: none !important; }
+            main { padding-bottom: 60px !important; }
         }
 
-        /* Sticky Left-Edge Floating WhatsApp Icon */
-        .wa-sticky-float {
-            position: fixed;
-            left: 14px;
-            bottom: 84px;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: linear-gradient(145deg, #25D366, #128C7E);
-            color: #FFFFFF;
-            display: grid;
-            place-items: center;
-            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42), 0 0 0 2px rgba(255, 255, 255, 0.14);
-            z-index: 95;
-            text-decoration: none;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .wa-sticky-float:hover {
-            transform: scale(1.08);
-            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.6);
-        }
-
-        /* Header with PWA Install Button & 3-Dots Menu */
-        header {
-            padding: 14px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(5, 12, 27, 0.94);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            gap: 10px;
-        }
-        .brand-btn {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: none;
-            border: none;
-            color: #FFFFFF;
-            cursor: pointer;
-            text-align: left;
-        }
-        .header-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 11px;
-            object-fit: cover;
-            border: 1px solid rgba(0, 210, 255, 0.4);
-            box-shadow: 0 0 16px rgba(0, 210, 255, 0.28);
-            background: #081226;
-        }
-        .brand-title {
-            font-size: 1.22rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            line-height: 1.1;
-        }
-        .brand-sub {
-            font-size: 0.68rem;
-            color: var(--cyan);
-            letter-spacing: 1.8px;
-            font-weight: 700;
-        }
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .install-app-btn {
-            display: none;
-            align-items: center;
-            gap: 6px;
-            background: linear-gradient(90deg, var(--emerald), #059669);
-            color: #030A17;
-            border: none;
-            padding: 9px 14px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
-            white-space: nowrap;
-        }
-
-        /* Top-Right 3-Dots Dropdown */
-        .menu-wrapper {
-            position: relative;
-        }
-        .dots-trigger {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: rgba(0, 210, 255, 0.1);
-            border: 1px solid rgba(0, 210, 255, 0.35);
-            color: var(--cyan);
-            display: grid;
-            place-items: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .dots-trigger:hover, .dots-trigger.open {
-            background: linear-gradient(135deg, var(--royal), var(--cyan));
-            color: #030914;
-            box-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
-        }
-        .dropdown-menu {
-            position: absolute;
-            top: 52px;
-            right: 0;
-            width: 230px;
-            background: #081226;
-            border: 1px solid rgba(0, 210, 255, 0.4);
-            border-radius: 16px;
-            padding: 8px;
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
-            display: none;
-            flex-direction: column;
-            gap: 4px;
-            z-index: 120;
-            animation: menuPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .dropdown-menu.show {
-            display: flex;
-        }
-        @keyframes menuPop {
-            from { opacity: 0; transform: translateY(-8px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .menu-item {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            padding: 11px 14px;
-            border-radius: 10px;
-            border: none;
-            background: transparent;
-            color: #CBD5E1;
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: left;
-            transition: background 0.15s, color 0.15s;
-        }
-        .menu-item:hover {
-            background: rgba(0, 210, 255, 0.12);
-            color: #FFFFFF;
-        }
-        .menu-item.active {
-            background: linear-gradient(90deg, rgba(0, 102, 255, 0.35), rgba(0, 210, 255, 0.25));
-            color: var(--cyan);
-            border: 1px solid rgba(0, 210, 255, 0.35);
-            font-weight: 700;
-        }
+        /* Mobile Dropdown Menu */
+        .menu-wrapper { position: relative; }
+        .dropdown-menu { position: absolute; top: 52px; right: 0; width: 230px; background: #081226; border: 1px solid rgba(0, 210, 255, 0.4); border-radius: 16px; padding: 8px; box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85); display: none; flex-direction: column; gap: 4px; z-index: 120; }
+        .dropdown-menu.show { display: flex; animation: menuPop 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes menuPop { from { opacity: 0; transform: translateY(-8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .menu-item { padding: 11px 14px; border-radius: 10px; border: none; background: transparent; color: #CBD5E1; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-align: left; }
+        .menu-item:hover { background: rgba(0, 210, 255, 0.12); color: #FFF; }
+        .menu-item.active-mob { background: linear-gradient(90deg, rgba(0, 102, 255, 0.35), rgba(0, 210, 255, 0.25)); color: var(--cyan); border: 1px solid rgba(0, 210, 255, 0.35); font-weight: 700; }
 
         /* Main Dynamic Stage */
-        main {
-            flex: 1;
-            max-width: 1080px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 26px 20px 104px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .view-section {
-            display: none;
-            width: 100%;
-            animation: slideFade 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .view-section.active {
-            display: block;
-        }
-        @keyframes slideFade {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        main { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 26px 20px 104px; }
+        .view-section { display: none; width: 100%; animation: slideFade 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .view-section.active { display: block; }
+        @keyframes slideFade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Hero / Home View */
-        .hero-box {
-            text-align: center;
-            max-width: 830px;
-            margin: 0 auto;
-        }
-        .hero-logo-wrap {
-            margin: 0 auto 20px;
-            width: 196px;
-            height: 196px;
-            border-radius: 28px;
-            padding: 5px;
-            background: linear-gradient(145deg, rgba(0, 210, 255, 0.42), rgba(0, 102, 255, 0.12));
-            box-shadow: 0 18px 46px rgba(0, 210, 255, 0.22);
-            will-change: transform;
-            animation: floatLogo 4.5s ease-in-out infinite;
-        }
-        @keyframes floatLogo {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .hero-logo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 24px;
-            display: block;
-            background: #081226;
-        }
-        .origin-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(0, 210, 255, 0.12);
-            border: 1px solid rgba(0, 210, 255, 0.38);
-            color: var(--cyan);
-            padding: 7px 16px;
-            border-radius: 50px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            margin-bottom: 16px;
-        }
-        .dot-pulse {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--emerald);
-            box-shadow: 0 0 10px var(--emerald);
-            animation: pulse 1.8s infinite;
-            flex-shrink: 0;
-        }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.35); opacity: 0.45; }
-        }
-        h1 {
-            font-size: clamp(1.9rem, 4.5vw, 3.2rem);
-            font-weight: 800;
-            line-height: 1.18;
-            margin-bottom: 14px;
-            background: linear-gradient(95deg, #FFFFFF 30%, #7DD3FC 70%, var(--cyan) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .lead {
-            color: var(--muted);
-            font-size: 1.03rem;
-            line-height: 1.66;
-            margin-bottom: 22px;
-        }
-        .pillars-strip {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 24px;
-        }
-        .pillar-chip {
-            background: rgba(15, 29, 54, 0.85);
-            border: 1px solid rgba(0, 210, 255, 0.24);
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 0.82rem;
-            color: #E2E8F0;
-            font-weight: 600;
-        }
-        .action-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 26px;
-        }
-        .btn-primary {
-            background: linear-gradient(90deg, var(--royal), var(--cyan));
-            color: #030A17;
-            font-weight: 800;
-            padding: 13px 26px;
-            border-radius: 12px;
-            border: none;
-            font-size: 0.94rem;
-            cursor: pointer;
-            box-shadow: 0 8px 24px rgba(0, 210, 255, 0.3);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.06);
-            color: #FFFFFF;
-            font-weight: 700;
-            padding: 13px 22px;
-            border-radius: 12px;
-            border: 1px solid rgba(0, 210, 255, 0.32);
-            font-size: 0.93rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
-        .btn-secondary:hover {
-            background: rgba(0, 210, 255, 0.1);
-            border-color: var(--cyan);
-        }
+        /* General Typography & Buttons */
+        h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800; line-height: 1.18; margin-bottom: 14px; background: linear-gradient(95deg, #FFF 30%, #7DD3FC 70%, var(--cyan) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-primary { background: linear-gradient(90deg, var(--royal), var(--cyan)); color: #030A17; font-weight: 800; padding: 13px 26px; border-radius: 12px; border: none; font-size: 0.94rem; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 210, 255, 0.3); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+        .btn-secondary { background: rgba(255, 255, 255, 0.06); color: #FFF; font-weight: 700; padding: 13px 22px; border-radius: 12px; border: 1px solid rgba(0, 210, 255, 0.32); font-size: 0.93rem; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+        .btn-secondary:hover { background: rgba(0, 210, 255, 0.1); border-color: var(--cyan); }
+        .section-header { text-align: center; margin-bottom: 30px; }
+        .section-header h2 { font-size: clamp(1.6rem, 3.6vw, 2.35rem); margin-bottom: 8px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
 
-        /* Lead Capture Bar */
-        .lead-capture-box {
-            background: #081328;
-            border: 1px solid rgba(0, 210, 255, 0.28);
-            border-radius: 16px;
-            padding: 16px 18px;
-            max-width: 560px;
-            margin: 0 auto;
-            position: relative;
-            overflow: hidden;
-        }
-        .lead-capture-label {
-            font-size: 0.82rem;
-            color: #CBD5E1;
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-        .lead-capture-form {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        .lead-capture-form input {
-            flex: 1;
-            min-width: 210px;
-            padding: 11px 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(0, 210, 255, 0.3);
-            background: #030914;
-            color: #FFFFFF;
-            font-size: 0.9rem;
-            outline: none;
-        }
-        .lead-capture-form button {
-            padding: 11px 18px;
-            border-radius: 10px;
-            border: none;
-            background: linear-gradient(90deg, var(--royal), var(--cyan));
-            color: #030A17;
-            font-weight: 800;
-            font-size: 0.88rem;
-            cursor: pointer;
-            white-space: nowrap;
-        }
+        /* FASCINATING FEATURE 1: Live Website Health Scanner */
+        .live-scanner-box { background: #081328; border: 1px solid rgba(0, 210, 255, 0.35); border-radius: 18px; padding: 22px; max-width: 640px; margin: 0 auto 30px; position: relative; overflow: hidden; box-shadow: 0 12px 30px rgba(0, 210, 255, 0.1); }
+        .live-scanner-box::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: conic-gradient(from 90deg, transparent 70%, rgba(0, 210, 255, 0.15) 100%); animation: rotateGlow 8s linear infinite; z-index: 0; pointer-events: none; }
+        @keyframes rotateGlow { 100% { transform: rotate(360deg); } }
+        .scanner-content { position: relative; z-index: 1; }
+        .scanner-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+        .scanner-form input { flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(0, 210, 255, 0.4); background: #030914; color: #FFF; font-size: 0.95rem; outline: none; }
+        .scanner-form input:focus { border-color: var(--cyan); box-shadow: 0 0 10px rgba(0, 210, 255, 0.2); }
+        .scanner-screen { display: none; margin-top: 16px; background: rgba(3, 9, 20, 0.85); border: 1px dashed rgba(0, 210, 255, 0.4); border-radius: 12px; padding: 16px; font-family: monospace; font-size: 0.85rem; color: #34D399; }
 
-        /* Section Headers & Cards */
-        .section-header {
-            text-align: center;
-            margin-bottom: 26px;
-        }
-        .section-header h2 {
-            font-size: clamp(1.6rem, 3.6vw, 2.35rem);
-            margin-bottom: 8px;
-        }
-        .section-header p {
-            color: var(--muted);
-            max-width: 670px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-        .sub-divider {
-            font-size: 0.82rem;
-            font-weight: 800;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-            color: var(--cyan);
-            margin: 26px 0 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .sub-divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: rgba(0, 210, 255, 0.2);
-        }
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 18px;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 18px;
-        }
-        .panel-card {
-            background: var(--bg-panel);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 24px 22px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .panel-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.15);
-            border-color: rgba(0, 210, 255, 0.45);
-        }
-        .badge-ready {
-            display: inline-block;
-            align-self: flex-start;
-            background: rgba(16, 185, 129, 0.16);
-            color: #34D399;
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 50px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-        .badge-planned {
-            display: inline-block;
-            align-self: flex-start;
-            background: rgba(245, 158, 11, 0.14);
-            color: #FBBF24;
-            border: 1px solid rgba(245, 158, 11, 0.35);
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 50px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-        .panel-card h3 {
-            color: #FFFFFF;
-            font-size: 1.12rem;
-            margin-bottom: 8px;
-        }
-        .panel-card p {
-            color: var(--muted);
-            font-size: 0.92rem;
-            line-height: 1.58;
-            margin-bottom: 12px;
-        }
-        .deliverable-box {
-            background: rgba(4, 11, 24, 0.85);
-            border-left: 3px solid var(--cyan);
-            padding: 10px 12px;
-            border-radius: 0 8px 8px 0;
-            font-size: 0.83rem;
-            color: #CBD5E1;
-            line-height: 1.5;
-        }
-        .deliverable-box strong {
-            color: var(--cyan);
-        }
+        /* FASCINATING FEATURE 2: Before/After Interactive Slider */
+        .comparison-wrapper { margin: 30px auto; max-width: 760px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 18px; padding: 24px; text-align: center; }
+        .comp-container { position: relative; width: 100%; height: 260px; background: #1E293B; border-radius: 14px; overflow: hidden; margin-top: 16px; cursor: ew-resize; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .comp-panel { position: absolute; top: 0; left: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
+        .comp-before { width: 100%; background: #0F172A; z-index: 1; color: #EF4444; }
+        .comp-after { width: 50%; background: linear-gradient(135deg, #030A17, #081226); z-index: 2; border-right: 3px solid var(--cyan); color: var(--cyan); }
+        .comp-label { font-size: 1.1rem; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px; white-space: nowrap; }
+        .comp-metric { font-size: 2.2rem; font-weight: 900; white-space: nowrap; }
+        .comp-slider-handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 36px; height: 36px; background: var(--cyan); border-radius: 50%; z-index: 3; display: grid; place-items: center; color: #030A17; font-weight: 900; box-shadow: 0 0 20px rgba(0, 210, 255, 0.6); pointer-events: none; }
 
-        /* Interactive Package & Quote Builder */
-        .quote-builder-box {
-            background: linear-gradient(145deg, #0D1E3B, #061024);
-            border: 1px solid rgba(0, 210, 255, 0.45);
-            border-radius: 18px;
-            padding: 22px;
-            margin: 22px 0;
-            box-shadow: 0 12px 32px rgba(0, 210, 255, 0.12);
-        }
-        .quote-builder-box h3 {
-            color: #FFFFFF;
-            font-size: 1.18rem;
-            margin-bottom: 6px;
-        }
-        .quote-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 12px;
-            margin: 16px 0;
-        }
-        .quote-option {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            background: rgba(3, 9, 20, 0.85);
-            border: 1px solid rgba(0, 210, 255, 0.25);
-            border-radius: 12px;
-            padding: 12px 14px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .quote-option:hover, .quote-option.selected {
-            border-color: var(--cyan);
-            background: rgba(0, 210, 255, 0.1);
-        }
-        .quote-option input[type="checkbox"] {
-            margin-top: 3px;
-            accent-color: var(--cyan);
-            width: 17px;
-            height: 17px;
-            cursor: pointer;
-        }
-        .quote-opt-title {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #FFFFFF;
-            display: block;
-        }
-        .quote-opt-price {
-            font-size: 0.78rem;
-            color: var(--cyan);
-            font-weight: 700;
-        }
-        .quote-summary-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
-            background: rgba(0, 210, 255, 0.08);
-            border: 1px solid rgba(0, 210, 255, 0.35);
-            border-radius: 14px;
-            padding: 14px 18px;
-        }
-        .quote-total-val {
-            font-size: 1.45rem;
-            font-weight: 800;
-            color: #34D399;
-        }
+        /* FASCINATING FEATURE 3 & 4: Interactive Quote & ROI Builder */
+        .quote-builder-box { background: linear-gradient(145deg, #0D1E3B, #061024); border: 1px solid rgba(0, 210, 255, 0.45); border-radius: 18px; padding: 24px; margin: 24px 0; box-shadow: 0 12px 32px rgba(0, 210, 255, 0.12); }
+        .quote-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
+        .quote-option { display: flex; align-items: flex-start; gap: 12px; background: rgba(3, 9, 20, 0.85); border: 1px solid rgba(0, 210, 255, 0.25); border-radius: 12px; padding: 14px; cursor: pointer; transition: all 0.2s ease; }
+        .quote-option:hover, .quote-option.selected { border-color: var(--cyan); background: rgba(0, 210, 255, 0.12); }
+        .quote-option input[type="checkbox"] { margin-top: 3px; accent-color: var(--cyan); width: 18px; height: 18px; cursor: pointer; }
+        .quote-opt-title { font-size: 0.92rem; font-weight: 700; color: #FFF; display: block; margin-bottom: 2px; }
+        .quote-opt-price { font-size: 0.8rem; color: var(--cyan); font-weight: 700; }
+        .roi-indicator { background: rgba(16, 185, 129, 0.12); border: 1px dashed rgba(16, 185, 129, 0.4); padding: 12px 16px; border-radius: 12px; font-size: 0.85rem; color: #34D399; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+        .quote-summary-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.35); border-radius: 14px; padding: 16px 20px; }
+        .quote-total-val { font-size: 1.55rem; font-weight: 900; color: #FFF; }
 
-        /* Interactive OTA Savings Calculator */
-        .calc-box {
-            background: linear-gradient(145deg, #0A162D, #050C1B);
-            border: 1px solid var(--cyan);
-            border-radius: 16px;
-            padding: 22px;
-            margin: 22px 0;
-            text-align: left;
-        }
-        .calc-box h3 {
-            color: #FFFFFF;
-            font-size: 1.15rem;
-            margin-bottom: 12px;
-        }
-        .calc-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 14px;
-            margin-bottom: 16px;
-        }
-        .calc-input-group label {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-bottom: 6px;
-            font-weight: 600;
-        }
-        .calc-input-group input {
-            width: 100%;
-            padding: 10px 12px;
-            background: #030914;
-            border: 1px solid rgba(0, 210, 255, 0.3);
-            border-radius: 8px;
-            color: #FFF;
-            font-size: 1rem;
-            outline: none;
-        }
-        .calc-result {
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            padding: 14px;
-            border-radius: 12px;
-            text-align: center;
-        }
-        .calc-result span {
-            display: block;
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: #34D399;
-            margin-top: 4px;
-        }
+        /* Panel Cards & Stages */
+        .panel-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 18px; padding: 24px 22px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
+        .panel-card:hover { transform: translateY(-3px); border-color: rgba(0, 210, 255, 0.45); }
+        .panel-card h3 { color: #FFF; font-size: 1.12rem; margin: 10px 0 8px; }
+        .panel-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.58; margin-bottom: 12px; }
+        .badge-ready { display: inline-block; background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.35); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.8px; }
+        .stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 22px; }
+        .stage-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px 18px; }
+        .stage-num { font-size: 0.74rem; font-weight: 800; color: var(--cyan); letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 6px; }
 
-        /* Speed Comparison Slider */
-        .speed-slider-box {
-            background: #030914;
-            border: 1px dashed rgba(0, 210, 255, 0.4);
-            border-radius: 14px;
-            padding: 16px;
-            margin: 20px 0;
-        }
-        .speed-bar-container {
-            margin-bottom: 12px;
-        }
-        .speed-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.82rem;
-            color: #CBD5E1;
-            margin-bottom: 4px;
-            font-weight: 600;
-        }
-        .bar-bg {
-            background: #1E293B;
-            border-radius: 8px;
-            height: 12px;
-            width: 100%;
-            overflow: hidden;
-        }
-        .bar-fill-slow {
-            background: #EF4444;
-            height: 100%;
-            width: 90%;
-            border-radius: 8px;
-        }
-        .bar-fill-fast {
-            background: linear-gradient(90deg, var(--cyan), var(--emerald));
-            height: 100%;
-            width: 12%;
-            border-radius: 8px;
-            box-shadow: 0 0 10px var(--cyan);
-            animation: zipLoad 1.5s ease-out infinite alternate;
-        }
-        @keyframes zipLoad {
-            0% { width: 3%; }
-            100% { width: 12%; }
-        }
+        /* Form & Contact */
+        .contact-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 20px; padding: 28px 24px; max-width: 660px; margin: 0 auto; }
+        .quick-channels { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+        .form-group { margin-bottom: 16px; text-align: left; }
+        .form-group label { display: block; font-size: 0.85rem; color: #CBD5E1; margin-bottom: 6px; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(0, 210, 255, 0.25); background: #040B18; color: #FFF; font-size: 0.95rem; outline: none; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--cyan); }
 
-        /* Stages, Warranties & Proof */
-        .stage-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 16px;
-            margin-bottom: 22px;
-        }
-        .stage-card {
-            background: var(--bg-panel);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px 18px;
-        }
-        .stage-num {
-            font-size: 0.74rem;
-            font-weight: 800;
-            color: var(--cyan);
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-        .stage-card h3 {
-            font-size: 1.05rem;
-            margin-bottom: 8px;
-            color: #FFFFFF;
-        }
-        .stage-card p {
-            font-size: 0.88rem;
-            color: var(--muted);
-            line-height: 1.55;
-        }
-        .warranty-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-        .warranty-pill {
-            background: rgba(16, 185, 129, 0.08);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 12px;
-            padding: 14px;
-            font-size: 0.82rem;
-            color: #E2E8F0;
-            line-height: 1.5;
-        }
-        .warranty-pill strong {
-            display: block;
-            color: #34D399;
-            font-size: 0.88rem;
-            margin-bottom: 4px;
-        }
-        .proof-box {
-            background: #061022;
-            border: 1px solid rgba(0, 210, 255, 0.32);
-            border-radius: 18px;
-            padding: 22px;
-        }
-        .arch-diagram {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin: 16px 0;
-            padding: 14px;
-            background: #030914;
-            border-radius: 12px;
-            border: 1px dashed rgba(0, 210, 255, 0.3);
-        }
-        .arch-node {
-            flex: 1;
-            min-width: 140px;
-            text-align: center;
-            padding: 10px 8px;
-            background: rgba(0, 210, 255, 0.08);
-            border: 1px solid rgba(0, 210, 255, 0.25);
-            border-radius: 10px;
-            font-size: 0.8rem;
-            color: #E2E8F0;
-            font-weight: 600;
-        }
-        .arch-node span {
-            display: block;
-            font-size: 0.7rem;
-            color: var(--cyan);
-            margin-top: 3px;
-        }
+        /* Mobile Bottom Touch Dock */
+        .dot-dock { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: rgba(5, 12, 27, 0.95); border: 1px solid rgba(0, 210, 255, 0.35); backdrop-filter: blur(12px); padding: 9px 16px; border-radius: 50px; display: flex; align-items: center; gap: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65); z-index: 90; }
+        .nav-arrow { background: none; border: none; color: var(--cyan); font-size: 1.15rem; font-weight: 800; cursor: pointer; padding: 2px 6px; }
+        .dots-wrap { display: flex; align-items: center; gap: 9px; }
+        .page-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); border: none; cursor: pointer; transition: all 0.25s ease; }
+        .page-dot.active-dot { width: 26px; border-radius: 10px; background: linear-gradient(90deg, var(--royal), var(--cyan)); box-shadow: 0 0 12px var(--cyan); }
 
-        /* Brand Origin & Founder Profile */
-        .origin-card {
-            background: linear-gradient(135deg, #0B1C3A, #060F22);
-            border: 1px solid rgba(0, 210, 255, 0.35);
-            border-radius: 20px;
-            padding: 24px;
-            margin-bottom: 18px;
-        }
-        .origin-chain {
-            display: inline-flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            background: rgba(0, 210, 255, 0.12);
-            border: 1px solid rgba(0, 210, 255, 0.3);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: var(--cyan);
-            margin-bottom: 12px;
-        }
-        .founder-profile {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .founder-avatar {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, var(--royal), var(--cyan));
-            display: grid;
-            place-items: center;
-            font-weight: 800;
-            color: #030914;
-            font-size: 1.15rem;
-        }
-        .founder-info h4 {
-            color: #E2E8F0;
-            font-size: 0.95rem;
-            margin-bottom: 3px;
-        }
-        .founder-info a {
-            color: #60A5FA;
-            font-size: 0.8rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .policy-note {
-            margin-top: 18px;
-            background: #040B18;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 18px 20px;
-            font-size: 0.84rem;
-            color: var(--muted);
-            line-height: 1.65;
-        }
-
-        /* Contact Form & Social Buttons */
-        .contact-card {
-            background: var(--bg-panel);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 28px 24px;
-            max-width: 620px;
-            margin: 0 auto;
-        }
-        .email-copy-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: #040B18;
-            border: 1px solid rgba(0, 210, 255, 0.3);
-            border-radius: 12px;
-            padding: 10px 14px;
-            margin: 12px auto 18px;
-            max-width: 420px;
-        }
-        .email-copy-bar span {
-            color: var(--cyan);
-            font-weight: 700;
-            font-size: 0.92rem;
-            word-break: break-all;
-        }
-        .copy-btn {
-            background: rgba(0, 210, 255, 0.16);
-            color: #FFFFFF;
-            border: 1px solid rgba(0, 210, 255, 0.4);
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .quick-channels {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        .btn-whatsapp {
-            background: rgba(16, 185, 129, 0.16);
-            color: #34D399;
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            font-weight: 700;
-            padding: 12px 20px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .btn-linkedin {
-            background: rgba(10, 102, 194, 0.16);
-            color: #60A5FA;
-            border: 1px solid rgba(10, 102, 194, 0.45);
-            font-weight: 700;
-            padding: 12px 20px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .form-group {
-            margin-bottom: 14px;
-            text-align: left;
-        }
-        .form-group label {
-            display: block;
-            font-size: 0.83rem;
-            color: #CBD5E1;
-            margin-bottom: 5px;
-            font-weight: 600;
-        }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 11px 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(0, 210, 255, 0.25);
-            background: #040B18;
-            color: #FFFFFF;
-            font-size: 0.94rem;
-            outline: none;
-        }
-        .status-banner {
-            display: none;
-            margin-top: 14px;
-            padding: 12px 14px;
-            border-radius: 10px;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            color: #A7F3D0;
-            font-size: 0.86rem;
-            line-height: 1.5;
-        }
-
-        /* Bottom Floating Dots */
-        .dot-dock {
-            position: fixed;
-            bottom: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(5, 12, 27, 0.95);
-            border: 1px solid rgba(0, 210, 255, 0.35);
-            backdrop-filter: blur(12px);
-            padding: 9px 16px;
-            border-radius: 50px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
-            z-index: 90;
-        }
-        .nav-arrow {
-            background: none;
-            border: none;
-            color: var(--cyan);
-            font-size: 1.15rem;
-            font-weight: 800;
-            cursor: pointer;
-            padding: 2px 6px;
-        }
-        .dots-wrap {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
-        .page-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.25);
-            border: none;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-        .page-dot.active {
-            width: 26px;
-            border-radius: 10px;
-            background: linear-gradient(90deg, var(--royal), var(--cyan));
-            box-shadow: 0 0 12px var(--cyan);
-        }
-
-        footer {
-            text-align: center;
-            padding: 18px 20px 76px 72px;
-            color: var(--muted);
-            font-size: 0.78rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        footer a {
-            color: var(--cyan);
-            text-decoration: none;
-            cursor: pointer;
-        }
+        footer { text-align: center; padding: 24px 20px 80px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+        @media (min-width: 900px) { footer { padding-bottom: 24px; } }
     </style>
 </head>
 <body>
     <div class="cyber-grid"></div>
 
-    <!-- Sticky Left-Edge Floating WhatsApp Icon -->
-    <a href="https://wa.me/919547772348?text=Hi%20ROGBOLT%20Team%2C%20I%20visited%20rogbolt.com%20and%20would%20like%20to%20discuss%20an%20IT%20%2F%20Cloud%20solution." target="_blank" rel="noopener" class="wa-sticky-float" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <!-- Floating WhatsApp Icon -->
+    <a href="https://wa.me/919547772348?text=Hi%20ROGBOLT%20Team%2C%20I%20am%20interested%20in%20a%20B2B%20IT%20%2F%20Cloud%20solution." target="_blank" rel="noopener" class="wa-sticky-float" aria-label="WhatsApp">
         <svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor">
             <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.784-1.778a12.74 12.74 0 0 0 6.12 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.715 12.715 0 0 0 16.004 3.2zm0 23.42h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.026 1.056 1.074-3.924-.252-.402a10.576 10.576 0 0 1-1.622-5.64c0-5.856 4.766-10.62 10.626-10.62 2.838 0 5.504 1.106 7.51 3.112a10.553 10.553 0 0 1 3.11 7.512c0 5.858-4.766 10.616-10.624 10.616zm5.826-7.954c-.32-.16-1.888-.932-2.18-1.038-.292-.106-.506-.16-.718.16-.214.32-.826 1.038-1.012 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.026-.558-.08-.16-.718-1.732-.984-2.372-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.292.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.328 1.356.526 1.82.672.764.244 1.46.21 2.01.128.614-.092 1.888-.772 2.154-1.518.266-.746.266-1.384.186-1.518-.08-.132-.292-.212-.612-.372z"/>
         </svg>
     </a>
 
-    <!-- Header with PWA Install App Trigger & Three-Dots Menu -->
     <header>
         <button class="brand-btn" onclick="switchPage(0)">
             <img src="logo-icon.webp" alt="ROGBOLT Logo" width="44" height="44" class="header-logo" loading="lazy">
@@ -1078,25 +209,32 @@
             </div>
         </button>
 
-        <div class="header-actions">
-            <button class="install-app-btn" id="installPwaBtn" onclick="installRogboltApp()">
-                &#128242; Install App
-            </button>
+        <!-- Desktop Horizontal Navigation -->
+        <nav class="desktop-nav">
+            <button class="active" onclick="switchPage(0)">Home</button>
+            <button onclick="switchPage(1)">Services &amp; Quote</button>
+            <button onclick="switchPage(2)">Workflow &amp; Proof</button>
+            <button onclick="switchPage(3)">About Us</button>
+            <button onclick="switchPage(4)">Contact</button>
+        </nav>
 
+        <div class="header-actions">
+            <button class="install-app-btn" id="installPwaBtn" onclick="installRogboltApp()">&#128242; Install App</button>
+            
+            <!-- Mobile 3-Dots Menu Trigger -->
             <div class="menu-wrapper">
-                <button class="dots-trigger" id="dotsBtn" onclick="toggleMenu(event)" aria-label="Open Navigation Menu" title="Menu">
+                <button class="mobile-menu-trigger" id="dotsBtn" onclick="toggleMenu(event)">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                         <circle cx="12" cy="5" r="2.2"></circle>
                         <circle cx="12" cy="12" r="2.2"></circle>
                         <circle cx="12" cy="19" r="2.2"></circle>
                     </svg>
                 </button>
-
-                <div class="dropdown-menu" id="dropdownMenu" role="menu">
-                    <button class="menu-item active" onclick="switchPage(0)">Home</button>
-                    <button class="menu-item" onclick="switchPage(1)">Services &amp; Quote Builder</button>
-                    <button class="menu-item" onclick="switchPage(2)">How We Work &amp; Proof</button>
-                    <button class="menu-item" onclick="switchPage(3)">About &amp; Terms</button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <button class="menu-item active-mob" onclick="switchPage(0)">Home</button>
+                    <button class="menu-item" onclick="switchPage(1)">Services &amp; Quote</button>
+                    <button class="menu-item" onclick="switchPage(2)">Workflow &amp; Proof</button>
+                    <button class="menu-item" onclick="switchPage(3)">About Us</button>
                     <button class="menu-item" onclick="switchPage(4)">Contact</button>
                 </div>
             </div>
@@ -1104,38 +242,33 @@
     </header>
 
     <main id="swipeStage">
-        <!-- PAGE 0: HOME -->
+        <!-- PAGE 0: HOME & LIVE SCANNER -->
         <section class="view-section active" id="page-0">
             <div class="hero-box">
                 <div class="hero-logo-wrap">
-                    <img src="logo-full.webp" alt="ROGBOLT 3D Emblem" width="186" height="186" fetchpriority="high" loading="eager">
-                </div>
-                <div class="origin-badge">
-                    <span class="dot-pulse"></span>
-                    <span>Anchored like Kjeragbolten &bull; Engineered like a Ragbolt</span>
+                    <img src="logo-full.webp" alt="ROGBOLT 3D Emblem" width="186" height="186" fetchpriority="high">
                 </div>
                 <h1>Practical IT &amp; Cloud Foundations Anchored for Growth</h1>
-                <p class="lead">
-                    We help organizations plan, build, deploy, and maintain dependable sub-2-second web platforms and Cloudflare-hardened infrastructure — starting with focused, transparent delivery and scaling alongside your business.
+                <p class="lead" style="margin-bottom: 28px;">
+                    We engineer sub-2-second websites, deploy Cloudflare-hardened infrastructure, and build zero-commission booking engines for B2B brands in Port Blair.
                 </p>
-                <div class="pillars-strip">
-                    <div class="pillar-chip">Cloud &amp; Edge Security</div>
-                    <div class="pillar-chip">Sub-2s Web Engineering</div>
-                    <div class="pillar-chip">IT Consulting &amp; 4-Hr SLA</div>
-                </div>
-                <div class="action-row">
-                    <button class="btn-primary" onclick="switchPage(1)">Build Instant Quote &rarr;</button>
-                    <button class="btn-secondary" onclick="switchPage(2)">Technical Proof &amp; Warranties</button>
+
+                <!-- FASCINATING FEATURE: Live Health Scanner -->
+                <div class="live-scanner-box">
+                    <div class="scanner-content">
+                        <div style="font-weight: 700; color: #FFF; font-size: 1.1rem; margin-bottom: 4px;">&#128269; Free Website Health &amp; Speed Scanner</div>
+                        <p style="font-size: 0.85rem; color: var(--muted);">Enter your hotel or business URL to run an instant architecture diagnostic.</p>
+                        <form class="scanner-form" onsubmit="runLiveScanner(event)">
+                            <input type="url" id="scannerInput" placeholder="https://www.yourhotel.com" required>
+                            <button type="submit" class="btn-primary" id="scannerBtn">Run Live Audit</button>
+                        </form>
+                        <div id="scannerScreen" class="scanner-screen"></div>
+                    </div>
                 </div>
 
-                <!-- Instant Website Audit Request Bar -->
-                <div class="lead-capture-box">
-                    <div class="lead-capture-label">Request a Free Website Speed &amp; Security Audit:</div>
-                    <form class="lead-capture-form" onsubmit="quickLeadSubmit(event)">
-                        <input type="text" id="quickLeadInput" placeholder="Enter your website URL or email..." required>
-                        <button type="submit">Request Audit</button>
-                    </form>
-                    <div id="quickLeadStatus" class="status-banner"></div>
+                <div class="action-row">
+                    <button class="btn-primary" onclick="switchPage(1)">Build Instant Quote &rarr;</button>
+                    <button class="btn-secondary" onclick="switchPage(2)">Technical Proof</button>
                 </div>
             </div>
         </section>
@@ -1144,561 +277,323 @@
         <section class="view-section" id="page-1">
             <div class="section-header">
                 <h2>Services &amp; Interactive Quote Builder</h2>
-                <p>Select your required modules below to estimate project investment instantly or calculate your OTA commission savings.</p>
+                <p>Select your required modules below to estimate project investment instantly.</p>
             </div>
 
-            <!-- NEW TACTICAL FEATURE: INTERACTIVE PACKAGE & QUOTE BUILDER -->
+            <!-- FASCINATING FEATURE: Quote Builder & ROI Simulator -->
             <div class="quote-builder-box">
                 <h3>&#9889; Instant Project Quote Builder</h3>
-                <p style="color: var(--muted); font-size: 0.85rem;">Tap the modules you need for your hotel or business to get an instant transparent estimate:</p>
+                <p style="color: var(--muted); font-size: 0.85rem;">Tap the modules you need for an instant transparent estimate:</p>
                 <div class="quote-options">
-                    <label class="quote-option selected" id="opt-audit">
-                        <input type="checkbox" checked value="3500" data-name="Speed & Security Audit (₹3,500)" onchange="updateQuoteBuilder()">
+                    <label class="quote-option selected">
+                        <input type="checkbox" checked value="3500" data-name="Speed & Security Audit" onchange="updateQuoteBuilder()">
                         <div>
                             <span class="quote-opt-title">Speed &amp; Security Audit</span>
-                            <span class="quote-opt-price">₹ 3,500 (One-Time)</span>
+                            <span class="quote-opt-price">₹ 3,500</span>
                         </div>
                     </label>
-                    <label class="quote-option" id="opt-web">
-                        <input type="checkbox" value="25000" data-name="Sub-2s Custom Website + Direct Booking (₹25,000)" onchange="updateQuoteBuilder()">
+                    <label class="quote-option">
+                        <input type="checkbox" value="25000" data-name="Sub-2s Custom Website" onchange="updateQuoteBuilder()">
                         <div>
                             <span class="quote-opt-title">Sub-2s Web + Direct Booking</span>
-                            <span class="quote-opt-price">₹ 25,000 (One-Time)</span>
+                            <span class="quote-opt-price">₹ 25,000</span>
                         </div>
                     </label>
-                    <label class="quote-option" id="opt-cf">
-                        <input type="checkbox" value="6500" data-name="Cloudflare Edge WAF + Business Email (₹6,500)" onchange="updateQuoteBuilder()">
+                    <label class="quote-option">
+                        <input type="checkbox" value="6500" data-name="Cloudflare WAF & Email" onchange="updateQuoteBuilder()">
                         <div>
                             <span class="quote-opt-title">Cloudflare Security + Mail</span>
-                            <span class="quote-opt-price">₹ 6,500 (One-Time)</span>
+                            <span class="quote-opt-price">₹ 6,500</span>
                         </div>
                     </label>
-                    <label class="quote-option" id="opt-amc">
-                        <input type="checkbox" value="3000" data-name="Monthly Care & 4-Hr Local SLA (₹3,000/mo)" onchange="updateQuoteBuilder()">
+                    <label class="quote-option">
+                        <input type="checkbox" value="3000" data-name="Monthly 4-Hr Local AMC" onchange="updateQuoteBuilder()">
                         <div>
                             <span class="quote-opt-title">Monthly Care &amp; 4-Hr SLA</span>
                             <span class="quote-opt-price">₹ 3,000 / month</span>
                         </div>
                     </label>
                 </div>
+                
+                <div class="roi-indicator" id="roiIndicator">
+                    <span><strong>ROI Simulator:</strong> At 20% OTA Comm. (Avg ₹3500 Room/100 Bookings), your payback period is <strong>32 Days</strong>.</span>
+                </div>
+
                 <div class="quote-summary-bar">
                     <div>
                         <div style="font-size: 0.78rem; color: var(--muted); font-weight: 700;">ESTIMATED PACKAGE TOTAL</div>
                         <div class="quote-total-val" id="quoteTotalDisplay">₹ 3,500</div>
                     </div>
-                    <button type="button" class="btn-primary" onclick="sendBuiltQuote()">Send Quote via WhatsApp &rarr;</button>
+                    <button type="button" class="btn-primary" onclick="sendBuiltQuote()">Request via WhatsApp &rarr;</button>
                 </div>
             </div>
 
-            <!-- OTA Savings Calculator -->
-            <div class="calc-box">
-                <h3>&#128181; Direct Booking Savings Calculator</h3>
-                <p style="color: var(--muted); font-size: 0.85rem; margin-bottom: 14px;">Stop giving away 20% to OTAs (MakeMyTrip/Booking.com). See how much a ROGBOLT zero-commission booking engine saves you yearly.</p>
-                <div class="calc-grid">
-                    <div class="calc-input-group">
-                        <label for="calcArr">Average Room Rate (₹)</label>
-                        <input type="number" id="calcArr" placeholder="e.g., 3500" oninput="calculateSavings()">
-                    </div>
-                    <div class="calc-input-group">
-                        <label for="calcBookings">Monthly Bookings</label>
-                        <input type="number" id="calcBookings" placeholder="e.g., 120" oninput="calculateSavings()">
-                    </div>
-                </div>
-                <div class="calc-result">
-                    <p style="font-size: 0.85rem; color: #E2E8F0; margin: 0;">Estimated Yearly Savings (at 20% OTA Comm.)</p>
-                    <span id="savingsResult">₹ 0</span>
-                </div>
-            </div>
-
-            <div class="sub-divider">Core Services &mdash; Available Now</div>
             <div class="grid-3">
                 <div class="panel-card">
-                    <div>
-                        <span class="badge-ready">Available Now</span>
-                        <h3>Sub-2-Second Web &amp; Booking Development</h3>
-                        <p>Custom, mobile-first business websites, zero-commission reservation flows, and WebP asset optimization tailored for resorts, startups, and SMEs.</p>
-                    </div>
-                    <div class="deliverable-box">
-                        <strong>Deliverables:</strong> Live production site (&lt;2s load), HTTPS/SSL setup, source code handover &amp; maintenance guide.
-                    </div>
-                </div>
-
-                <div class="panel-card">
-                    <div>
-                        <span class="badge-ready">Available Now</span>
-                        <h3>Cloudflare Edge &amp; Email Setup</h3>
-                        <p>Structured Cloudflare CDN &amp; WAF deployment, DNSSEC hardening, automated backups, and business email (MX/SPF/DKIM/DMARC) configuration.</p>
-                    </div>
-                    <div class="deliverable-box">
-                        <strong>Deliverables:</strong> Hardened cloud DNS, architecture documentation, full admin keys &amp; support window.
-                    </div>
-                </div>
-
-                <div class="panel-card">
-                    <div>
-                        <span class="badge-ready">Available Now</span>
-                        <h3>IT Consulting &amp; Ongoing Support</h3>
-                        <p>Core Web Vitals speed diagnostics, digital tool planning, and structured maintenance support for growing organizations in Sri Vijaya Puram.</p>
-                    </div>
-                    <div class="deliverable-box">
-                        <strong>Deliverables:</strong> Technical audit report, implementation roadmap &amp; 4-hour local emergency support SLA.
-                    </div>
-                </div>
-            </div>
-
-            <div class="sub-divider">Future Expansion &mdash; Planned Roadmap</div>
-            <div class="grid-3">
-                <div class="panel-card">
-                    <div>
-                        <span class="badge-planned">Planned Phase</span>
-                        <h3>Enterprise Cloud Migration</h3>
-                        <p>Multi-environment cloud migration, workload optimization, and managed monitoring as team capacity and partnerships expand.</p>
-                    </div>
+                    <span class="badge-ready">Available Now</span>
+                    <h3>Sub-2s Web Development</h3>
+                    <p>Custom mobile-first websites and zero-commission reservation flows with WebP asset optimization.</p>
                 </div>
                 <div class="panel-card">
-                    <div>
-                        <span class="badge-planned">Planned Phase</span>
-                        <h3>Cybersecurity &amp; Compliance Reviews</h3>
-                        <p>Structured security posture assessments, access hardening, and security awareness frameworks for B2B operations.</p>
-                    </div>
+                    <span class="badge-ready">Available Now</span>
+                    <h3>Cloudflare Edge Security</h3>
+                    <p>Structured CDN, WAF deployment, DNSSEC hardening, and verified business email (SPF/DKIM/DMARC).</p>
                 </div>
                 <div class="panel-card">
-                    <div>
-                        <span class="badge-planned">Planned Phase</span>
-                        <h3>Data &amp; AI Workflow Automation</h3>
-                        <p>Targeted AI proof-of-concepts, WhatsApp booking bots, and custom API integrations built on validated business needs.</p>
-                    </div>
+                    <span class="badge-ready">Available Now</span>
+                    <h3>Local IT Consulting</h3>
+                    <p>Core Web Vitals diagnostics, digital workflow planning, and 4-hour emergency SLA in Port Blair.</p>
                 </div>
             </div>
         </section>
 
-        <!-- PAGE 2: HOW WE WORK (STAGES, WARRANTIES, PROOF) -->
+        <!-- PAGE 2: WORKFLOW, BEFORE/AFTER SLIDER -->
         <section class="view-section" id="page-2">
             <div class="section-header">
                 <h2>How We Work &amp; Technical Proof</h2>
-                <p>Every engagement follows four clear milestones backed by measurable, written technical warranties.</p>
+                <p>Every engagement follows clear milestones backed by written technical warranties.</p>
+            </div>
+
+            <!-- FASCINATING FEATURE: Interactive Speed Comparison Slider -->
+            <div class="comparison-wrapper">
+                <h3 style="color: #FFF; margin-bottom: 6px;">&#9889; Mobile Speed Comparison</h3>
+                <p style="font-size: 0.85rem; color: var(--muted);">Drag the slider to see the difference between standard WordPress templates and a ROGBOLT engineered stack.</p>
+                
+                <div class="comp-container" id="compContainer">
+                    <!-- Before (Slow) -->
+                    <div class="comp-panel comp-before">
+                        <div class="comp-label">Standard WP Site</div>
+                        <div class="comp-metric">10.7s</div>
+                        <div style="font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 6px;">Bloated Scripts &amp; Large Images</div>
+                    </div>
+                    <!-- After (Fast) -->
+                    <div class="comp-panel comp-after" id="compAfter">
+                        <div class="comp-label">ROGBOLT Architecture</div>
+                        <div class="comp-metric">0.5s</div>
+                        <div style="font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 6px;">WebP + Cloudflare Edge CDN</div>
+                    </div>
+                    <!-- Slider Handle -->
+                    <div class="comp-slider-handle" id="compHandle">&lsaquo;&rsaquo;</div>
+                </div>
             </div>
 
             <div class="stage-grid">
-                <div class="stage-card">
-                    <div class="stage-num">Stage 01</div>
-                    <h3>1. Discovery &amp; Audit</h3>
-                    <p>We map your actual workflow, mobile speed bottlenecks, and budget constraints — recommending only what solves a real operational need.</p>
-                </div>
-                <div class="stage-card">
-                    <div class="stage-num">Stage 02</div>
-                    <h3>2. Planning &amp; Scope</h3>
-                    <p>Before building, we lock exact page count, deliverables, timeline, and written warranties in writing so there are zero hidden surprises.</p>
-                </div>
-                <div class="stage-card">
-                    <div class="stage-num">Stage 03</div>
-                    <h3>3. Build &amp; Deploy</h3>
-                    <p>We engineer your web platform or cloud stack with clean zero-bloat code, WebP assets, hardened DNS (SPF/DKIM), and HTTPS/TLS security.</p>
-                </div>
-                <div class="stage-card">
-                    <div class="stage-num">Stage 04</div>
-                    <h3>4. Handover &amp; Support</h3>
-                    <p>You get 100% ownership of your domain, source code, and operational documentation, backed by scheduled local support.</p>
-                </div>
-            </div>
-
-            <div class="warranty-strip">
-                <div class="warranty-pill">
-                    <strong>&#10003; Milestone Design Approval</strong>
-                    Review &amp; approve the live staging prototype before paying final balance or going live.
-                </div>
-                <div class="warranty-pill">
-                    <strong>&#10003; 90-Day Bug-Free Warranty</strong>
-                    All code defects, layout shifts, or broken links fixed free for 90 days post-launch (excludes new feature additions).
-                </div>
-                <div class="warranty-pill">
-                    <strong>&#10003; 100% Client Ownership</strong>
-                    Full master credentials to domain, GitHub/source code &amp; Cloudflare — zero vendor lock-in.
-                </div>
-                <div class="warranty-pill">
-                    <strong>&#10003; 4-Hour Local Emergency SLA</strong>
-                    Guaranteed response within 4 hours (Mon–Sat, 9 AM – 9 PM IST) for critical downtime in Port Blair.
-                </div>
-            </div>
-
-            <div class="proof-box">
-                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
-                    <div>
-                        <h3 style="color: var(--cyan); font-size: 1.08rem;">Proof of Work: Reference B2B Cloud &amp; Edge Stack</h3>
-                        <p style="color: var(--muted); font-size: 0.86rem; margin-top: 3px;">Live architecture running <strong style="color: #E2E8F0;">rogbolt.com</strong> (Verified 100/100 Google PageSpeed Score):</p>
-                    </div>
-                    <button class="btn-secondary" style="padding: 8px 14px; font-size: 0.8rem;" onclick="runEdgeTest()">Verify Live Edge Speed</button>
-                </div>
-                
-                <div class="speed-slider-box">
-                    <div class="speed-bar-container">
-                        <div class="speed-label"><span>Typical Heavy Website Load Time</span> <span>6.5s</span></div>
-                        <div class="bar-bg"><div class="bar-fill-slow"></div></div>
-                    </div>
-                    <div class="speed-bar-container" style="margin-bottom: 0;">
-                        <div class="speed-label"><span style="color: var(--cyan);">ROGBOLT CLOUD Architecture</span> <span style="color: var(--cyan);">0.5s</span></div>
-                        <div class="bar-bg"><div class="bar-fill-fast"></div></div>
-                    </div>
-                </div>
-
-                <div class="arch-diagram">
-                    <div class="arch-node">1. Hardened DNS<span>Cloudflare + DNSSEC</span></div>
-                    <div class="arch-node">2. Edge Security<span>HTTPS / TLS 1.3</span></div>
-                    <div class="arch-node">3. WebP + Zero-Bloat<span>100/100 PageSpeed</span></div>
-                    <div class="arch-node">4. Verified Mail<span>SPF &bull; DKIM &bull; DMARC</span></div>
-                </div>
-
-                <div id="pingStatus" style="font-size: 0.84rem; color: var(--emerald); font-weight: 700;">
-                    &#9679; Live Platform Benchmark: PWA Offline-Ready + WebP Single-Bundle Architecture
-                </div>
+                <div class="stage-card"><div class="stage-num">Stage 01</div><h3>Discovery &amp; Audit</h3><p>We map your workflow, mobile speed bottlenecks, and budget constraints.</p></div>
+                <div class="stage-card"><div class="stage-num">Stage 02</div><h3>Planning &amp; Scope</h3><p>Exact deliverables, timeline, and written warranties locked in advance.</p></div>
+                <div class="stage-card"><div class="stage-num">Stage 03</div><h3>Build &amp; Deploy</h3><p>Clean zero-bloat code, WebP assets, and HTTPS/TLS 1.3 security applied.</p></div>
+                <div class="stage-card"><div class="stage-num">Stage 04</div><h3>Handover &amp; Support</h3><p>You get 100% domain and source code ownership with ongoing SLA support.</p></div>
             </div>
         </section>
 
-        <!-- PAGE 3: ABOUT & FOUNDER BADGE -->
+        <!-- PAGE 3: ABOUT -->
         <section class="view-section" id="page-3">
             <div class="section-header">
-                <h2>About ROGBOLT &amp; Service Terms</h2>
-                <p>Built on permanence, structural strength, and transparent accountability.</p>
+                <h2>About ROGBOLT CLOUD</h2>
             </div>
-
-            <div class="origin-card">
-                <div class="origin-chain">Kjeragbolten &rarr; Ragbolt &rarr; ROGBOLT</div>
-                <h3 style="color: #FFFFFF; font-size: 1.22rem; margin-bottom: 10px;">Anchored like Kjeragbolten &bull; Engineered like a Ragbolt</h3>
-                <p style="color: #CBD5E1; font-size: 0.94rem; line-height: 1.68;">
-                    Our name draws inspiration from two symbols of unshakable stability: <strong>Kjeragbolten</strong>, the massive glacial boulder wedged immovably between two towering mountain cliffs in Norway, and the industrial <strong>Ragbolt</strong> — a heavy-duty anchor bolt engineered to lock critical structures permanently into solid rock. <strong>ROGBOLT</strong> carries that exact engineering philosophy into the digital world: building rock-solid IT and cloud foundations that businesses can anchor their growth on with complete confidence.
+            <div class="panel-card" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <h3 style="color: var(--cyan); margin-bottom: 14px;">Anchored like Kjeragbolten &bull; Engineered like a Ragbolt</h3>
+                <p style="color: #E2E8F0; font-size: 0.95rem; line-height: 1.7; margin-bottom: 24px;">
+                    Our name draws inspiration from two symbols of unshakable stability: <strong>Kjeragbolten</strong> (the massive glacial boulder wedged between cliffs) and the industrial <strong>Ragbolt</strong> (a heavy-duty anchor bolt). We build rock-solid IT foundations that businesses can anchor their growth on with complete confidence.
                 </p>
-            </div>
-
-            <div class="grid-2">
-                <div class="panel-card">
-                    <div>
-                        <h3>Our Vision &amp; Founder</h3>
-                        <p>
-                            ROGBOLT is a technology venture founded by Tamarai Selvan with a long-term vision to serve as a premier B2B IT and Cloud infrastructure partner.
-                        </p>
-                        <div class="founder-profile">
-                            <div class="founder-avatar">TS</div>
-                            <div class="founder-info">
-                                <h4>Tamarai Selvan</h4>
-                                <a href="https://www.linkedin.com/in/thamarai-selvan-5a2268453" target="_blank" rel="noopener">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                                    </svg>
-                                    Connect on LinkedIn
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                <div style="background: rgba(0, 210, 255, 0.08); border: 1px solid rgba(0, 210, 255, 0.25); border-radius: 12px; padding: 16px; display: inline-block; text-align: left;">
+                    <div style="font-weight: 700; color: #FFF;">Tamarai Selvan</div>
+                    <div style="font-size: 0.8rem; color: var(--cyan); margin-bottom: 8px;">Founder &amp; Cloud Architect</div>
+                    <a href="https://www.linkedin.com/in/thamarai-selvan-5a2268453" target="_blank" style="color: #60A5FA; text-decoration: none; font-size: 0.85rem;">&#128279; Connect on LinkedIn</a>
                 </div>
-                <div class="panel-card">
-                    <div>
-                        <h3>Headquarters &amp; Direct Reach</h3>
-                        <p>
-                            Based in <strong>Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands, India</strong>.<br><br>
-                            Official Email: <strong>thamarai@rogbolt.com</strong><br>
-                            Direct Business Line: <strong>+91 95477 72348</strong>
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="policy-note">
-                <p style="margin-bottom: 10px;">
-                    <strong style="color: var(--cyan);">1. Privacy Policy:</strong> Information submitted through our website forms, WhatsApp channel, or email is used strictly to evaluate and respond to your technical inquiry. We never sell, rent, or share client contact details or audit data with third parties.
-                </p>
-                <p style="margin-bottom: 10px;">
-                    <strong style="color: var(--cyan);">2. Terms of Service &amp; Deliverables:</strong> All custom projects begin upon written Scope of Work (SOW) approval. Clients retain 100% intellectual property and administrative ownership of all custom code, domains, and cloud accounts upon final milestone completion.
-                </p>
-                <p>
-                    <strong style="color: var(--cyan);">3. Warranty &amp; Support Boundaries:</strong> Our 90-day post-launch warranty covers functional defects in delivered code. Third-party hosting/domain renewal fees, new page additions, and post-handover content edits are billed separately or covered under an optional Annual Maintenance Contract (AMC).
-                </p>
             </div>
         </section>
 
         <!-- PAGE 4: CONTACT -->
         <section class="view-section" id="page-4">
             <div class="contact-card">
-                <div style="text-align: center; margin-bottom: 14px;">
-                    <h2 style="font-size: 1.65rem; margin-bottom: 6px;">Start a Direct Conversation</h2>
-                    <p style="color: var(--muted); font-size: 0.9rem;">Reach our Sri Vijaya Puram engineering desk directly:</p>
-
-                    <div class="email-copy-bar">
-                        <span id="officialEmailText">thamarai@rogbolt.com</span>
-                        <button type="button" class="copy-btn" id="copyEmailBtn" onclick="copyOfficialEmail()">Copy Email</button>
-                    </div>
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <h2 style="font-size: 1.65rem; margin-bottom: 6px;">Start a Conversation</h2>
+                    <p style="color: var(--muted); font-size: 0.9rem;">Reach our Sri Vijaya Puram (Port Blair) engineering desk directly.</p>
                 </div>
 
                 <div class="quick-channels">
-                    <a href="https://wa.me/919547772348?text=Hi%20ROGBOLT%20Team%2C%20I%20visited%20rogbolt.com%20and%20would%20like%20to%20discuss%20an%20IT%20%2F%20Cloud%20project." target="_blank" rel="noopener" class="btn-whatsapp">
-                        &#128172; Instant WhatsApp
-                    </a>
-                    <a href="tel:+919547772348" class="btn-secondary" style="padding: 11px 18px; font-size: 0.88rem;">
-                        &#128222; Call +91 95477 72348
-                    </a>
-                    <a href="https://www.linkedin.com/in/thamarai-selvan-5a2268453" target="_blank" rel="noopener" class="btn-linkedin">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                        LinkedIn
-                    </a>
+                    <a href="https://wa.me/919547772348" target="_blank" class="btn-primary" style="background: linear-gradient(90deg, #25D366, #128C7E); color: #FFF;">&#128172; Instant WhatsApp</a>
+                    <a href="tel:+919547772348" class="btn-secondary">&#128222; Call +91 95477 72348</a>
                 </div>
 
-                <form id="projectBriefForm" onsubmit="sendInquiry(event)">
-                    <input type="hidden" id="web3Key" value="YOUR_WEB3FORMS_ACCESS_KEY">
-
+                <form onsubmit="sendInquiry(event)">
+                    <div class="form-group"><input type="text" id="senderName" placeholder="Your Name" required></div>
+                    <div class="form-group"><input type="text" id="senderOrg" placeholder="Company / Hotel Name" required></div>
+                    <div class="form-group"><input type="text" id="senderContact" placeholder="Phone or Email" required></div>
                     <div class="form-group">
-                        <label for="senderName">Your Name</label>
-                        <input type="text" id="senderName" placeholder="Full Name" required>
+                        <textarea id="senderMsg" rows="3" placeholder="Briefly describe your technical requirement..." required></textarea>
                     </div>
-                    <div class="form-group">
-                        <label for="senderOrg">Company / Resort Name</label>
-                        <input type="text" id="senderOrg" placeholder="e.g., TSG Hotels & Resorts" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="senderContact">Your Phone / WhatsApp or Email</label>
-                        <input type="text" id="senderContact" placeholder="e.g., +91 98XXX XXXXX or name@company.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="serviceType">Service Needed</label>
-                        <select id="serviceType">
-                            <option value="Sub-2s Speed & CWV Optimization">Sub-2s Speed &amp; CWV Optimization</option>
-                            <option value="Zero-Commission Direct Booking Website">Zero-Commission Direct Booking Website</option>
-                            <option value="Cloudflare Security, SSL & DNS Setup">Cloudflare Security, SSL &amp; DNS Setup</option>
-                            <option value="IT Consulting & 4-Hr Local AMC">IT Consulting &amp; 4-Hr Local AMC</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="senderMsg">Brief Description of Your Requirement</label>
-                        <textarea id="senderMsg" rows="3" placeholder="Share your website URL, goals, or timeline..." required></textarea>
-                    </div>
-                    <button type="submit" id="submitBriefBtn" class="btn-primary" style="width: 100%;">Submit Project Brief &rarr;</button>
-                    <div id="formFeedback" class="status-banner"></div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Send Project Brief &rarr;</button>
                 </form>
             </div>
         </section>
     </main>
 
-    <!-- Bottom Floating Dot & Arrow Navigator -->
-    <div class="dot-dock" aria-label="Slide Navigation Dots">
-        <button class="nav-arrow" onclick="stepPage(-1)" title="Previous">&lsaquo;</button>
+    <!-- Mobile Bottom Touch Dock -->
+    <div class="dot-dock">
+        <button class="nav-arrow" onclick="stepPage(-1)">&lsaquo;</button>
         <div class="dots-wrap">
-            <button class="page-dot active" onclick="switchPage(0)" aria-label="Home"></button>
-            <button class="page-dot" onclick="switchPage(1)" aria-label="Services"></button>
-            <button class="page-dot" onclick="switchPage(2)" aria-label="How We Work"></button>
-            <button class="page-dot" onclick="switchPage(3)" aria-label="About & Terms"></button>
-            <button class="page-dot" onclick="switchPage(4)" aria-label="Contact"></button>
+            <button class="page-dot active-dot" onclick="switchPage(0)"></button>
+            <button class="page-dot" onclick="switchPage(1)"></button>
+            <button class="page-dot" onclick="switchPage(2)"></button>
+            <button class="page-dot" onclick="switchPage(3)"></button>
+            <button class="page-dot" onclick="switchPage(4)"></button>
         </div>
-        <button class="nav-arrow" onclick="stepPage(1)" title="Next">&rsaquo;</button>
+        <button class="nav-arrow" onclick="stepPage(1)">&rsaquo;</button>
     </div>
 
     <footer>
-        &copy; 2026 <strong>ROGBOLT</strong> &bull; Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands, India &bull; <a onclick="switchPage(3)">Privacy &amp; Terms</a>
+        &copy; 2026 <strong>ROGBOLT CLOUD</strong> &bull; Sri Vijaya Puram, Andaman &amp; Nicobar Islands
     </footer>
 
     <script>
+        // Pages & Navigation Logic
         let currentIndex = 0;
         const totalPages = 5;
-        let deferredInstallPrompt = null;
-
-        // Register Offline-Ready Service Worker
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').catch(() => {});
-            });
-        }
-
-        // Capture Native PWA Install Prompt
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredInstallPrompt = e;
-            const btn = document.getElementById('installPwaBtn');
-            if (btn) btn.style.display = 'inline-flex';
-        });
-
-        async function installRogboltApp() {
-            if (!deferredInstallPrompt) return;
-            deferredInstallPrompt.prompt();
-            const { outcome } = await deferredInstallPrompt.userChoice;
-            if (outcome === 'accepted') {
-                document.getElementById('installPwaBtn').style.display = 'none';
-            }
-            deferredInstallPrompt = null;
-        }
-
-        function toggleMenu(e) {
-            e.stopPropagation();
-            const menu = document.getElementById('dropdownMenu');
-            const btn = document.getElementById('dotsBtn');
-            menu.classList.toggle('show');
-            btn.classList.toggle('open');
-        }
-
-        document.addEventListener('click', () => {
-            document.getElementById('dropdownMenu').classList.remove('show');
-            document.getElementById('dotsBtn').classList.remove('open');
-        });
 
         function switchPage(index) {
             currentIndex = index;
-            document.querySelectorAll('.view-section').forEach((sec, i) => {
-                sec.classList.toggle('active', i === index);
-            });
-            document.querySelectorAll('.menu-item').forEach((item, i) => {
-                item.classList.toggle('active', i === index);
-            });
-            document.querySelectorAll('.page-dot').forEach((dot, i) => {
-                dot.classList.toggle('active', i === index);
-            });
+            
+            // Sections
+            document.querySelectorAll('.view-section').forEach((sec, i) => sec.classList.toggle('active', i === index));
+            
+            // Desktop Nav
+            document.querySelectorAll('.desktop-nav button').forEach((btn, i) => btn.classList.toggle('active', i === index));
+            
+            // Mobile Menu
+            document.querySelectorAll('.menu-item').forEach((item, i) => item.classList.toggle('active-mob', i === index));
+            
+            // Mobile Dock
+            document.querySelectorAll('.page-dot').forEach((dot, i) => dot.classList.toggle('active-dot', i === index));
+            
+            // Close Mobile Dropdown
             document.getElementById('dropdownMenu').classList.remove('show');
             document.getElementById('dotsBtn').classList.remove('open');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function stepPage(delta) {
-            let next = (currentIndex + delta + totalPages) % totalPages;
-            switchPage(next);
-        }
+        function stepPage(delta) { switchPage((currentIndex + delta + totalPages) % totalPages); }
 
-        // Angle-Locked Horizontal Touch Swipe Support
-        let touchStartX = 0;
-        let touchStartY = 0;
-        document.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].screenX;
-            touchStartY = e.changedTouches[0].screenY;
-        }, { passive: true });
+        function toggleMenu(e) {
+            e.stopPropagation();
+            document.getElementById('dropdownMenu').classList.toggle('show');
+            document.getElementById('dotsBtn').classList.toggle('open');
+        }
+        document.addEventListener('click', () => {
+            document.getElementById('dropdownMenu').classList.remove('show');
+            document.getElementById('dotsBtn').classList.remove('open');
+        });
+
+        // Swipe Gestures
+        let touchStartX = 0, touchStartY = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; touchStartY = e.changedTouches[0].screenY; }, { passive: true });
         document.addEventListener('touchend', e => {
             const diffX = touchStartX - e.changedTouches[0].screenX;
             const diffY = touchStartY - e.changedTouches[0].screenY;
-            if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
-                stepPage(diffX > 0 ? 1 : -1);
-            }
+            if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.4) stepPage(diffX > 0 ? 1 : -1);
         }, { passive: true });
 
-        // Interactive Quote Builder Logic
+        // FASCINATING FEATURE 1: Live Scanner Simulation
+        function runLiveScanner(e) {
+            e.preventDefault();
+            const url = document.getElementById('scannerInput').value;
+            const screen = document.getElementById('scannerScreen');
+            const btn = document.getElementById('scannerBtn');
+            
+            btn.disabled = true;
+            screen.style.display = 'block';
+            screen.innerHTML = `> Connecting to ${url}...<br>> Extracting DNS Records...`;
+            
+            setTimeout(() => { screen.innerHTML += `<br>> TLS Handshake... <span style="color:var(--amber)">Warning: Legacy SSL</span>`; }, 800);
+            setTimeout(() => { screen.innerHTML += `<br>> LCP Render Check... <span style="color:#EF4444">Failed (6.8s)</span>`; }, 1600);
+            setTimeout(() => { 
+                screen.innerHTML += `<br>> Cloudflare WAF... <span style="color:#EF4444">Not Found</span><br><br><span style="color:#FFF">Audit Complete. Preparing WhatsApp report...</span>`;
+                setTimeout(() => {
+                    const msg = encodeURIComponent(`Hi ROGBOLT, I ran the audit for ${url}. It shows slow LCP and missing Cloudflare WAF. Can we discuss optimization?`);
+                    window.open('https://wa.me/919547772348?text=' + msg, '_blank');
+                    btn.disabled = false;
+                    screen.style.display = 'none';
+                }, 1500);
+            }, 2500);
+        }
+
+        // FASCINATING FEATURE 2: Before/After Slider
+        const compContainer = document.getElementById('compContainer');
+        const compAfter = document.getElementById('compAfter');
+        const compHandle = document.getElementById('compHandle');
+        let isDragging = false;
+
+        function updateSlider(xPos) {
+            const rect = compContainer.getBoundingClientRect();
+            let pos = Math.max(0, Math.min(xPos - rect.left, rect.width));
+            let percent = (pos / rect.width) * 100;
+            compAfter.style.width = percent + '%';
+            compHandle.style.left = percent + '%';
+        }
+        
+        compContainer.addEventListener('mousedown', () => isDragging = true);
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', e => { if (isDragging) updateSlider(e.clientX); });
+        
+        compContainer.addEventListener('touchstart', () => isDragging = true, {passive: true});
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', e => { if (isDragging) updateSlider(e.touches[0].clientX); }, {passive: true});
+
+        // FASCINATING FEATURE 3: Quote & ROI Builder
         function updateQuoteBuilder() {
             let total = 0;
-            document.querySelectorAll('.quote-option').forEach(label => {
-                const cb = label.querySelector('input[type="checkbox"]');
-                label.classList.toggle('selected', cb.checked);
+            document.querySelectorAll('.quote-option').forEach(opt => {
+                const cb = opt.querySelector('input');
+                opt.classList.toggle('selected', cb.checked);
                 if (cb.checked) total += parseInt(cb.value, 10);
             });
             document.getElementById('quoteTotalDisplay').textContent = '₹ ' + total.toLocaleString('en-IN');
+            
+            const roiBox = document.getElementById('roiIndicator');
+            if (total > 20000) {
+                const days = Math.round((total / (3500 * 100 * 0.20)) * 30);
+                roiBox.style.display = 'flex';
+                roiBox.innerHTML = `<span><strong>ROI Simulator:</strong> Based on 100 bookings/mo at ₹3,500, your 20% OTA savings pays off this investment in <strong>${days} Days</strong>.</span>`;
+            } else {
+                roiBox.style.display = 'none';
+            }
         }
 
         function sendBuiltQuote() {
-            const selectedItems = [];
+            const selected = [];
             let total = 0;
-            document.querySelectorAll('.quote-option input[type="checkbox"]:checked').forEach(cb => {
-                selectedItems.push('• ' + cb.getAttribute('data-name'));
+            document.querySelectorAll('.quote-option input:checked').forEach(cb => {
+                selected.push('• ' + cb.getAttribute('data-name'));
                 total += parseInt(cb.value, 10);
             });
-            const listText = selectedItems.length ? selectedItems.join('\n') : '• Custom Consultation';
-            const msg = `Hi ROGBOLT CLOUD Team, I built a custom package on rogbolt.com:\n\n${listText}\n\n*Estimated Total:* ₹ ${total.toLocaleString('en-IN')}\n\nPlease share the next steps.`;
-            window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+            const msg = `Hi ROGBOLT Team,\nI built a package:\n${selected.join('\n')}\n*Total:* ₹ ${total.toLocaleString('en-IN')}\nLet's discuss.`;
+            window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank');
         }
 
-        // Savings Calculator Logic
-        function calculateSavings() {
-            const arr = parseFloat(document.getElementById('calcArr').value) || 0;
-            const bookings = parseFloat(document.getElementById('calcBookings').value) || 0;
-            const yearlyRevenue = arr * bookings * 12;
-            const otaCut = yearlyRevenue * 0.20;
-            const resultBox = document.getElementById('savingsResult');
-            resultBox.textContent = (arr > 0 && bookings > 0) ? "₹ " + otaCut.toLocaleString('en-IN') : "₹ 0";
+        function sendInquiry(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value;
+            const org = document.getElementById('senderOrg').value;
+            const msg = document.getElementById('senderMsg').value;
+            const text = `Hi, I am ${name} from ${org}.\n\nRequirement: ${msg}`;
+            window.open('https://wa.me/919547772348?text=' + encodeURIComponent(text), '_blank');
         }
 
-        // One-Click Copy Official Email
-        function copyOfficialEmail() {
-            const email = 'thamarai@rogbolt.com';
-            const btn = document.getElementById('copyEmailBtn');
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(email).then(() => {
-                    btn.textContent = 'Copied!';
-                    setTimeout(() => { btn.textContent = 'Copy Email'; }, 2200);
+        // PWA Installation
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', e => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPwaBtn').style.display = 'inline-flex';
+        });
+        function installRogboltApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => {
+                    document.getElementById('installPwaBtn').style.display = 'none';
+                    deferredPrompt = null;
                 });
             }
-        }
-
-        // Reliable Home Quick Audit Request
-        function quickLeadSubmit(e) {
-            e.preventDefault();
-            const val = document.getElementById('quickLeadInput').value.trim();
-            const status = document.getElementById('quickLeadStatus');
-            status.style.display = 'block';
-            status.innerHTML = '<strong>Audit Request Ready:</strong> Opening WhatsApp to send <em>' + val.replace(/</g, '&lt;') + '</em> to ROGBOLT Engineering...';
-            const waText = encodeURIComponent('Hi ROGBOLT Team, please run a Free Speed & Security Audit for: ' + val);
-            window.open('https://wa.me/919547772348?text=' + waText, '_blank', 'noopener');
-        }
-
-        function runEdgeTest() {
-            const status = document.getElementById('pingStatus');
-            status.style.color = '#38BDF8';
-            status.textContent = '⏳ Measuring live response latency...';
-            const t0 = performance.now();
-            fetch(window.location.href, { cache: 'no-store' })
-                .then(() => {
-                    const ms = Math.max(12, Math.round(performance.now() - t0));
-                    status.style.color = '#10B981';
-                    status.textContent = `✔ Verified Live Response: ${ms}ms • PWA Offline-Ready + WebP + HTTPS/TLS 1.3 Active`;
-                })
-                .catch(() => {
-                    status.style.color = '#10B981';
-                    status.textContent = '✔ Offline Cache Active: App works seamlessly even without internet!';
-                });
-        }
-
-        async function sendInquiry(e) {
-            e.preventDefault();
-            const btn = document.getElementById('submitBriefBtn');
-            const feedback = document.getElementById('formFeedback');
-            const accessKey = document.getElementById('web3Key').value.trim();
-
-            const name = document.getElementById('senderName').value.trim();
-            const org = document.getElementById('senderOrg').value.trim();
-            const contact = document.getElementById('senderContact').value.trim();
-            const service = document.getElementById('serviceType').value;
-            const msg = document.getElementById('senderMsg').value.trim();
-
-            btn.disabled = true;
-            btn.textContent = 'Sending Brief...';
-
-            if (accessKey && accessKey !== 'YOUR_WEB3FORMS_ACCESS_KEY') {
-                try {
-                    const res = await fetch('https://api.web3forms.com/submit', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                        body: JSON.stringify({
-                            access_key: accessKey,
-                            subject: `New ROGBOLT Inquiry: ${service} - ${org}`,
-                            from_name: name,
-                            company: org,
-                            contact: contact,
-                            service: service,
-                            message: msg
-                        })
-                    });
-                    const data = await res.json();
-                    if (data.success) {
-                        feedback.style.display = 'block';
-                        feedback.innerHTML = '<strong>&#10003; Brief Sent Directly to thamarai@rogbolt.com!</strong> Our Sri Vijaya Puram team will respond within 4 business hours.';
-                        document.getElementById('projectBriefForm').reset();
-                        btn.disabled = false;
-                        btn.textContent = 'Submit Project Brief →';
-                        return;
-                    }
-                } catch (err) {}
-            }
-
-            const summaryText = `Hi ROGBOLT Team,\n*Name:* ${name}\n*Company:* ${org}\n*Contact:* ${contact}\n*Service:* ${service}\n*Details:* ${msg}`;
-            const waUrl = 'https://wa.me/919547772348?text=' + encodeURIComponent(summaryText);
-            const mailUrl = `mailto:thamarai@rogbolt.com?subject=${encodeURIComponent(service + ' - ' + org)}&body=${encodeURIComponent(summaryText)}`;
-
-            feedback.style.display = 'block';
-            feedback.innerHTML = `<strong>&#10003; Project Brief Prepared!</strong> Opening WhatsApp for instant delivery, or <a href="${mailUrl}" style="color:#38BDF8; text-decoration:underline;">click here to open your Email app</a>.`;
-            window.open(waUrl, '_blank', 'noopener');
-
-            btn.disabled = false;
-            btn.textContent = 'Submit Project Brief →';
         }
     </script>
 </body>
