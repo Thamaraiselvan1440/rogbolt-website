@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ROGBOLT CLOUD | Enterprise IT, Cloud Security & Sub-2s Web Engineering</title>
-    <meta name="description" content="ROGBOLT CLOUD builds sub-2-second websites, Cloudflare Edge security, and commission-free booking engines in Sri Vijaya Puram (Port Blair). Call +91 95477 72348.">
-    <meta name="keywords" content="ROGBOLT, Rogbolt, rogbolt.com, ROGBOLT CLOUD, Rogbolt Cloud, Ragbolt, Kjeragbolten, Rogbolt Sri Vijaya Puram, Rogbolt Port Blair, B2B IT Services Andaman, Cloud Security India">
-    <meta name="author" content="ROGBOLT">
+    <title>ROGBOLT CLOUD | Cloud Computing (SaaS/PaaS/IaaS), Software & AI Consulting</title>
+    <meta name="description" content="ROGBOLT CLOUD delivers Cloud Computing (SaaS, PaaS, IaaS), Software & Mobile App Development, AI, Cybersecurity, and Managed IT Services in India and worldwide. Call +91 95477 72348.">
+    <meta name="keywords" content="ROGBOLT, ROGBOLT CLOUD, Cloud Computing SaaS PaaS IaaS, Software Development, Mobile App Development, IT Consulting, Cybersecurity, Data Analytics, AI Solutions, Sri Vijaya Puram, Port Blair, India">
+    <meta name="author" content="ROGBOLT CLOUD">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <meta name="theme-color" content="#040916">
     <link rel="canonical" href="https://rogbolt.com/">
@@ -28,8 +28,8 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ROGBOLT CLOUD">
-    <meta property="og:title" content="ROGBOLT CLOUD | Enterprise IT & Sub-2s Cloud Architecture">
-    <meta property="og:description" content="Anchored like Kjeragbolten, Engineered like a Ragbolt. Sub-2-second web platforms, Cloudflare Edge security, and direct booking engines.">
+    <meta property="og:title" content="ROGBOLT CLOUD | Cloud, Software Engineering & AI Consulting">
+    <meta property="og:description" content="Anchored like Kjeragbolten, Engineered like a Ragbolt. Cloud SaaS/PaaS/IaaS, Custom Software & Mobile Apps, Cybersecurity, and AI Consulting.">
     <meta property="og:url" content="https://rogbolt.com/">
     <meta property="og:image" content="https://rogbolt.com/logo-full.webp">
 
@@ -70,8 +70,9 @@
             --royal: #0066FF;
             --emerald: #10B981;
             --amber: #F59E0B;
+            --purple: #8B5CF6;
             --linkedin: #0A66C2;
-            --border: rgba(0, 210, 255, 0.24);
+            --border: rgba(0, 210, 255, 0.25);
             --font-scale: 1;
             --line-scale: 1.6;
         }
@@ -81,7 +82,7 @@
             --bg-card: #0A0A0A;
             --text-main: #FFFFFF;
             --text-muted: #E2E8F0;
-            --border: rgba(0, 210, 255, 0.65);
+            --border: rgba(0, 210, 255, 0.7);
         }
         * {
             margin: 0;
@@ -90,9 +91,7 @@
             font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-        html {
-            font-size: calc(16px * var(--font-scale));
-        }
+        html { font-size: calc(16px * var(--font-scale)); }
         body {
             background: radial-gradient(circle at 50% 0%, #0D2247 0%, var(--bg-deep) 80%);
             color: var(--text-main);
@@ -104,7 +103,7 @@
             line-height: var(--line-scale);
         }
 
-        /* Ambient Video Backdrop */
+        /* Ambient Video Backdrop (video_1.mp4: Kjeragbolten -> Cloud Security & Global Globe) */
         .video-backdrop {
             position: fixed;
             inset: 0;
@@ -116,8 +115,8 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.28;
-            filter: saturate(1.2) contrast(1.1);
+            opacity: 0.42;
+            filter: saturate(1.15) contrast(1.08);
             transition: opacity 0.4s ease;
         }
         .video-overlay {
@@ -125,16 +124,16 @@
             inset: 0;
             z-index: -1;
             pointer-events: none;
-            background: radial-gradient(circle at 50% 25%, rgba(4, 9, 22, 0.5) 0%, rgba(4, 9, 22, 0.94) 85%);
+            background: radial-gradient(circle at 50% 25%, rgba(4, 9, 22, 0.42) 0%, rgba(4, 9, 22, 0.92) 88%);
         }
 
-        /* Enterprise Header (TCS-Style Top Bar) */
+        /* Enterprise Header (TCS & Infosys Style) */
         header {
             padding: 12px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(4, 9, 22, 0.94);
+            background: rgba(4, 9, 22, 0.92);
             backdrop-filter: blur(16px);
             border-bottom: 1px solid var(--border);
             position: sticky;
@@ -178,7 +177,7 @@
         .desktop-nav {
             display: none;
             align-items: center;
-            gap: 22px;
+            gap: 20px;
         }
         .desk-nav-item {
             background: transparent;
@@ -222,10 +221,7 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .icon-pill-btn:hover {
-            background: rgba(0, 210, 255, 0.2);
-            color: #FFFFFF;
-        }
+        .icon-pill-btn:hover { background: rgba(0, 210, 255, 0.2); color: #FFFFFF; }
         .install-app-btn {
             display: none;
             align-items: center;
@@ -252,7 +248,7 @@
             cursor: pointer;
         }
 
-        /* Full-Screen Enterprise Accordion Drawer (TCS-Style) */
+        /* Full-Screen Enterprise Mega-Menu Drawer */
         .enterprise-drawer {
             position: fixed;
             inset: 0;
@@ -288,39 +284,32 @@
             place-items: center;
         }
         .drawer-list {
-            margin: 18px 0;
+            margin: 16px 0;
             display: flex;
             flex-direction: column;
             gap: 6px;
         }
-        .drawer-accordion {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        }
+        .drawer-accordion { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
         .drawer-acc-btn {
             width: 100%;
             background: none;
             border: none;
             color: #FFFFFF;
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 700;
-            padding: 15px 4px;
+            padding: 14px 4px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
             text-align: left;
         }
-        .drawer-acc-btn span.chev {
-            color: var(--cyan);
-            transition: transform 0.25s ease;
-        }
-        .drawer-accordion.expanded .drawer-acc-btn span.chev {
-            transform: rotate(180deg);
-        }
+        .drawer-acc-btn span.chev { color: var(--cyan); transition: transform 0.25s ease; }
+        .drawer-accordion.expanded .drawer-acc-btn span.chev { transform: rotate(180deg); }
         .drawer-sublinks {
             display: none;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             padding: 0 8px 16px;
         }
         .drawer-accordion.expanded .drawer-sublinks { display: flex; }
@@ -330,7 +319,7 @@
             color: #CBD5E1;
             padding: 10px 14px;
             border-radius: 10px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             text-align: left;
             cursor: pointer;
@@ -342,14 +331,14 @@
             align-items: center;
             padding-top: 14px;
             border-top: 1px solid var(--border);
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
         }
 
         /* Main Stage */
         main {
             flex: 1;
-            max-width: 1120px;
+            max-width: 1140px;
             width: 100%;
             margin: 0 auto;
             padding: 24px 20px 104px;
@@ -368,27 +357,27 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* HERO & TCS 5-LEVEL AUTONOMY STEPPER */
+        /* HERO & 5-STAGE AUTONOMY STEPPER */
         .hero-box {
             text-align: center;
-            max-width: 900px;
+            max-width: 920px;
             margin: 0 auto;
         }
         .dynamic-greeting {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 700;
             color: var(--cyan);
             letter-spacing: 0.4px;
             margin-bottom: 6px;
         }
         .hero-logo-wrap {
-            margin: 0 auto 16px;
-            width: 164px;
-            height: 164px;
+            margin: 0 auto 14px;
+            width: 158px;
+            height: 158px;
             border-radius: 26px;
             padding: 5px;
-            background: linear-gradient(145deg, rgba(0, 210, 255, 0.45), rgba(0, 102, 255, 0.14));
-            box-shadow: 0 18px 46px rgba(0, 210, 255, 0.25);
+            background: linear-gradient(145deg, rgba(0, 210, 255, 0.5), rgba(0, 102, 255, 0.16));
+            box-shadow: 0 18px 46px rgba(0, 210, 255, 0.28);
             animation: floatLogo 4.5s ease-in-out infinite;
         }
         @keyframes floatLogo {
@@ -404,7 +393,7 @@
             background: #081226;
         }
         h1 {
-            font-size: clamp(1.9rem, 4.3vw, 3.2rem);
+            font-size: clamp(1.9rem, 4.3vw, 3.25rem);
             font-weight: 800;
             line-height: 1.16;
             margin-bottom: 12px;
@@ -413,14 +402,41 @@
             -webkit-text-fill-color: transparent;
         }
         .lead {
-            color: #CBD5E1;
+            color: #E2E8F0;
             font-size: 1rem;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
         }
 
-        /* TCS-Inspired Interactive 5-Level Cloud & AI Autonomy Stepper */
+        /* 3 Core Practice Pills (MOA-Aligned) */
+        .practice-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .practice-pill {
+            background: rgba(8, 19, 40, 0.85);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            color: #FFFFFF;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.2s ease;
+        }
+        .practice-pill:hover {
+            background: rgba(0, 210, 255, 0.18);
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        /* TCS-Style 5-Level Autonomy Stepper */
         .autonomy-stage-card {
-            background: rgba(8, 19, 40, 0.9);
+            background: rgba(8, 19, 40, 0.86);
             border: 1px solid rgba(0, 210, 255, 0.35);
             border-radius: 20px;
             padding: 20px;
@@ -461,7 +477,7 @@
             display: flex;
             align-items: center;
             gap: 16px;
-            min-height: 78px;
+            min-height: 76px;
             margin-bottom: 16px;
         }
         .level-pin {
@@ -477,16 +493,8 @@
             flex-shrink: 0;
             box-shadow: 0 0 20px rgba(0, 210, 255, 0.45);
         }
-        .level-info h3 {
-            font-size: 1.15rem;
-            color: #FFFFFF;
-            margin-bottom: 3px;
-        }
-        .level-info p {
-            font-size: 0.88rem;
-            color: #CBD5E1;
-            line-height: 1.45;
-        }
+        .level-info h3 { font-size: 1.12rem; color: #FFFFFF; margin-bottom: 3px; }
+        .level-info p { font-size: 0.88rem; color: #CBD5E1; line-height: 1.45; }
         .stepper-track {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -498,7 +506,7 @@
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.12);
             color: var(--text-muted);
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 800;
             cursor: pointer;
             text-align: center;
@@ -511,24 +519,21 @@
             box-shadow: 0 0 14px rgba(0, 210, 255, 0.3);
         }
 
-        /* TCS-Style Horizontal Paginated Carousel ("What's New") */
+        /* TCS-Style Horizontal Paginated Carousel */
         .carousel-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin: 24px 0 12px;
+            margin: 22px 0 12px;
             text-align: left;
         }
         .carousel-counter {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 800;
             color: var(--cyan);
             letter-spacing: 1px;
         }
-        .carousel-controls {
-            display: flex;
-            gap: 8px;
-        }
+        .carousel-controls { display: flex; gap: 8px; }
         .circle-arrow {
             width: 36px;
             height: 36px;
@@ -541,10 +546,7 @@
             display: grid;
             place-items: center;
         }
-        .circle-arrow:hover {
-            background: var(--cyan);
-            color: #030A17;
-        }
+        .circle-arrow:hover { background: var(--cyan); color: #030A17; }
         .news-carousel {
             display: flex;
             gap: 16px;
@@ -566,11 +568,7 @@
             display: flex;
             flex-direction: column;
         }
-        .news-slide img {
-            width: 100%;
-            height: 135px;
-            object-fit: cover;
-        }
+        .news-slide img { width: 100%; height: 135px; object-fit: cover; }
         .news-slide-body {
             padding: 15px;
             display: flex;
@@ -578,16 +576,8 @@
             justify-content: space-between;
             flex: 1;
         }
-        .news-slide-body h4 {
-            font-size: 0.98rem;
-            color: #FFFFFF;
-            margin-bottom: 6px;
-        }
-        .news-slide-body p {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
+        .news-slide-body h4 { font-size: 0.98rem; color: #FFFFFF; margin-bottom: 6px; }
+        .news-slide-body p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; }
         .read-more-link {
             background: none;
             border: none;
@@ -610,17 +600,8 @@
             margin-top: 22px;
             box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
         }
-        .lead-capture-label {
-            font-size: 0.88rem;
-            color: #E2E8F0;
-            margin-bottom: 12px;
-            font-weight: 700;
-        }
-        .lead-capture-form {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        .lead-capture-label { font-size: 0.88rem; color: #E2E8F0; margin-bottom: 12px; font-weight: 700; }
+        .lead-capture-form { display: flex; flex-wrap: wrap; gap: 8px; }
         .lead-capture-form input {
             flex: 1;
             min-width: 210px;
@@ -642,13 +623,7 @@
             font-size: 0.9rem;
             cursor: pointer;
         }
-        .scanner-loader {
-            display: none;
-            margin-top: 14px;
-            color: var(--cyan);
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
+        .scanner-loader { display: none; margin-top: 14px; color: var(--cyan); font-size: 0.85rem; font-weight: 700; }
         .scanner-result {
             display: none;
             margin-top: 16px;
@@ -658,18 +633,8 @@
             padding: 16px;
             text-align: left;
         }
-        .scanner-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-        .scan-metric {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 10px;
-            border-radius: 8px;
-            text-align: center;
-        }
+        .scanner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+        .scan-metric { background: rgba(255, 255, 255, 0.05); padding: 10px; border-radius: 8px; text-align: center; }
         .scan-metric span { display: block; font-size: 0.68rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
         .scan-metric strong { font-size: 0.95rem; color: #fff; }
         .scan-metric.warn strong { color: #FB7185; }
@@ -708,25 +673,25 @@
             gap: 8px;
         }
 
-        /* Section Headers & Cards */
-        .section-header {
-            text-align: center;
-            margin-bottom: 24px;
+        /* Section Headers & Enterprise Service Cards */
+        .section-header { text-align: center; margin-bottom: 24px; }
+        .section-header h2 { font-size: clamp(1.6rem, 3.6vw, 2.35rem); margin-bottom: 8px; }
+        .section-header p { color: #CBD5E1; max-width: 720px; margin: 0 auto; }
+        .sub-divider {
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin: 26px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .section-header h2 {
-            font-size: clamp(1.6rem, 3.6vw, 2.35rem);
-            margin-bottom: 8px;
-        }
-        .section-header p {
-            color: #CBD5E1;
-            max-width: 680px;
-            margin: 0 auto;
-        }
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 18px;
-        }
+        .sub-divider::after { content: ""; flex: 1; height: 1px; background: rgba(0, 210, 255, 0.25); }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+
         .panel-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -736,10 +701,12 @@
             flex-direction: column;
             justify-content: space-between;
             backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
+        .panel-card:hover { transform: translateY(-4px); border-color: rgba(0, 210, 255, 0.55); }
         .card-media {
             width: 100%;
-            height: 165px;
+            height: 160px;
             overflow: hidden;
             position: relative;
             border-bottom: 1px solid rgba(0, 210, 255, 0.2);
@@ -756,9 +723,9 @@
             position: absolute;
             top: 10px;
             left: 10px;
-            background: rgba(4, 9, 22, 0.85);
-            border: 1px solid rgba(0, 210, 255, 0.4);
-            color: var(--cyan);
+            background: rgba(4, 9, 22, 0.88);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #34D399;
             font-size: 0.68rem;
             font-weight: 800;
             padding: 4px 10px;
@@ -773,13 +740,30 @@
             flex: 1;
         }
         .panel-card h3 { color: #FFFFFF; font-size: 1.12rem; margin-bottom: 8px; }
-        .panel-card p { color: var(--text-muted); font-size: 0.91rem; margin-bottom: 12px; }
+        .panel-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; }
+        .capability-list {
+            list-style: none;
+            margin-bottom: 14px;
+            font-size: 0.84rem;
+            color: #E2E8F0;
+        }
+        .capability-list li {
+            padding: 4px 0 4px 18px;
+            position: relative;
+        }
+        .capability-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--cyan);
+            font-weight: 800;
+        }
         .deliverable-box {
             background: rgba(4, 11, 24, 0.88);
             border-left: 3px solid var(--cyan);
             padding: 10px 12px;
             border-radius: 0 8px 8px 0;
-            font-size: 0.82rem;
+            font-size: 0.81rem;
             color: #CBD5E1;
         }
         .deliverable-box strong { color: var(--cyan); }
@@ -808,16 +792,8 @@
             padding: 12px 14px;
             cursor: pointer;
         }
-        .quote-option.selected {
-            border-color: var(--cyan);
-            background: rgba(0, 210, 255, 0.14);
-        }
-        .quote-option input[type="checkbox"] {
-            margin-top: 3px;
-            accent-color: var(--cyan);
-            width: 17px;
-            height: 17px;
-        }
+        .quote-option.selected { border-color: var(--cyan); background: rgba(0, 210, 255, 0.14); }
+        .quote-option input[type="checkbox"] { margin-top: 3px; accent-color: var(--cyan); width: 17px; height: 17px; }
         .quote-opt-title { font-size: 0.88rem; font-weight: 700; color: #FFFFFF; display: block; }
         .quote-opt-price { font-size: 0.78rem; color: var(--cyan); font-weight: 700; }
         .quote-summary-bar {
@@ -840,12 +816,7 @@
             padding: 22px;
             margin: 20px 0;
         }
-        .calc-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 14px;
-            margin: 14px 0;
-        }
+        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 14px 0; }
         .calc-input-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
         .calc-input-group input {
             width: 100%;
@@ -865,7 +836,7 @@
         }
         .calc-result span { display: block; font-size: 1.55rem; font-weight: 800; color: #34D399; margin-top: 4px; }
 
-        /* 4-Layer Architecture Stack ("Intelligence in Action" Style) */
+        /* 4-Layer Architecture Stack & Global Video */
         .stack-showcase {
             background: rgba(8, 19, 40, 0.92);
             border: 1px solid rgba(0, 210, 255, 0.35);
@@ -873,16 +844,13 @@
             padding: 20px;
             margin-bottom: 20px;
         }
-        .stack-layers {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 14px;
-        }
+        .stack-layers { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
         .stack-layer {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
             padding: 12px 16px;
             border-radius: 12px;
             background: linear-gradient(90deg, rgba(0, 102, 255, 0.16), rgba(0, 210, 255, 0.08));
@@ -893,7 +861,6 @@
         .stack-layer strong { color: #FFFFFF; font-size: 0.92rem; }
         .stack-layer span { color: var(--cyan); font-size: 0.78rem; font-weight: 700; }
 
-        /* Global Cloud Video Banner & Before/After Slider */
         .cloud-video-banner {
             position: relative;
             width: 100%;
@@ -1004,6 +971,37 @@
         }
         .warranty-pill strong { display: block; color: #34D399; font-size: 0.88rem; margin-bottom: 4px; }
 
+        /* Careers & Specialist Talent Network (Page 3) */
+        .talent-banner {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(0, 102, 255, 0.16));
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+        .role-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .role-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background: rgba(0, 210, 255, 0.14);
+            color: var(--cyan);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 50px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
         /* Leadership & Contact */
         .origin-card {
             background: linear-gradient(135deg, rgba(11, 28, 58, 0.92), rgba(6, 15, 34, 0.92));
@@ -1110,7 +1108,7 @@
             outline: none;
         }
 
-        /* TCS-STYLE FLOATING CORNER WIDGETS (Bottom-Left Accessibility + Bottom-Right Concierge) */
+        /* Floating Corner Widgets (Accessibility + Concierge) */
         .a11y-float-btn {
             position: fixed;
             left: 14px;
@@ -1144,7 +1142,7 @@
             cursor: pointer;
         }
 
-        /* Popover Panels for Accessibility & "What's on your mind?" */
+        /* Modals */
         .float-modal {
             position: fixed;
             inset: 0;
@@ -1188,20 +1186,16 @@
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(0, 210, 255, 0.28);
             border-radius: 14px;
-            padding: 16px;
+            padding: 15px;
             color: #FFFFFF;
             text-align: left;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            transition: border-color 0.2s, background 0.2s;
         }
-        .triage-option:hover {
-            border-color: var(--cyan);
-            background: rgba(0, 210, 255, 0.12);
-        }
+        .triage-option:hover { border-color: var(--cyan); background: rgba(0, 210, 255, 0.12); }
 
         /* MOBILE ONLY: Bottom Floating Dots */
         .dot-dock {
@@ -1248,7 +1242,7 @@
         footer a { color: var(--cyan); text-decoration: none; cursor: pointer; }
 
         /* DESKTOP MODE */
-        @media (min-width: 840px) {
+        @media (min-width: 860px) {
             .dot-dock { display: none !important; }
             .desktop-nav { display: flex; }
             .desk-cta-btn { display: inline-flex; }
@@ -1260,22 +1254,22 @@
     </style>
 </head>
 <body>
-    <!-- Ambient Video Backdrop (hero-processor.mp4) -->
+    <!-- Ambient Brand Story Video Backdrop (video_1.mp4: Kjeragbolten -> Cloud Security & Global Globe) -->
     <div class="video-backdrop">
         <video id="bgHeroVideo" autoplay loop muted playsinline poster="logo-full.webp">
-            <source src="hero-processor.mp4" type="video/mp4">
+            <source src="video_1.mp4" type="video/mp4">
         </video>
     </div>
     <div class="video-overlay"></div>
 
-    <!-- Floating Bottom-Left Accessibility Button (TCS-Style) -->
+    <!-- Floating Bottom-Left Accessibility Button -->
     <button class="a11y-float-btn" onclick="openModal('a11yModal')" aria-label="Accessibility Adjustments" title="Accessibility Settings">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/>
         </svg>
     </button>
 
-    <!-- Floating Bottom-Right "What's on your mind?" Button (TCS-Style) -->
+    <!-- Floating Bottom-Right "What's on your mind?" Button -->
     <button class="concierge-float-btn" onclick="openModal('triageModal')" aria-label="What's on your mind?" title="Quick Assistance">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/>
@@ -1288,15 +1282,15 @@
             <img src="logo-icon.webp" alt="ROGBOLT Logo" width="42" height="42" class="header-logo" loading="lazy">
             <div>
                 <div class="brand-title">ROGBOLT</div>
-                <div class="brand-sub">IT &bull; CLOUD &bull; DIGITAL</div>
+                <div class="brand-sub">CLOUD &bull; SOFTWARE &bull; AI</div>
             </div>
         </button>
 
         <nav class="desktop-nav">
             <button class="desk-nav-item active" onclick="switchPage(0)">Overview</button>
-            <button class="desk-nav-item" onclick="switchPage(1)">Solutions &amp; Quote</button>
-            <button class="desk-nav-item" onclick="switchPage(2)">Cloud Stack &amp; SLA</button>
-            <button class="desk-nav-item" onclick="switchPage(3)">Leadership</button>
+            <button class="desk-nav-item" onclick="switchPage(1)">Services &amp; Quote</button>
+            <button class="desk-nav-item" onclick="switchPage(2)">Architecture &amp; SLA</button>
+            <button class="desk-nav-item" onclick="switchPage(3)">Careers &amp; About</button>
             <button class="desk-nav-item" onclick="switchPage(4)">Contact</button>
         </nav>
 
@@ -1319,7 +1313,7 @@
         </div>
     </header>
 
-    <!-- Full-Screen Enterprise Accordion Menu Drawer (TCS-Style) -->
+    <!-- Full-Screen Enterprise Mega-Menu Drawer -->
     <div class="enterprise-drawer" id="enterpriseDrawer">
         <div>
             <div class="drawer-top">
@@ -1333,13 +1327,36 @@
             <div class="drawer-list">
                 <div class="drawer-accordion expanded">
                     <button class="drawer-acc-btn" onclick="toggleAccordion(this)">
-                        <span>What we do</span>
+                        <span>What we do (Available Now)</span>
                         <span class="chev">&#9662;</span>
                     </button>
                     <div class="drawer-sublinks">
-                        <button class="drawer-sublink" onclick="drawerGo(1)">Sub-2-Second Web Engineering</button>
-                        <button class="drawer-sublink" onclick="drawerGo(1)">Zero-Commission Resort Booking</button>
-                        <button class="drawer-sublink" onclick="drawerGo(1)">Cloudflare Edge Security &amp; DNS</button>
+                        <button class="drawer-sublink" onclick="drawerGo(1)">1. Cloud Computing (SaaS / PaaS / IaaS &amp; Hosting)</button>
+                        <button class="drawer-sublink" onclick="drawerGo(1)">2. Software, Mobile App &amp; Web Development</button>
+                        <button class="drawer-sublink" onclick="drawerGo(1)">3. IT Consulting, AI, Data Analytics &amp; Cybersecurity</button>
+                    </div>
+                </div>
+
+                <div class="drawer-accordion">
+                    <button class="drawer-acc-btn" onclick="toggleAccordion(this)">
+                        <span>Careers &amp; Talent Pool</span>
+                        <span class="chev">&#9662;</span>
+                    </button>
+                    <div class="drawer-sublinks">
+                        <button class="drawer-sublink" onclick="drawerGo(3)">Join ROGBOLT Engineering Talent Pool</button>
+                        <button class="drawer-sublink" onclick="drawerGo(3)">Open Specialist Roles (Cloud, Full-Stack, AI, Security)</button>
+                    </div>
+                </div>
+
+                <div class="drawer-accordion">
+                    <button class="drawer-acc-btn" onclick="toggleAccordion(this)">
+                        <span>Insights &amp; Interactive Tools</span>
+                        <span class="chev">&#9662;</span>
+                    </button>
+                    <div class="drawer-sublinks">
+                        <button class="drawer-sublink" onclick="drawerGo(0)">Live Website Speed &amp; Security Diagnostic</button>
+                        <button class="drawer-sublink" onclick="drawerGo(1)">Instant Quote Builder &amp; OTA Savings Calculator</button>
+                        <button class="drawer-sublink" onclick="drawerGo(2)">4-Layer Architecture &amp; Before/After Comparison</button>
                     </div>
                 </div>
 
@@ -1349,81 +1366,65 @@
                         <span class="chev">&#9662;</span>
                     </button>
                     <div class="drawer-sublinks">
-                        <button class="drawer-sublink" onclick="drawerGo(3)">Brand Origin (Kjeragbolten &rarr; Ragbolt)</button>
+                        <button class="drawer-sublink" onclick="drawerGo(3)">Brand Story: Kjeragbolten &rarr; Ragbolt &rarr; ROGBOLT</button>
                         <button class="drawer-sublink" onclick="drawerGo(3)">Founder: Tamarai Selvan</button>
-                        <button class="drawer-sublink" onclick="drawerGo(3)">Governance &amp; Privacy Terms</button>
-                    </div>
-                </div>
-
-                <div class="drawer-accordion">
-                    <button class="drawer-acc-btn" onclick="toggleAccordion(this)">
-                        <span>Insights &amp; Tools</span>
-                        <span class="chev">&#9662;</span>
-                    </button>
-                    <div class="drawer-sublinks">
-                        <button class="drawer-sublink" onclick="drawerGo(0)">Live Website Speed Diagnostic</button>
-                        <button class="drawer-sublink" onclick="drawerGo(1)">Instant Quote Builder &amp; OTA Calculator</button>
-                        <button class="drawer-sublink" onclick="drawerGo(2)">Before/After Performance Comparison</button>
-                    </div>
-                </div>
-
-                <div class="drawer-accordion">
-                    <button class="drawer-acc-btn" onclick="toggleAccordion(this)">
-                        <span>Warranties &amp; SLA</span>
-                        <span class="chev">&#9662;</span>
-                    </button>
-                    <div class="drawer-sublinks">
-                        <button class="drawer-sublink" onclick="drawerGo(2)">90-Day Bug-Free Code Warranty</button>
-                        <button class="drawer-sublink" onclick="drawerGo(2)">4-Hour Local Emergency SLA</button>
+                        <button class="drawer-sublink" onclick="drawerGo(2)">Warranties, 100% Ownership &amp; 4-Hr SLA</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="drawer-footer">
-            <span>&#127760; Global (En) &bull; Sri Vijaya Puram</span>
+            <span>&#127760; India &amp; Global &bull; Sri Vijaya Puram</span>
             <button class="btn-primary" style="padding: 8px 16px; font-size: 0.82rem;" onclick="drawerGo(4)">Contact us</button>
         </div>
     </div>
 
     <main id="swipeStage">
-        <!-- PAGE 0: ENTERPRISE HERO, 5-LEVEL STEPPER & CAROUSEL -->
+        <!-- PAGE 0: ENTERPRISE HERO, 5-STAGE STEPPER & CAROUSEL -->
         <section class="view-section active" id="page-0">
             <div class="hero-box">
-                <div class="dynamic-greeting" id="timeGreeting">Good Evening. Here's what's new at ROGBOLT</div>
+                <div class="dynamic-greeting" id="timeGreeting">Good Morning. Welcome to ROGBOLT CLOUD</div>
                 <div class="hero-logo-wrap">
-                    <img src="logo-full.webp" alt="ROGBOLT 3D Emblem" width="154" height="154" fetchpriority="high" loading="eager">
+                    <img src="logo-full.webp" alt="ROGBOLT 3D Emblem" width="148" height="148" fetchpriority="high" loading="eager">
                 </div>
-                <h1>Building Greater Digital Futures Through Cloud &amp; Speed</h1>
+                <h1>Cloud, Software &amp; AI Solutions Anchored for Growth</h1>
                 <p class="lead">
-                    Enterprise-grade web platforms, Cloudflare Edge defense, and zero-commission booking architecture engineered in Sri Vijaya Puram (Port Blair).
+                    Delivering Cloud Computing (SaaS/PaaS/IaaS), Custom Software &amp; Mobile Apps, Cybersecurity, and AI Consulting across India and global markets.
                 </p>
 
-                <!-- TCS-Inspired 5-Level Cloud & AI Maturity Stepper -->
+                <!-- 3 Core Business Pillars Pills -->
+                <div class="practice-pills">
+                    <button class="practice-pill" onclick="switchPage(1)">&#9729; Cloud (SaaS / PaaS / IaaS)</button>
+                    <button class="practice-pill" onclick="switchPage(1)">&#128187; Software &amp; Mobile Apps</button>
+                    <button class="practice-pill" onclick="switchPage(1)">&#129302; AI, Data &amp; Cybersecurity</button>
+                </div>
+
+                <!-- 5-Level Enterprise Maturity Stepper -->
                 <div class="autonomy-stage-card">
                     <div class="autonomy-header">
-                        <span class="autonomy-badge">5-Level Web + Cloud Autonomy Model</span>
-                        <button class="video-toggle-btn" id="videoPauseBtn" onclick="toggleBgVideo()">&#10074;&#10074; Pause BG</button>
+                        <span class="autonomy-badge">5-Stage Digital Transformation Model</span>
+                        <button class="video-toggle-btn" id="videoPauseBtn" onclick="toggleBgVideo()">&#10074;&#10074; Pause Video</button>
                     </div>
                     <div class="autonomy-display">
                         <div class="level-pin" id="levelNumPin">1</div>
                         <div class="level-info">
-                            <h3 id="levelTitle">Level 1: Sub-2s Foundation</h3>
-                            <p id="levelDesc">Eliminating heavy scripts and bloated templates to achieve sub-2-second mobile load speeds.</p>
+                            <h3 id="levelTitle">Stage 1: Sub-2s Web &amp; Digital Presence</h3>
+                            <p id="levelDesc">Designing, coding, and deploying high-speed websites and zero-commission booking platforms.</p>
                         </div>
                     </div>
                     <div class="stepper-track">
-                        <button class="step-pill active" onclick="setAutonomyLevel(0)">1 &bull; Speed</button>
-                        <button class="step-pill" onclick="setAutonomyLevel(1)">2 &bull; Edge WAF</button>
-                        <button class="step-pill" onclick="setAutonomyLevel(2)">3 &bull; Booking</button>
-                        <button class="step-pill" onclick="setAutonomyLevel(3)">4 &bull; AI Ops</button>
-                        <button class="step-pill" onclick="setAutonomyLevel(4)">5 &bull; Scale</button>
+                        <button class="step-pill active" onclick="setAutonomyLevel(0)">1 &bull; Web</button>
+                        <button class="step-pill" onclick="setAutonomyLevel(1)">2 &bull; Cloud</button>
+                        <button class="step-pill" onclick="setAutonomyLevel(2)">3 &bull; Apps</button>
+                        <button class="step-pill" onclick="setAutonomyLevel(3)">4 &bull; AI/Data</button>
+                        <button class="step-pill" onclick="setAutonomyLevel(4)">5 &bull; Managed</button>
                     </div>
                 </div>
 
-                <!-- TCS-Style Paginated Horizontal Carousel ("01 — 04") -->
+                <!-- Paginated Horizontal Carousel -->
                 <div class="carousel-header">
-                    <span class="carousel-counter" id="carouselCounter">01 &mdash; 04 &bull; FEATURED SOLUTIONS</span>
+                    <span class="carousel-counter" id="carouselCounter">01 &mdash; 04 &bull; AVAILABLE CAPABILITIES</span>
                     <div class="carousel-controls">
                         <button class="circle-arrow" onclick="scrollCarousel(-1)" aria-label="Previous Slide">&larr;</button>
                         <button class="circle-arrow" onclick="scrollCarousel(1)" aria-label="Next Slide">&rarr;</button>
@@ -1432,43 +1433,43 @@
 
                 <div class="news-carousel" id="whatsNewCarousel">
                     <div class="news-slide">
-                        <img src="pexels-resort.webp" alt="Island Resort Booking" loading="lazy">
+                        <img src="pexels-cloud.webp" alt="Cloud Computing SaaS PaaS IaaS" loading="lazy">
+                        <div class="news-slide-body">
+                            <div>
+                                <h4>Cloud Computing (SaaS / PaaS / IaaS)</h4>
+                                <p>Cloud hosting, migration, disaster recovery, backups, and subscription platforms.</p>
+                            </div>
+                            <button class="read-more-link" onclick="switchPage(1)">EXPLORE CLOUD &rarr;</button>
+                        </div>
+                    </div>
+                    <div class="news-slide">
+                        <img src="pexels-code.webp" alt="Software & Mobile App Development" loading="lazy">
+                        <div class="news-slide-body">
+                            <div>
+                                <h4>Software, Mobile Apps &amp; APIs</h4>
+                                <p>Custom business software, Android/iOS mobile applications, and sub-2s web portals.</p>
+                            </div>
+                            <button class="read-more-link" onclick="switchPage(1)">EXPLORE SOFTWARE &rarr;</button>
+                        </div>
+                    </div>
+                    <div class="news-slide">
+                        <img src="pexels-resort.webp" alt="Hospitality & Direct Booking Engines" loading="lazy">
                         <div class="news-slide-body">
                             <div>
                                 <h4>Zero-Commission Resort Booking</h4>
-                                <p>Direct reservation engines built for Andaman resorts to save 20% OTA fees.</p>
+                                <p>Direct reservation platforms for island resorts to save 20% OTA commissions.</p>
                             </div>
-                            <button class="read-more-link" onclick="switchPage(1)">EXPLORE SOLUTION &rarr;</button>
+                            <button class="read-more-link" onclick="switchPage(1)">CALCULATE SAVINGS &rarr;</button>
                         </div>
                     </div>
                     <div class="news-slide">
-                        <img src="pexels-cloud.webp" alt="Cloudflare Security" loading="lazy">
+                        <img src="pexels-hotel.webp" alt="AI, Cybersecurity & Managed Support" loading="lazy">
                         <div class="news-slide-body">
                             <div>
-                                <h4>Cloudflare Edge &amp; Zero-Trust DNS</h4>
-                                <p>Enterprise DDoS shielding, TLS 1.3 encryption, and verified business email.</p>
+                                <h4>AI, Cybersecurity &amp; Managed IT</h4>
+                                <p>System integration, data analytics, security hardening, and 24/7 support.</p>
                             </div>
                             <button class="read-more-link" onclick="switchPage(2)">VIEW ARCHITECTURE &rarr;</button>
-                        </div>
-                    </div>
-                    <div class="news-slide">
-                        <img src="pexels-code.webp" alt="Latency Optimization" loading="lazy">
-                        <div class="news-slide-body">
-                            <div>
-                                <h4>Sub-2s Latency Engineering</h4>
-                                <p>100/100 Core Web Vitals optimization for low-bandwidth island connectivity.</p>
-                            </div>
-                            <button class="read-more-link" onclick="switchPage(2)">COMPARE SPEED &rarr;</button>
-                        </div>
-                    </div>
-                    <div class="news-slide">
-                        <img src="pexels-hotel.webp" alt="Hospitality Web Portals" loading="lazy">
-                        <div class="news-slide-body">
-                            <div>
-                                <h4>High-Conversion Hotel Portals</h4>
-                                <p>WebP visual galleries with instant WhatsApp concierge integration.</p>
-                            </div>
-                            <button class="read-more-link" onclick="switchPage(1)">BUILD QUOTE &rarr;</button>
                         </div>
                     </div>
                 </div>
@@ -1477,10 +1478,10 @@
                 <div class="lead-capture-box">
                     <div class="lead-capture-label">&#128269; Instant Website Speed &amp; Security Diagnostic</div>
                     <form class="lead-capture-form" onsubmit="runLiveScanner(event)">
-                        <input type="text" id="scanUrlInput" placeholder="Enter website URL (e.g., yourhotel.com)" required>
+                        <input type="text" id="scanUrlInput" placeholder="Enter website URL (e.g., yourbusiness.com)" required>
                         <button type="submit" id="scanBtn">Run Diagnostic</button>
                     </form>
-                    <div class="scanner-loader" id="scanLoader">Analyzing TTFB latency, SSL/TLS 1.3 handshake, and WebP compression...</div>
+                    <div class="scanner-loader" id="scanLoader">Analyzing TTFB latency, SSL/TLS 1.3 handshake, and cloud edge posture...</div>
                     <div class="scanner-result" id="scanResultCard">
                         <p style="font-size: 0.84rem; color: #CBD5E1; margin-bottom: 10px;">Diagnostic Preview for: <strong id="scannedUrlText" style="color:#FFF;"></strong></p>
                         <div class="scanner-grid">
@@ -1489,12 +1490,12 @@
                                 <strong>Needs Audit</strong>
                             </div>
                             <div class="scan-metric warn">
-                                <span>Asset Weight</span>
+                                <span>Cloud Edge</span>
                                 <strong>Unoptimized</strong>
                             </div>
                             <div class="scan-metric good">
-                                <span>Edge Upgrade</span>
-                                <strong>Ready (&lt;2s)</strong>
+                                <span>ROGBOLT Target</span>
+                                <strong>Sub-2s Ready</strong>
                             </div>
                         </div>
                         <button type="button" class="btn-primary" style="width: 100%; padding: 10px;" onclick="sendAuditToWhatsApp()">Request Full Written Audit Report &rarr;</button>
@@ -1503,86 +1504,139 @@
             </div>
         </section>
 
-        <!-- PAGE 1: SOLUTIONS SHOWCASE, QUOTE BUILDER & CALCULATOR -->
+        <!-- PAGE 1: ALL ENTERPRISE SERVICES (AVAILABLE NOW), QUOTE BUILDER & CALCULATOR -->
         <section class="view-section" id="page-1">
             <div class="section-header">
-                <h2>Solutions &amp; Interactive Quote Builder</h2>
-                <p>Select your required engineering modules below for an instant transparent estimate.</p>
+                <h2>Enterprise Services &amp; Solutions</h2>
+                <p>Delivered by our core engineering team and vetted specialist network across India and global markets.</p>
             </div>
 
-            <div class="grid-2">
+            <div class="sub-divider">Core Practice Areas &mdash; Available Now</div>
+            <div class="grid-3">
+                <!-- Pillar 1: Cloud Computing & SaaS/PaaS/IaaS -->
                 <div class="panel-card">
                     <div class="card-media">
-                        <span class="card-tag-overlay">Hospitality &amp; Resorts</span>
-                        <img src="pexels-resort.webp" alt="Island Resort Direct Booking" loading="lazy">
+                        <span class="card-tag-overlay">Available Now</span>
+                        <img src="pexels-cloud.webp" alt="Cloud Computing SaaS PaaS IaaS" loading="lazy">
                     </div>
                     <div class="card-body">
                         <div>
-                            <h3>Zero-Commission Resort Booking</h3>
-                            <p>Custom mobile reservation portals that capture direct bookings without third-party OTA commissions.</p>
+                            <h3>1. Cloud Computing (SaaS / PaaS / IaaS)</h3>
+                            <p>End-to-end cloud infrastructure deployment, hosting, and subscription-based digital platforms.</p>
+                            <ul class="capability-list">
+                                <li>SaaS, PaaS &amp; IaaS Solution Architecture</li>
+                                <li>Cloud Hosting, Deployment &amp; Migration</li>
+                                <li>Automated Data Storage, Backup &amp; Disaster Recovery</li>
+                                <li>Subscription &amp; Usage-Based Digital Platforms</li>
+                            </ul>
                         </div>
-                        <div class="deliverable-box"><strong>Deliverable:</strong> Direct booking flow + WhatsApp reservation alert.</div>
+                        <div class="deliverable-box"><strong>Deliverable:</strong> Hardened cloud environment, full admin credentials &amp; backup policy.</div>
                     </div>
                 </div>
 
+                <!-- Pillar 2: Software & Application Development -->
                 <div class="panel-card">
                     <div class="card-media">
-                        <span class="card-tag-overlay">Cloud &amp; Security</span>
-                        <img src="pexels-cloud.webp" alt="Cloudflare Edge Security" loading="lazy">
+                        <span class="card-tag-overlay">Available Now</span>
+                        <img src="pexels-code.webp" alt="Software and Mobile App Development" loading="lazy">
                     </div>
                     <div class="card-body">
                         <div>
-                            <h3>Cloudflare Edge &amp; Enterprise Mail</h3>
-                            <p>Hardened DNSSEC routing, WAF firewall, TLS 1.3 encryption, and SPF/DKIM/DMARC email setup.</p>
+                            <h3>2. Software &amp; Application Development</h3>
+                            <p>Designing, coding, testing, customizing, licensing, and maintaining modern applications.</p>
+                            <ul class="capability-list">
+                                <li>Custom Enterprise Software &amp; Licensing</li>
+                                <li>Android &amp; iOS Mobile Applications</li>
+                                <li>Sub-2s Websites &amp; Zero-Commission Booking Engines</li>
+                                <li>REST APIs, Upgrades &amp; Lifecycle Maintenance</li>
+                            </ul>
                         </div>
-                        <div class="deliverable-box"><strong>Deliverable:</strong> Full admin keys + 4-hour local SLA in Port Blair.</div>
+                        <div class="deliverable-box"><strong>Deliverable:</strong> Production source code, mobile/web builds &amp; 90-day bug warranty.</div>
+                    </div>
+                </div>
+
+                <!-- Pillar 3: IT Consulting, Integration & Managed Services -->
+                <div class="panel-card">
+                    <div class="card-media">
+                        <span class="card-tag-overlay">Available Now</span>
+                        <img src="pexels-resort.webp" alt="IT Consulting, AI and Cybersecurity" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3>3. IT Consulting, AI &amp; Managed Services</h3>
+                            <p>Strategic technology advisory, artificial intelligence, and security for India and international clients.</p>
+                            <ul class="capability-list">
+                                <li>Systems Analysis, Architecture &amp; Digital Transformation</li>
+                                <li>System &amp; Network Integration + Database Management</li>
+                                <li>Cybersecurity Hardening, WAF &amp; Email Auth</li>
+                                <li>Data Analytics, AI Solutions &amp; Managed IT Support</li>
+                            </ul>
+                        </div>
+                        <div class="deliverable-box"><strong>Deliverable:</strong> Technical roadmap, security audit &amp; 4-hour local emergency SLA.</div>
                     </div>
                 </div>
             </div>
 
+            <!-- Interactive Quote Builder -->
             <div class="quote-builder-box">
-                <h3>&#9889; Instant Package &amp; Quote Builder</h3>
+                <h3>&#9889; Instant Project &amp; Service Quote Builder</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Select your required modules below to generate an instant transparent estimate:</p>
                 <div class="quote-options">
                     <label class="quote-option selected">
-                        <input type="checkbox" checked value="3500" data-name="Speed & Security Audit (₹3,500)" onchange="updateQuoteBuilder()">
+                        <input type="checkbox" checked value="3500" data-name="Speed & Cybersecurity Audit (₹3,500)" onchange="updateQuoteBuilder()">
                         <div>
-                            <span class="quote-opt-title">Speed &amp; Security Audit</span>
+                            <span class="quote-opt-title">Speed &amp; Cybersecurity Audit</span>
                             <span class="quote-opt-price">₹ 3,500 (One-Time)</span>
                         </div>
                     </label>
                     <label class="quote-option">
-                        <input type="checkbox" value="25000" data-name="Sub-2s Custom Website + Direct Booking (₹25,000)" onchange="updateQuoteBuilder()">
+                        <input type="checkbox" value="25000" data-name="Sub-2s Custom Website / Booking Platform (₹25,000)" onchange="updateQuoteBuilder()">
                         <div>
-                            <span class="quote-opt-title">Sub-2s Web + Direct Booking</span>
+                            <span class="quote-opt-title">Sub-2s Web / Booking Platform</span>
                             <span class="quote-opt-price">₹ 25,000 (One-Time)</span>
                         </div>
                     </label>
                     <label class="quote-option">
-                        <input type="checkbox" value="6500" data-name="Cloudflare Edge WAF + Business Email (₹6,500)" onchange="updateQuoteBuilder()">
+                        <input type="checkbox" value="55000" data-name="Custom Mobile App / SaaS MVP (₹55,000)" onchange="updateQuoteBuilder()">
                         <div>
-                            <span class="quote-opt-title">Cloudflare Security + Mail</span>
-                            <span class="quote-opt-price">₹ 6,500 (One-Time)</span>
+                            <span class="quote-opt-title">Mobile App / SaaS MVP Build</span>
+                            <span class="quote-opt-price">₹ 55,000+ (Project)</span>
                         </div>
                     </label>
                     <label class="quote-option">
-                        <input type="checkbox" value="3000" data-name="Monthly Care & 4-Hr Local SLA (₹3,000/mo)" onchange="updateQuoteBuilder()">
+                        <input type="checkbox" value="8500" data-name="Cloud Hosting, Migration & Backup Setup (₹8,500)" onchange="updateQuoteBuilder()">
                         <div>
-                            <span class="quote-opt-title">Monthly Care &amp; 4-Hr SLA</span>
-                            <span class="quote-opt-price">₹ 3,000 / month</span>
+                            <span class="quote-opt-title">Cloud Setup, Migration &amp; Backup</span>
+                            <span class="quote-opt-price">₹ 8,500 (One-Time)</span>
+                        </div>
+                    </label>
+                    <label class="quote-option">
+                        <input type="checkbox" value="15000" data-name="AI Workflow & Data Analytics Integration (₹15,000)" onchange="updateQuoteBuilder()">
+                        <div>
+                            <span class="quote-opt-title">AI &amp; Data Analytics Integration</span>
+                            <span class="quote-opt-price">₹ 15,000 (One-Time)</span>
+                        </div>
+                    </label>
+                    <label class="quote-option">
+                        <input type="checkbox" value="4000" data-name="Managed IT & 4-Hr SLA Support (₹4,000/mo)" onchange="updateQuoteBuilder()">
+                        <div>
+                            <span class="quote-opt-title">Managed IT &amp; 4-Hr SLA Support</span>
+                            <span class="quote-opt-price">₹ 4,000 / month</span>
                         </div>
                     </label>
                 </div>
                 <div class="quote-summary-bar">
                     <div>
-                        <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">ESTIMATED PACKAGE TOTAL</div>
+                        <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700;">ESTIMATED INVESTMENT TOTAL</div>
                         <div class="quote-total-val" id="quoteTotalDisplay">₹ 3,500</div>
                     </div>
                     <button type="button" class="btn-primary" onclick="sendBuiltQuote()">Send Quote via WhatsApp &rarr;</button>
                 </div>
             </div>
 
+            <!-- OTA Savings Calculator -->
             <div class="calc-box">
-                <h3>&#128181; Direct Booking Savings Calculator</h3>
+                <h3>&#128181; Hospitality Direct Booking Savings Calculator</h3>
                 <div class="calc-grid">
                     <div class="calc-input-group">
                         <label>Average Room Rate (₹)</label>
@@ -1603,45 +1657,42 @@
         <!-- PAGE 2: INTELLIGENCE IN ACTION STACK, GLOBAL VIDEO & BEFORE/AFTER -->
         <section class="view-section" id="page-2">
             <div class="section-header">
-                <h2>Architecture in Action &amp; Warranties</h2>
-                <p>4-layer vertical stack engineered for sub-2-second speed and zero-trust resilience.</p>
+                <h2>Enterprise Architecture &amp; Warranties</h2>
+                <p>Full-stack vertical integration backed by measurable benchmarks and written SLAs.</p>
             </div>
 
-            <!-- Global Cloud Video Banner (hero-cloud.mp4) -->
             <div class="cloud-video-banner">
                 <video autoplay loop muted playsinline poster="pexels-cloud.webp">
                     <source src="hero-cloud.mp4" type="video/mp4">
                 </video>
                 <div class="cloud-banner-content">
-                    <h3 style="font-size: 1.35rem; color: #FFFFFF; margin-bottom: 6px;">Intelligence in Action &bull; Global Edge Delivery</h3>
-                    <p style="font-size: 0.86rem; color: #E2E8F0;">Serving Port Blair businesses to international travelers in milliseconds across 300+ edge nodes.</p>
+                    <h3 style="font-size: 1.35rem; color: #FFFFFF; margin-bottom: 6px;">Global Cloud &amp; Edge Delivery Network</h3>
+                    <p style="font-size: 0.86rem; color: #E2E8F0;">Serving businesses in Sri Vijaya Puram, across India, and internationally with low-latency edge caching.</p>
                 </div>
             </div>
 
-            <!-- 4-Layer Architecture Stack -->
             <div class="stack-showcase">
-                <strong style="color: var(--cyan); font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase;">Vertical Engineering Stack</strong>
+                <strong style="color: var(--cyan); font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase;">ROGBOLT 4-Layer Technology Stack</strong>
                 <div class="stack-layers">
                     <div class="stack-layer">
-                        <strong>Layer 4: Direct Conversion &amp; Booking Flow</strong>
-                        <span>WhatsApp API + Zero-OTA Checkout</span>
+                        <strong>Layer 4: AI, Data Analytics &amp; Business Applications</strong>
+                        <span>Custom SaaS, Mobile Apps &amp; Direct Booking APIs</span>
                     </div>
                     <div class="stack-layer">
-                        <strong>Layer 3: Sub-2s Frontend &amp; WebP Media</strong>
-                        <span>100/100 Core Web Vitals</span>
+                        <strong>Layer 3: Sub-2s Web Engineering &amp; Database Management</strong>
+                        <span>100/100 Core Web Vitals &amp; High-Availability DBs</span>
                     </div>
                     <div class="stack-layer">
-                        <strong>Layer 2: Cloudflare Edge WAF &amp; Caching</strong>
-                        <span>TLS 1.3 + DDoS Mitigation</span>
+                        <strong>Layer 2: Cloud Infrastructure (PaaS / IaaS) &amp; Edge WAF</strong>
+                        <span>TLS 1.3, DDoS Defense &amp; Disaster Recovery Backups</span>
                     </div>
                     <div class="stack-layer">
-                        <strong>Layer 1: Hardened DNS &amp; Verified Mail</strong>
+                        <strong>Layer 1: Hardened DNS, Network Integration &amp; Auth Mail</strong>
                         <span>DNSSEC + SPF / DKIM / DMARC</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Interactive Before / After Speed Slider -->
             <div class="compare-wrapper">
                 <div class="compare-img compare-before">
                     <div class="comp-title">Legacy Heavy Website</div>
@@ -1658,22 +1709,65 @@
             <div class="warranty-strip">
                 <div class="warranty-pill"><strong>&#10003; Milestone Design Approval</strong> Approve staging prototype before paying final balance.</div>
                 <div class="warranty-pill"><strong>&#10003; 90-Day Bug-Free Warranty</strong> All delivered code defects fixed free for 90 days.</div>
-                <div class="warranty-pill"><strong>&#10003; 100% Client Ownership</strong> Full domain, GitHub &amp; Cloudflare keys — zero lock-in.</div>
+                <div class="warranty-pill"><strong>&#10003; 100% Client Ownership</strong> Full domain, source code &amp; cloud keys — zero lock-in.</div>
                 <div class="warranty-pill"><strong>&#10003; 4-Hour Local Emergency SLA</strong> Guaranteed response in Sri Vijaya Puram (9 AM – 9 PM IST).</div>
             </div>
         </section>
 
-        <!-- PAGE 3: LEADERSHIP & GOVERNANCE -->
+        <!-- PAGE 3: CAREERS (SPECIALIST TALENT NETWORK) & LEADERSHIP -->
         <section class="view-section" id="page-3">
             <div class="section-header">
-                <h2>Leadership &amp; Brand Architecture</h2>
-                <p>Anchored like Kjeragbolten &bull; Engineered like a Ragbolt.</p>
+                <h2>Careers, Talent Network &amp; Leadership</h2>
+                <p>Combining founder-led architectural precision with a vetted network of specialist engineers.</p>
+            </div>
+
+            <!-- Careers & Specialist Hiring Portal (TCS / Infosys Style) -->
+            <div class="talent-banner">
+                <span class="role-badge" style="background:rgba(16,185,129,0.2); color:#34D399; border-color:rgba(16,185,129,0.4);">ROGBOLT Engineering Talent Pool</span>
+                <h3 style="font-size:1.25rem; color:#FFFFFF; margin-bottom:6px;">Work With Us &mdash; Specialist &amp; Project-Based Hiring</h3>
+                <p style="font-size:0.9rem; color:#CBD5E1; margin-bottom:14px;">
+                    We actively collaborate with high-caliber engineers, cloud architects, and AI specialists across India to deliver enterprise-grade client projects on demand.
+                </p>
+                <div class="grid-2">
+                    <div class="role-card">
+                        <div>
+                            <span class="role-badge">Cloud &amp; DevOps</span>
+                            <h4 style="color:#FFF; margin-bottom:4px;">Cloud Infrastructure &amp; Security Engineer</h4>
+                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">AWS/GCP/Cloudflare, Linux hardening, CI/CD pipelines, backup &amp; disaster recovery.</p>
+                        </div>
+                        <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('Cloud & DevOps Specialist')">Apply to Talent Pool &rarr;</button>
+                    </div>
+                    <div class="role-card">
+                        <div>
+                            <span class="role-badge">Software &amp; Mobile</span>
+                            <h4 style="color:#FFF; margin-bottom:4px;">Full-Stack Web &amp; Mobile App Developer</h4>
+                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">React, Node.js, Python, Flutter/React Native, REST APIs, and sub-2s performance optimization.</p>
+                        </div>
+                        <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('Full-Stack & Mobile Developer')">Apply to Talent Pool &rarr;</button>
+                    </div>
+                    <div class="role-card">
+                        <div>
+                            <span class="role-badge">AI &amp; Data</span>
+                            <h4 style="color:#FFF; margin-bottom:4px;">AI Solutions &amp; Data Analytics Engineer</h4>
+                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">LLM integration, WhatsApp/Web AI agents, database optimization, and BI dashboards.</p>
+                        </div>
+                        <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('AI & Data Analytics Specialist')">Apply to Talent Pool &rarr;</button>
+                    </div>
+                    <div class="role-card">
+                        <div>
+                            <span class="role-badge">Cybersecurity</span>
+                            <h4 style="color:#FFF; margin-bottom:4px;">Application &amp; Network Security Analyst</h4>
+                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Vulnerability assessments, WAF rulesets, DNSSEC, and enterprise compliance audits.</p>
+                        </div>
+                        <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('Cybersecurity Analyst')">Apply to Talent Pool &rarr;</button>
+                    </div>
+                </div>
             </div>
 
             <div class="origin-card">
-                <h3 style="color: #FFFFFF; font-size: 1.2rem; margin-bottom: 10px;">Our Engineering Philosophy</h3>
-                <p style="color: #CBD5E1; font-size: 0.94rem;">
-                    Inspired by Norway's immovable glacial boulder <strong>Kjeragbolten</strong> and the heavy-duty structural <strong>Ragbolt</strong>, <strong>ROGBOLT CLOUD</strong> engineers resilient IT and cloud foundations that businesses can anchor their growth on with confidence.
+                <h3 style="color: #FFFFFF; font-size: 1.18rem; margin-bottom: 8px;">Brand Heritage: Kjeragbolten &rarr; Ragbolt &rarr; ROGBOLT</h3>
+                <p style="color: #CBD5E1; font-size: 0.92rem;">
+                    Inspired by Norway's immovable glacial boulder <strong>Kjeragbolten</strong> and the heavy-duty structural <strong>Ragbolt</strong>, <strong>ROGBOLT CLOUD</strong> engineers resilient IT and cloud foundations anchored for long-term enterprise growth.
                 </p>
             </div>
 
@@ -1681,8 +1775,8 @@
                 <div class="panel-card">
                     <div class="card-body">
                         <div>
-                            <h3>Founder &amp; Cloud Architect</h3>
-                            <p>Founded by Tamarai Selvan in Sri Vijaya Puram (Port Blair) to deliver enterprise-grade web engineering and cloud security.</p>
+                            <h3>Founder &amp; Managing Director</h3>
+                            <p>Founded by Tamarai Selvan in Sri Vijaya Puram (Port Blair) to build a globally competitive IT, Cloud, and AI services enterprise.</p>
                         </div>
                         <div class="founder-profile">
                             <div class="founder-avatar">TS</div>
@@ -1699,8 +1793,8 @@
                             <h3>Headquarters &amp; Direct Reach</h3>
                             <p>
                                 <strong>Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands, India</strong><br><br>
-                                Email: <strong>thamarai@rogbolt.com</strong><br>
-                                Phone / WhatsApp: <strong>+91 95477 72348</strong>
+                                Business &amp; Careers Email: <strong>thamarai@rogbolt.com</strong><br>
+                                Direct Desk: <strong>+91 95477 72348</strong>
                             </p>
                         </div>
                     </div>
@@ -1712,8 +1806,8 @@
         <section class="view-section" id="page-4">
             <div class="contact-card">
                 <div style="text-align: center; margin-bottom: 14px;">
-                    <h2 style="font-size: 1.65rem; margin-bottom: 6px;">Unlock Enterprise Speed &amp; Security</h2>
-                    <p style="color: var(--text-muted); font-size: 0.9rem;">Reach our Sri Vijaya Puram engineering desk directly:</p>
+                    <h2 style="font-size: 1.65rem; margin-bottom: 6px;">Start a Direct Conversation</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Reach our Sri Vijaya Puram engineering desk for projects or specialist partnerships:</p>
 
                     <div class="email-copy-bar">
                         <span>thamarai@rogbolt.com</span>
@@ -1733,16 +1827,17 @@
                         <input type="text" id="senderName" placeholder="Full Name" required>
                     </div>
                     <div class="form-group">
-                        <label>Company / Resort Name</label>
+                        <label>Company / Organization Name</label>
                         <input type="text" id="senderOrg" placeholder="e.g., TSG Hotels & Resorts" required>
                     </div>
                     <div class="form-group">
-                        <label>Service Needed</label>
+                        <label>Service / Inquiry Type</label>
                         <select id="serviceType">
-                            <option value="Sub-2s Speed & CWV Optimization">Sub-2s Speed &amp; CWV Optimization</option>
-                            <option value="Zero-Commission Direct Booking Website">Zero-Commission Direct Booking Website</option>
-                            <option value="Cloudflare Security, SSL & DNS Setup">Cloudflare Security, SSL &amp; DNS Setup</option>
-                            <option value="IT Consulting & 4-Hr Local AMC">IT Consulting &amp; 4-Hr Local AMC</option>
+                            <option value="Cloud Computing (SaaS / PaaS / IaaS)">Cloud Computing (SaaS / PaaS / IaaS)</option>
+                            <option value="Software & Mobile App Development">Software &amp; Mobile App Development</option>
+                            <option value="Sub-2s Website & Direct Booking Engine">Sub-2s Website &amp; Direct Booking Engine</option>
+                            <option value="IT Consulting, AI & Cybersecurity">IT Consulting, AI &amp; Cybersecurity</option>
+                            <option value="Managed IT & 4-Hr Local AMC">Managed IT &amp; 4-Hr Local AMC</option>
                         </select>
                     </div>
                     <button type="submit" class="btn-primary" style="width: 100%; border-radius: 12px;">Submit Project Brief &rarr;</button>
@@ -1751,7 +1846,7 @@
         </section>
     </main>
 
-    <!-- Accessibility Adjustments Modal (TCS-Style) -->
+    <!-- Accessibility Adjustments Modal -->
     <div class="float-modal" id="a11yModal" onclick="if(event.target===this)closeModal('a11yModal')">
         <div class="float-modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -1783,35 +1878,35 @@
         </div>
     </div>
 
-    <!-- "What's on your mind?" Triage Modal (TCS-Style) -->
+    <!-- "What's on your mind?" Triage Modal -->
     <div class="float-modal" id="triageModal" onclick="if(event.target===this)closeModal('triageModal')">
         <div class="float-modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <h3 style="font-size:1.25rem;">What's on your mind?</h3>
                 <button class="close-drawer-btn" style="width:34px; height:34px;" onclick="closeModal('triageModal')">&times;</button>
             </div>
-            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Tell us what you're looking for and we'll connect you immediately.</p>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Select how we can help you today:</p>
 
             <button class="triage-option" onclick="closeModal('triageModal'); switchPage(1);">
                 <div>
-                    <strong style="display:block; font-size:0.95rem;">Request for Services &amp; Quote</strong>
-                    <span style="font-size:0.78rem; color:var(--cyan);">Sub-2s websites, booking engines &amp; Cloudflare</span>
+                    <strong style="display:block; font-size:0.95rem;">Request Cloud, Software or AI Services</strong>
+                    <span style="font-size:0.78rem; color:var(--cyan);">SaaS/PaaS/IaaS, Apps, Websites &amp; Quote Builder</span>
                 </div>
                 <span>&rarr;</span>
             </button>
 
-            <button class="triage-option" onclick="closeModal('triageModal'); switchPage(0);">
+            <button class="triage-option" onclick="closeModal('triageModal'); switchPage(3);">
                 <div>
-                    <strong style="display:block; font-size:0.95rem;">Free Website Speed Audit</strong>
-                    <span style="font-size:0.78rem; color:var(--cyan);">Scan your hotel or business domain</span>
+                    <strong style="display:block; font-size:0.95rem;">Join as an Engineer / Specialist</strong>
+                    <span style="font-size:0.78rem; color:var(--cyan);">Apply to the ROGBOLT Engineering Talent Pool</span>
                 </div>
                 <span>&rarr;</span>
             </button>
 
-            <a href="https://wa.me/919547772348?text=Hi%20Tamarai%2C%20I%20would%20like%20to%20discuss%20a%20partnership%20or%20project%20with%20ROGBOLT%20CLOUD." target="_blank" rel="noopener" class="triage-option" style="text-decoration:none; margin-bottom:0;">
+            <a href="https://wa.me/919547772348?text=Hi%20Tamarai%2C%20I%20visited%20rogbolt.com%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" class="triage-option" style="text-decoration:none; margin-bottom:0;">
                 <div>
                     <strong style="display:block; font-size:0.95rem;">Direct Founder WhatsApp</strong>
-                    <span style="font-size:0.78rem; color:#34D399;">Chat live with Sri Vijaya Puram desk</span>
+                    <span style="font-size:0.78rem; color:#34D399;">Chat live with our Sri Vijaya Puram desk</span>
                 </div>
                 <span>&#128172;</span>
             </a>
@@ -1823,16 +1918,16 @@
         <button class="nav-arrow" onclick="stepPage(-1)" title="Previous">&lsaquo;</button>
         <div class="dots-wrap">
             <button class="page-dot active" onclick="switchPage(0)" aria-label="Home"></button>
-            <button class="page-dot" onclick="switchPage(1)" aria-label="Solutions"></button>
-            <button class="page-dot" onclick="switchPage(2)" aria-label="Stack"></button>
-            <button class="page-dot" onclick="switchPage(3)" aria-label="Leadership"></button>
+            <button class="page-dot" onclick="switchPage(1)" aria-label="Services"></button>
+            <button class="page-dot" onclick="switchPage(2)" aria-label="Architecture"></button>
+            <button class="page-dot" onclick="switchPage(3)" aria-label="Careers & About"></button>
             <button class="page-dot" onclick="switchPage(4)" aria-label="Contact"></button>
         </div>
         <button class="nav-arrow" onclick="stepPage(1)" title="Next">&rsaquo;</button>
     </div>
 
     <footer>
-        &copy; 2026 <strong>ROGBOLT CLOUD</strong> &bull; Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands &bull; <a onclick="switchPage(3)">Governance</a>
+        &copy; 2026 <strong>ROGBOLT CLOUD</strong> &bull; Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands &bull; <a onclick="switchPage(3)">Careers &amp; Governance</a>
     </footer>
 
     <script>
@@ -1841,26 +1936,26 @@
         let deferredInstallPrompt = null;
         let fontScale = 1;
 
-        // Time-Aware Dynamic Greeting (TCS-Style)
+        // Time-Aware Dynamic Greeting
         (function setDynamicGreeting() {
             const hr = new Date().getHours();
             const greet = hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening";
             const el = document.getElementById('timeGreeting');
-            if (el) el.textContent = `${greet}. Here's what's new at ROGBOLT CLOUD`;
+            if (el) el.textContent = `${greet}. Welcome to ROGBOLT CLOUD`;
         })();
 
-        // 5-Level Autonomy Stepper Data & Controls
+        // 5-Stage Enterprise Maturity Stepper
         const autonomyLevels = [
-            { num: "1", title: "Level 1: Sub-2s Foundation", desc: "Eliminating heavy scripts and bloated templates to achieve sub-2-second mobile load speeds." },
-            { num: "2", title: "Level 2: Cloudflare Edge Defense", desc: "Hardened DNSSEC, DDoS shielding, TLS 1.3 encryption, and authenticated business email." },
-            { num: "3", title: "Level 3: Zero-Commission Booking", desc: "Direct reservation flows and WhatsApp booking triggers that eliminate 20% OTA commissions." },
-            { num: "4", title: "Level 4: Automated Monitoring & 4-Hr SLA", desc: "Continuous uptime telemetry, automated backups, and rapid local engineering support." },
-            { num: "5", title: "Level 5: Global Edge Scale", desc: "Serving Port Blair resorts and enterprises instantaneously to international travelers worldwide." }
+            { num: "1", title: "Stage 1: Sub-2s Web & Digital Presence", desc: "Designing, coding, and deploying high-speed websites and zero-commission booking platforms." },
+            { num: "2", title: "Stage 2: Cloud Computing (SaaS / PaaS / IaaS)", desc: "Hosting, deploying, and managing scalable cloud infrastructure with automated backups and disaster recovery." },
+            { num: "3", title: "Stage 3: Custom Software, Mobile Apps & APIs", desc: "Building, testing, licensing, and maintaining tailored Android/iOS apps and enterprise software." },
+            { num: "4", title: "Stage 4: AI, Data Analytics & Cybersecurity", desc: "Integrating intelligent AI workflows, database analytics, and zero-trust security hardening." },
+            { num: "5", title: "Stage 5: Managed IT Services (India & Global)", desc: "Continuous monitoring, system integration, and 4-hour local SLA support." }
         ];
         let currentLevel = 0;
-        let levelAutoTimer = setInterval(() => {
+        setInterval(() => {
             setAutonomyLevel((currentLevel + 1) % autonomyLevels.length);
-        }, 4500);
+        }, 4800);
 
         function setAutonomyLevel(idx) {
             currentLevel = idx;
@@ -1876,10 +1971,10 @@
             const btn = document.getElementById('videoPauseBtn');
             if (vid.paused) {
                 vid.play();
-                btn.innerHTML = '&#10074;&#10074; Pause BG';
+                btn.innerHTML = '&#10074;&#10074; Pause Video';
             } else {
                 vid.pause();
-                btn.innerHTML = '&#9654; Play BG';
+                btn.innerHTML = '&#9654; Play Video';
             }
         }
 
@@ -1889,7 +1984,7 @@
             const box = document.getElementById('whatsNewCarousel');
             box.scrollBy({ left: dir * 285, behavior: 'smooth' });
             slidePos = Math.min(4, Math.max(1, slidePos + dir));
-            document.getElementById('carouselCounter').innerHTML = `0${slidePos} &mdash; 04 &bull; FEATURED SOLUTIONS`;
+            document.getElementById('carouselCounter').innerHTML = `0${slidePos} &mdash; 04 &bull; AVAILABLE CAPABILITIES`;
         }
 
         // Full-Screen Drawer & Modals
@@ -1907,6 +2002,13 @@
             document.documentElement.style.setProperty('--font-scale', fontScale);
         }
         function adjustLine(val) { document.documentElement.style.setProperty('--line-scale', val); }
+
+        // Careers / Specialist Application Handler
+        function applyRole(roleName) {
+            const subject = encodeURIComponent(`ROGBOLT Talent Pool Application: ${roleName}`);
+            const body = encodeURIComponent(`Hi Tamarai,\n\nI would like to join the ROGBOLT CLOUD Engineering Talent Pool as a ${roleName}.\n\nName:\nYears of Experience:\nKey Skills & Portfolio / GitHub / LinkedIn:\nLocation:`);
+            window.location.href = `mailto:thamarai@rogbolt.com?subject=${subject}&body=${body}`;
+        }
 
         // PWA Install Handling
         if ('serviceWorker' in navigator) {
@@ -1935,7 +2037,7 @@
         }
         function stepPage(delta) { switchPage((currentIndex + delta + totalPages) % totalPages); }
 
-        // Mobile Horizontal Touch Swipe (Ignores horizontal carousel swipes)
+        // Mobile Horizontal Touch Swipe
         let touchStartX = 0, touchStartY = 0, ignoreSwipe = false;
         document.addEventListener('touchstart', e => {
             ignoreSwipe = !!e.target.closest('.news-carousel, .compare-wrapper');
@@ -1970,7 +2072,7 @@
         }
         function sendAuditToWhatsApp() {
             const url = document.getElementById('scannedUrlText').textContent;
-            const msg = `Hi ROGBOLT CLOUD Team,\nPlease run a full speed & security audit for my website: ${url}`;
+            const msg = `Hi ROGBOLT CLOUD Team,\nPlease run a full speed, cloud & security audit for my website: ${url}`;
             window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener');
         }
 
@@ -2017,10 +2119,9 @@
             const name = document.getElementById('senderName').value;
             const org = document.getElementById('senderOrg').value;
             const service = document.getElementById('serviceType').value;
-            const msg = `Hi ROGBOLT CLOUD,\nName: ${name}\nCompany: ${org}\nService: ${service}`;
+            const msg = `Hi ROGBOLT CLOUD,\nName: ${name}\nOrganization: ${org}\nService: ${service}`;
             window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener');
         }
     </script>
 </body>
 </html>
- 
