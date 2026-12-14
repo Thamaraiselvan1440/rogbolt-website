@@ -110,7 +110,7 @@
               "name": "What are ROGBOLT CLOUD's support hours and SLA terms?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "We provide automated 24/7 uptime monitoring across managed cloud deployments, paired with a documented 4-hour local emergency response SLA in Sri Vijaya Puram between 9:00 AM and 9:00 PM IST under active maintenance agreements."
+                "text": "Managed cloud deployments include automated 24/7 uptime monitoring, paired with a documented 4-hour local emergency response SLA in Sri Vijaya Puram between 9:00 AM and 9:00 PM IST under active maintenance agreements."
               }
             }
           ]
@@ -131,7 +131,6 @@
             --emerald: #10B981;
             --amber: #F59E0B;
             --gold-bright: #FDE047;
-            --x-brand: #FFFFFF;
             --linkedin: #0A66C2;
             --facebook: #1877F2;
             --instagram: #E4405F;
@@ -197,7 +196,7 @@
             background: radial-gradient(circle at 50% 22%, rgba(4, 9, 22, 0.45) 0%, rgba(4, 9, 22, 0.94) 88%);
         }
 
-        /* Scroll Reveal Animation (Clean & Non-Overlapping) */
+        /* Scroll Reveal Animation */
         .reveal-item {
             opacity: 0;
             transform: translateY(18px);
@@ -612,7 +611,7 @@
             margin-bottom: 28px;
         }
 
-        /* What We Do — 4 Core Pillars (Matches Enterprise Structure) */
+        /* What We Do — 4 Core Pillars */
         .pillars-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
@@ -650,35 +649,45 @@
         .pillar-box h3 { font-size: 1rem; color: #FFFFFF; margin-bottom: 5px; }
         .pillar-box p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
 
-        /* Industries We Serve */
+        /* Industries We Serve (Fitted with Resort.jpg, Team analyse.jpg, Cloud image.jpg) */
         .industry-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
             margin: 14px 0 26px;
             text-align: left;
         }
         .industry-card {
             display: flex;
-            align-items: center;
-            gap: 14px;
-            background: rgba(8, 19, 40, 0.88);
-            border: 1px solid rgba(0, 210, 255, 0.25);
-            border-radius: 16px;
-            padding: 14px;
-            transition: border-color 0.25s ease, transform 0.25s ease;
+            flex-direction: column;
+            background: rgba(8, 19, 40, 0.92);
+            border: 1px solid rgba(0, 210, 255, 0.28);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
         }
-        .industry-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
-        .industry-card img {
-            width: 68px;
-            height: 68px;
-            border-radius: 12px;
+        .industry-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 210, 255, 0.16);
+        }
+        .industry-thumb {
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+        }
+        .industry-thumb img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            flex-shrink: 0;
-            border: 1px solid rgba(0, 210, 255, 0.3);
+            display: block;
+            transition: transform 0.45s ease;
         }
-        .industry-card h4 { font-size: 0.96rem; color: #FFFFFF; margin-bottom: 4px; }
-        .industry-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+        .industry-card:hover .industry-thumb img { transform: scale(1.06); }
+        .industry-body { padding: 16px; }
+        .industry-body h4 { font-size: 1rem; color: #FFFFFF; margin-bottom: 5px; }
+        .industry-body p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.48; }
 
         /* Live Engineering Proof / Self-Telemetry Banner */
         .telemetry-proof-card {
@@ -709,7 +718,7 @@
             padding: 12px;
         }
         .tele-stat span { display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
-        .tele-stat strong { font-size: 1.08rem; color: #34D399; }
+        .tele-stat strong { font-size: 1.05rem; color: #34D399; }
 
         /* 5-Level Enterprise Maturity Stepper */
         .autonomy-stage-card {
@@ -796,7 +805,7 @@
             box-shadow: 0 0 14px rgba(0, 210, 255, 0.3);
         }
 
-        /* Interactive Website Readiness Estimator (Transparent & Honest) */
+        /* Interactive Website Readiness Estimator */
         .lead-capture-box {
             background: rgba(8, 19, 40, 0.92);
             border: 1px solid rgba(0, 210, 255, 0.34);
@@ -936,10 +945,10 @@
         }
         .card-media {
             width: 100%;
-            height: 155px;
+            height: 175px;
             overflow: hidden;
             position: relative;
-            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 210, 255, 0.22);
         }
         .card-media img {
             width: 100%;
@@ -948,7 +957,7 @@
             transition: transform 0.45s ease;
             display: block;
         }
-        .panel-card:hover .card-media img { transform: scale(1.05); }
+        .panel-card:hover .card-media img { transform: scale(1.06); }
         .card-tag-overlay {
             position: absolute;
             top: 10px;
@@ -961,6 +970,7 @@
             padding: 4px 10px;
             border-radius: 50px;
             text-transform: uppercase;
+            z-index: 2;
         }
         .card-body {
             padding: 20px;
@@ -1044,9 +1054,35 @@
             background: linear-gradient(145deg, rgba(10, 22, 45, 0.94), rgba(5, 12, 27, 0.94));
             border: 1px solid var(--cyan);
             border-radius: 16px;
-            padding: 22px;
+            overflow: hidden;
             margin: 20px 0;
         }
+        .calc-hero-strip {
+            position: relative;
+            height: 125px;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.28);
+            display: flex;
+            align-items: flex-end;
+            padding: 16px 22px;
+        }
+        .calc-hero-strip img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .calc-hero-strip::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(4, 9, 22, 0.2), rgba(5, 12, 27, 0.94));
+            z-index: 1;
+        }
+        .calc-hero-strip h3 { position: relative; z-index: 2; color: #FFFFFF; font-size: 1.18rem; }
+        .calc-inner { padding: 20px 22px; }
         .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 14px 0; }
         .calc-input-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
         .calc-input-group input {
@@ -1067,20 +1103,47 @@
         }
         .calc-result span { display: block; font-size: 1.5rem; font-weight: 800; color: #34D399; margin-top: 4px; }
 
-        /* Ecosystem Chips & Case Study / Insights Cards */
+        /* Ecosystem Chips & Visual Showcase Banner */
+        .eco-visual-banner {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 210, 255, 0.38);
+            margin: 12px 0 22px;
+            padding: 22px;
+            background: #061024;
+        }
+        .eco-visual-banner img.bg-art {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+            z-index: 0;
+        }
+        .eco-visual-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(4, 9, 22, 0.85), rgba(6, 18, 42, 0.72));
+            z-index: 1;
+        }
+        .eco-banner-inner { position: relative; z-index: 2; }
         .eco-strip {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin: 12px 0 20px;
+            margin-top: 12px;
         }
         .eco-chip {
-            background: rgba(8, 19, 40, 0.92);
-            border: 1px solid rgba(0, 210, 255, 0.32);
+            background: rgba(8, 19, 40, 0.9);
+            border: 1px solid rgba(0, 210, 255, 0.35);
             border-radius: 12px;
             padding: 10px 14px;
             font-size: 0.82rem;
             color: #E2E8F0;
+            backdrop-filter: blur(8px);
         }
         .eco-chip strong { color: var(--cyan); display: block; font-size: 0.86rem; }
 
@@ -1111,7 +1174,7 @@
         .cloud-video-banner {
             position: relative;
             width: 100%;
-            height: 190px;
+            height: 200px;
             border-radius: 18px;
             overflow: hidden;
             border: 1px solid rgba(0, 210, 255, 0.4);
@@ -1129,13 +1192,13 @@
             height: 100%;
             object-fit: cover;
             z-index: 0;
-            opacity: 0.6;
+            opacity: 0.62;
         }
         .cloud-video-banner::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, rgba(4, 9, 22, 0.45), rgba(4, 9, 22, 0.88));
+            background: linear-gradient(180deg, rgba(4, 9, 22, 0.42), rgba(4, 9, 22, 0.88));
             z-index: 1;
         }
         .cloud-banner-content { position: relative; z-index: 2; max-width: 640px; }
@@ -1242,14 +1305,22 @@
         }
         .gov-btn:hover { border-color: var(--cyan); background: rgba(0, 210, 255, 0.12); color: #FFFFFF; }
 
-        /* Careers & Specialist Talent Network */
+        /* Careers & Specialist Talent Network (Fitted with Team analyse.jpg) */
         .talent-banner {
             background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(0, 102, 255, 0.14));
             border: 1px solid rgba(16, 185, 129, 0.38);
             border-radius: 18px;
-            padding: 22px;
+            overflow: hidden;
             margin-bottom: 20px;
         }
+        .talent-hero-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.32);
+        }
+        .talent-inner { padding: 22px; }
         .role-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -1554,10 +1625,10 @@
     </style>
 </head>
 <body>
-    <!-- Ambient Brand Story Video & Interactive Lightning Mesh Backdrop -->
+    <!-- Ambient Brand Video & Interactive Lightning Mesh Backdrop -->
     <div class="video-backdrop">
-        <video id="bgHeroVideo" autoplay loop muted playsinline poster="logo-full.webp">
-            <source src="video_1.mp4" type="video/mp4">
+        <video id="bgHeroVideo" autoplay loop muted playsinline poster="Cloud image.jpg">
+            <source src="Rogbolt background.mp4" type="video/mp4">
         </video>
     </div>
     <canvas id="lightningCanvas" aria-hidden="true"></canvas>
@@ -1739,26 +1810,32 @@
                     </div>
                 </div>
 
-                <!-- INDUSTRIES WE SERVE -->
+                <!-- INDUSTRIES WE SERVE (Matched with Resort.jpg, Team analyse.jpg, Cloud image.jpg) -->
                 <div class="sub-divider">Industries We Serve</div>
                 <div class="industry-grid">
                     <div class="industry-card reveal-item">
-                        <img src="pexels-resort.webp" alt="Hospitality and Tourism" loading="lazy">
-                        <div>
+                        <div class="industry-thumb">
+                            <img src="Resort.jpg" alt="Hospitality and Beachfront Resorts" loading="lazy">
+                        </div>
+                        <div class="industry-body">
                             <h4>Hospitality &amp; Tourism</h4>
                             <p>Resorts, hotels, and ferry/tour operators looking to speed up mobile booking and reduce OTA commission dependency.</p>
                         </div>
                     </div>
                     <div class="industry-card reveal-item">
-                        <img src="pexels-hotel.webp" alt="Small and Medium Businesses" loading="lazy">
-                        <div>
+                        <div class="industry-thumb">
+                            <img src="Team analyse.jpg" alt="Small and Medium Businesses Digital Engineering" loading="lazy">
+                        </div>
+                        <div class="industry-body">
                             <h4>Small &amp; Medium Businesses</h4>
                             <p>Clinics, retail distributors, educational institutions, and local enterprises upgrading digital operations and email trust.</p>
                         </div>
                     </div>
                     <div class="industry-card reveal-item">
-                        <img src="pexels-cloud.webp" alt="Enterprise and Technology" loading="lazy">
-                        <div>
+                        <div class="industry-thumb">
+                            <img src="Cloud image.jpg" alt="Enterprise and Distributed Cloud Technology" loading="lazy">
+                        </div>
+                        <div class="industry-body">
                             <h4>Enterprise &amp; Technology</h4>
                             <p>Organizations requiring dedicated cloud engineering, API integrations, security audits, and specialist delivery support.</p>
                         </div>
@@ -1789,7 +1866,7 @@
                         </div>
                         <div class="tele-stat">
                             <span>Client Ownership</span>
-                            <strong>100% Zero Lock-In</strong>
+                            <strong>Full Code &amp; Key Access</strong>
                         </div>
                     </div>
                 </div>
@@ -1816,7 +1893,7 @@
                     </div>
                 </div>
 
-                <!-- Honest Website Speed & Security Readiness Estimator -->
+                <!-- Interactive Website Speed & Security Readiness Estimator -->
                 <div class="lead-capture-box reveal-item">
                     <div class="lead-capture-label">&#128269; Interactive Website Speed &amp; Security Readiness Estimator</div>
                     <div class="lead-capture-sub">Enter your domain below to generate a pre-audit engineering checklist and request a manual review by our team:</div>
@@ -1860,7 +1937,7 @@
             </div>
         </section>
 
-        <!-- PAGE 1: SIMPLIFIED 3 DIVISIONS, QUOTE BUILDER & OTA CALCULATOR -->
+        <!-- PAGE 1: SIMPLIFIED 3 DIVISIONS (Cloud centre.jpg, Team analyse.jpg, Cyber security.jpg), QUOTE BUILDER & CALCULATOR -->
         <section class="view-section" id="page-1">
             <div class="section-header">
                 <h2>Three Focused Engineering Divisions</h2>
@@ -1872,7 +1949,7 @@
                 <div class="panel-card">
                     <div class="card-media">
                         <span class="card-tag-overlay">Division 01</span>
-                        <img src="pexels-cloud.webp" alt="Cloud and Infrastructure" loading="lazy">
+                        <img src="Cloud centre.jpg" alt="Cloud and Infrastructure Data Center" loading="lazy">
                     </div>
                     <div class="card-body">
                         <div>
@@ -1892,7 +1969,7 @@
                 <div class="panel-card">
                     <div class="card-media">
                         <span class="card-tag-overlay">Division 02</span>
-                        <img src="pexels-code.webp" alt="Software and Digital Engineering" loading="lazy">
+                        <img src="Team analyse.jpg" alt="Software and Digital Engineering Team" loading="lazy">
                     </div>
                     <div class="card-body">
                         <div>
@@ -1912,7 +1989,7 @@
                 <div class="panel-card">
                     <div class="card-media">
                         <span class="card-tag-overlay">Division 03</span>
-                        <img src="pexels-resort.webp" alt="Managed IT, AI and Cybersecurity" loading="lazy">
+                        <img src="Cyber security.jpg" alt="Cybersecurity Operations and Threat Monitoring Center" loading="lazy">
                     </div>
                     <div class="card-body">
                         <div>
@@ -1987,65 +2064,79 @@
                 </div>
             </div>
 
-            <!-- OTA Savings Calculator -->
+            <!-- OTA Savings Calculator (Fitted with Resort.jpg) -->
             <div class="calc-box">
-                <h3>&#128181; Hospitality Direct-Booking Commission Estimator</h3>
-                <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 10px;">Estimate annual OTA commission retained when shifting bookings to your own direct website (standard payment gateway charges ~2% apply separately):</p>
-                <div class="calc-grid">
-                    <div class="calc-input-group">
-                        <label>Average Room Rate (₹ / night)</label>
-                        <input type="number" id="calcArr" placeholder="e.g., 4500" oninput="calculateSavings()">
-                    </div>
-                    <div class="calc-input-group">
-                        <label>Monthly Direct-Shifted Bookings</label>
-                        <input type="number" id="calcBookings" placeholder="e.g., 60" oninput="calculateSavings()">
-                    </div>
+                <div class="calc-hero-strip">
+                    <img src="Resort.jpg" alt="Beachfront Resort Direct Booking Savings" loading="lazy">
+                    <h3>&#128181; Hospitality Direct-Booking Commission Estimator</h3>
                 </div>
-                <div class="calc-result">
-                    <p style="font-size: 0.84rem; color: #E2E8F0; margin: 0;">Estimated Annual OTA Commission Saved (at 18% avg. OTA commission)</p>
-                    <span id="savingsResult">₹ 0</span>
+                <div class="calc-inner">
+                    <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 10px;">Estimate annual OTA commission retained when shifting bookings to your own direct website (standard payment gateway charges ~2% apply separately):</p>
+                    <div class="calc-grid">
+                        <div class="calc-input-group">
+                            <label>Average Room Rate (₹ / night)</label>
+                            <input type="number" id="calcArr" placeholder="e.g., 4500" oninput="calculateSavings()">
+                        </div>
+                        <div class="calc-input-group">
+                            <label>Monthly Direct-Shifted Bookings</label>
+                            <input type="number" id="calcBookings" placeholder="e.g., 60" oninput="calculateSavings()">
+                        </div>
+                    </div>
+                    <div class="calc-result">
+                        <p style="font-size: 0.84rem; color: #E2E8F0; margin: 0;">Estimated Annual OTA Commission Saved (at ~18% avg. OTA commission)</p>
+                        <span id="savingsResult">₹ 0</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- PAGE 2: CASE STUDIES, TECHNOLOGY ECOSYSTEM, ARCHITECTURE & INSIGHTS -->
+        <!-- PAGE 2: CASE STUDIES (Cloud centre.jpg, Cyber security.jpg, Resort.jpg), ECOSYSTEM (Cloud image.jpg) & INSIGHTS -->
         <section class="view-section" id="page-2">
             <div class="section-header">
                 <h2>Case Studies, Architecture &amp; Insights</h2>
                 <p>Demonstrable engineering benchmarks, transparent technology stack, and practical research for island and mainland businesses.</p>
             </div>
 
-            <!-- 3 Demonstrable Technical Case Studies (Honest & Verified) -->
+            <!-- 3 Demonstrable Technical Case Studies with Visual Headers -->
             <div class="sub-divider">Engineering Case Studies &amp; Reference Architectures</div>
             <div class="grid-3" style="margin-bottom: 22px;">
                 <div class="panel-card">
+                    <div class="card-media">
+                        <span class="card-tag-overlay">Case Study 01 &bull; Live</span>
+                        <img src="Cloud centre.jpg" alt="ROGBOLT Edge Web Architecture" loading="lazy">
+                    </div>
                     <div class="card-body">
                         <div>
-                            <span class="role-badge">Case Study 01 &bull; Live Production</span>
                             <h3>ROGBOLT Edge Web Architecture</h3>
                             <p><strong>Challenge:</strong> Standard heavy websites take 6+ seconds to load on fluctuating island mobile networks.</p>
                             <p><strong>Solution:</strong> Built a zero-framework, edge-cached PWA with WebP assets, inline critical CSS, and TLS 1.3.</p>
                         </div>
-                        <div class="deliverable-box"><strong>Measured Outcome:</strong> Sub-2s initial render, offline PWA readiness &amp; lightweight payload under 150 KB core HTML/CSS/JS.</div>
+                        <div class="deliverable-box"><strong>Measured Outcome:</strong> Sub-2s initial render, offline PWA readiness &amp; lightweight core payload.</div>
                     </div>
                 </div>
 
                 <div class="panel-card">
+                    <div class="card-media">
+                        <span class="card-tag-overlay">Case Study 02 &bull; Security</span>
+                        <img src="Cyber security.jpg" alt="Zero-Downtime DNS and Email Hardening" loading="lazy">
+                    </div>
                     <div class="card-body">
                         <div>
-                            <span class="role-badge">Case Study 02 &bull; Security Blueprint</span>
                             <h3>Zero-Downtime DNS &amp; Email Hardening</h3>
                             <p><strong>Challenge:</strong> Local businesses migrating domains risk breaking Google Workspace/Zoho mail and landing in spam.</p>
                             <p><strong>Solution:</strong> Pre-migration MX/TXT record audit, Cloudflare DNS cutover, DNSSEC, and strict SPF/DKIM/DMARC alignment.</p>
                         </div>
-                        <div class="deliverable-box"><strong>Measured Outcome:</strong> Zero email delivery interruption during DNS transfer + spoof protection against domain impersonation.</div>
+                        <div class="deliverable-box"><strong>Measured Outcome:</strong> Uninterrupted email delivery during DNS transfer + spoof protection against domain impersonation.</div>
                     </div>
                 </div>
 
                 <div class="panel-card">
+                    <div class="card-media">
+                        <span class="card-tag-overlay">Case Study 03 &bull; Hospitality</span>
+                        <img src="Resort.jpg" alt="Direct Resort Booking and AI Concierge" loading="lazy">
+                    </div>
                     <div class="card-body">
                         <div>
-                            <span class="role-badge">Case Study 03 &bull; Hospitality Blueprint</span>
                             <h3>Direct Resort Booking &amp; AI Concierge</h3>
                             <p><strong>Challenge:</strong> Resorts lose 15%–25% per booking to OTAs and miss inquiries about ferry timings and airport transfers.</p>
                             <p><strong>Solution:</strong> Official website booking flow with direct UPI settlement, rate-parity-safe value perks, and 24/7 WhatsApp AI FAQ.</p>
@@ -2055,19 +2146,24 @@
                 </div>
             </div>
 
-            <!-- Technology Ecosystem (Clearly distinguished from formal partnerships) -->
+            <!-- Technology Ecosystem with Cloud image.jpg Backdrop -->
             <div class="sub-divider">Technology Platforms We Build With</div>
-            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">We architect and deploy solutions across industry-leading cloud and security platforms (independent engineering deployment; third-party platform accounts remain 100% owned by the client):</p>
-            <div class="eco-strip">
-                <div class="eco-chip"><strong>Cloudflare Edge</strong>DNS, WAF, CDN &amp; Zero-Trust</div>
-                <div class="eco-chip"><strong>Amazon Web Services (AWS)</strong>EC2, S3, RDS &amp; Backups</div>
-                <div class="eco-chip"><strong>Google Cloud &amp; Workspace</strong>Compute, Maps &amp; Business Mail</div>
-                <div class="eco-chip"><strong>Microsoft Azure</strong>Enterprise Cloud &amp; Identity</div>
-                <div class="eco-chip"><strong>Razorpay / Cashfree UPI</strong>Direct Merchant Settlements</div>
+            <div class="eco-visual-banner">
+                <img src="Cloud image.jpg" alt="Distributed Cloud Platforms" class="bg-art" loading="lazy">
+                <div class="eco-banner-inner">
+                    <p style="font-size:0.86rem; color:#E2E8F0; margin-bottom:6px;">We architect and deploy solutions across industry-leading cloud and security platforms (independent engineering deployment; third-party platform accounts remain owned by the client):</p>
+                    <div class="eco-strip">
+                        <div class="eco-chip"><strong>Cloudflare Edge</strong>DNS, WAF, CDN &amp; Zero-Trust</div>
+                        <div class="eco-chip"><strong>Amazon Web Services (AWS)</strong>EC2, S3, RDS &amp; Backups</div>
+                        <div class="eco-chip"><strong>Google Cloud &amp; Workspace</strong>Compute, Maps &amp; Business Mail</div>
+                        <div class="eco-chip"><strong>Microsoft Azure</strong>Enterprise Cloud &amp; Identity</div>
+                        <div class="eco-chip"><strong>Razorpay / Cashfree UPI</strong>Direct Merchant Settlements</div>
+                    </div>
+                </div>
             </div>
 
             <div class="cloud-video-banner">
-                <video autoplay loop muted playsinline poster="pexels-cloud.webp">
+                <video autoplay loop muted playsinline poster="Cloud centre.jpg">
                     <source src="hero-cloud.mp4" type="video/mp4">
                 </video>
                 <div class="cloud-banner-content">
@@ -2148,13 +2244,13 @@
 
             <div class="warranty-strip">
                 <div class="warranty-pill"><strong>&#10003; Milestone Design Approval</strong> Approve staging prototype before paying final balance.</div>
-                <div class="warranty-pill"><strong>&#10003; 90-Day Bug-Free Warranty</strong> All delivered code defects fixed free for 90 days.</div>
-                <div class="warranty-pill"><strong>&#10003; 100% Client IP Ownership</strong> Full domain, source code &amp; cloud keys transferred upon completion.</div>
-                <div class="warranty-pill"><strong>&#10003; 4-Hour Local Emergency SLA</strong> Guaranteed response in Sri Vijaya Puram (9 AM – 9 PM IST) on AMC plans.</div>
+                <div class="warranty-pill"><strong>&#10003; 90-Day Bug-Free Warranty</strong> Delivered code defects fixed free for 90 days post-launch.</div>
+                <div class="warranty-pill"><strong>&#10003; Full Client IP Ownership</strong> Domain, source code &amp; cloud keys transferred upon completion.</div>
+                <div class="warranty-pill"><strong>&#10003; 4-Hour Local Emergency SLA</strong> Documented response in Sri Vijaya Puram (9 AM – 9 PM IST) on AMC plans.</div>
             </div>
         </section>
 
-        <!-- PAGE 3: ABOUT, TRUST & GOVERNANCE, AND CAREERS -->
+        <!-- PAGE 3: ABOUT, TRUST & GOVERNANCE, AND CAREERS (Team analyse.jpg) -->
         <section class="view-section" id="page-3">
             <div class="section-header">
                 <h2>About ROGBOLT, Governance &amp; Careers</h2>
@@ -2189,46 +2285,49 @@
                 <button class="gov-btn" onclick="openGovModal('terms')"><span>Terms, IP Ownership &amp; Refund Policy</span><span>&rarr;</span></button>
             </div>
 
-            <!-- Dedicated Careers & Talent Pool Section -->
+            <!-- Dedicated Careers & Talent Pool Section with Team analyse.jpg -->
             <div class="sub-divider">Careers &amp; Specialist Talent Pool</div>
             <div class="talent-banner">
-                <span class="role-badge" style="background:rgba(16,185,129,0.2); color:#34D399; border-color:rgba(16,185,129,0.4);">Project-Based &amp; Specialist Registration</span>
-                <h3 style="font-size:1.2rem; color:#FFFFFF; margin-bottom:6px;">Collaborate With ROGBOLT Engineering</h3>
-                <p style="font-size:0.88rem; color:#CBD5E1; margin-bottom:14px;">
-                    We maintain an active roster of vetted specialists for project-based execution and upcoming full-time engineering roles. Register your profile below:
-                </p>
-                <div class="grid-2">
-                    <div class="role-card">
-                        <div>
-                            <span class="role-badge">Cloud &amp; DevOps</span>
-                            <h4 style="color:#FFF; margin-bottom:4px;">Cloud Infrastructure &amp; Security Engineer</h4>
-                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">AWS/GCP/Cloudflare, Linux hardening, CI/CD pipelines, backup &amp; disaster recovery.</p>
+                <img src="Team analyse.jpg" alt="ROGBOLT Engineering Team Collaboration" class="talent-hero-img" loading="lazy">
+                <div class="talent-inner">
+                    <span class="role-badge" style="background:rgba(16,185,129,0.2); color:#34D399; border-color:rgba(16,185,129,0.4);">Project-Based &amp; Specialist Registration</span>
+                    <h3 style="font-size:1.2rem; color:#FFFFFF; margin-bottom:6px;">Collaborate With ROGBOLT Engineering</h3>
+                    <p style="font-size:0.88rem; color:#CBD5E1; margin-bottom:14px;">
+                        We maintain an active roster of vetted specialists for project-based execution and upcoming full-time engineering roles. Register your profile below:
+                    </p>
+                    <div class="grid-2">
+                        <div class="role-card">
+                            <div>
+                                <span class="role-badge">Cloud &amp; DevOps</span>
+                                <h4 style="color:#FFF; margin-bottom:4px;">Cloud Infrastructure &amp; Security Engineer</h4>
+                                <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">AWS/GCP/Cloudflare, Linux hardening, CI/CD pipelines, backup &amp; disaster recovery.</p>
+                            </div>
+                            <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('Cloud & DevOps Specialist')">Register for Talent Pool &rarr;</button>
                         </div>
-                        <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('Cloud & DevOps Specialist')">Register for Talent Pool &rarr;</button>
-                    </div>
-                    <div class="role-card">
-                        <div>
-                            <span class="role-badge">Software &amp; Mobile</span>
-                            <h4 style="color:#FFF; margin-bottom:4px;">Full-Stack Web &amp; Mobile App Developer</h4>
-                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">React, Node.js, Python, Flutter/React Native, REST APIs, and sub-2s web optimization.</p>
+                        <div class="role-card">
+                            <div>
+                                <span class="role-badge">Software &amp; Mobile</span>
+                                <h4 style="color:#FFF; margin-bottom:4px;">Full-Stack Web &amp; Mobile App Developer</h4>
+                                <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">React, Node.js, Python, Flutter/React Native, REST APIs, and sub-2s web optimization.</p>
+                            </div>
+                            <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('Full-Stack & Mobile Developer')">Register for Talent Pool &rarr;</button>
                         </div>
-                        <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('Full-Stack & Mobile Developer')">Register for Talent Pool &rarr;</button>
-                    </div>
-                    <div class="role-card">
-                        <div>
-                            <span class="role-badge">AI &amp; Data</span>
-                            <h4 style="color:#FFF; margin-bottom:4px;">AI Solutions &amp; Workflow Engineer</h4>
-                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">LLM integration, WhatsApp/Web AI agents, database optimization, and BI dashboards.</p>
+                        <div class="role-card">
+                            <div>
+                                <span class="role-badge">AI &amp; Data</span>
+                                <h4 style="color:#FFF; margin-bottom:4px;">AI Solutions &amp; Workflow Engineer</h4>
+                                <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">LLM integration, WhatsApp/Web AI agents, database optimization, and BI dashboards.</p>
+                            </div>
+                            <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('AI & Workflow Specialist')">Register for Talent Pool &rarr;</button>
                         </div>
-                        <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('AI & Workflow Specialist')">Register for Talent Pool &rarr;</button>
-                    </div>
-                    <div class="role-card">
-                        <div>
-                            <span class="role-badge">Cybersecurity</span>
-                            <h4 style="color:#FFF; margin-bottom:4px;">Application &amp; Network Security Analyst</h4>
-                            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Vulnerability assessments, WAF rulesets, DNSSEC, and enterprise compliance audits.</p>
+                        <div class="role-card">
+                            <div>
+                                <span class="role-badge">Cybersecurity</span>
+                                <h4 style="color:#FFF; margin-bottom:4px;">Application &amp; Network Security Analyst</h4>
+                                <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">Vulnerability assessments, WAF rulesets, DNSSEC, and enterprise compliance audits.</p>
+                            </div>
+                            <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('Cybersecurity Analyst')">Register for Talent Pool &rarr;</button>
                         </div>
-                        <button class="btn-secondary" style="padding:8px 14px; font-size:0.8rem;" onclick="applyRole('Cybersecurity Analyst')">Register for Talent Pool &rarr;</button>
                     </div>
                 </div>
             </div>
@@ -2576,19 +2675,19 @@
         const govPolicies = {
             privacy: {
                 title: "Privacy & Data Handling Policy",
-                body: "<p><strong>1. Minimal Data Collection:</strong> We collect only business contact and technical project details voluntarily submitted by prospective or active clients.</p><br><p><strong>2. Zero Data Resale:</strong> Client contact lists, booking records, and analytics remain strictly confidential and are never sold or shared with third-party marketers.</p><br><p><strong>3. Encryption in Transit:</strong> All web forms and client portals enforce HTTPS/TLS 1.3 transport encryption.</p>"
+                body: "<p><strong>1. Minimal Data Collection:</strong> We collect only business contact and technical project details voluntarily submitted by prospective or active clients.</p><br><p><strong>2. Strict Confidentiality:</strong> Client contact lists, booking records, and analytics remain confidential and are not sold or shared with third-party marketers.</p><br><p><strong>3. Encryption in Transit:</strong> All web forms and client portals enforce HTTPS/TLS 1.3 transport encryption.</p>"
             },
             security: {
                 title: "Cloud Credential & Security Practices",
-                body: "<p><strong>1. Principle of Least Privilege:</strong> During setup or migration, our engineers operate via scoped IAM roles or temporary collaborator access rather than sharing master passwords.</p><br><p><strong>2. Credential Handover:</strong> Upon project completion, temporary engineering access is revoked and 100% root/admin ownership remains with the client's official email.</p><br><p><strong>3. Edge Hardening:</strong> Standard deployments include Cloudflare WAF rules, DNSSEC, and SPF/DKIM/DMARC email authentication.</p>"
+                body: "<p><strong>1. Principle of Least Privilege:</strong> During setup or migration, our engineers operate via scoped IAM roles or temporary collaborator access rather than sharing master passwords.</p><br><p><strong>2. Credential Handover:</strong> Upon project completion, temporary engineering access is revoked and root/admin ownership remains with the client's official email.</p><br><p><strong>3. Edge Hardening:</strong> Standard deployments include Cloudflare WAF rules, DNSSEC, and SPF/DKIM/DMARC email authentication.</p>"
             },
             sla: {
                 title: "SLA & Support Documentation",
-                body: "<p><strong>1. Automated 24/7 Monitoring:</strong> Active managed cloud servers include automated uptime checks and outage alerting around the clock.</p><br><p><strong>2. 4-Hour Local Emergency SLA (Sri Vijaya Puram):</strong> For Severity-1 production outages (website down or payment gateway unreachable), clients on an active AMC receive a guaranteed response within 4 hours between <strong>9:00 AM and 9:00 PM IST</strong>.</p><br><p><strong>3. Standard Requests:</strong> Non-critical content or feature updates are scheduled within 1–2 business days.</p>"
+                body: "<p><strong>1. Automated 24/7 Monitoring:</strong> Active managed cloud servers include automated uptime checks and outage alerting around the clock.</p><br><p><strong>2. 4-Hour Local Emergency SLA (Sri Vijaya Puram):</strong> For Severity-1 production outages (website down or payment gateway unreachable), clients on an active AMC receive a documented response within 4 hours between <strong>9:00 AM and 9:00 PM IST</strong>.</p><br><p><strong>3. Standard Requests:</strong> Non-critical content or feature updates are scheduled within 1–2 business days.</p>"
             },
             terms: {
                 title: "Terms, IP Ownership & Refund Policy",
-                body: "<p><strong>1. 100% Client IP Ownership:</strong> Custom source code, UI assets, and database schemas created for a client project transfer fully to the client upon final milestone payment. Third-party cloud hosting, domain renewals, and SaaS APIs are billed directly to the client's own accounts.</p><br><p><strong>2. Milestone Approvals:</strong> Projects are divided into clear discovery, staging prototype, and production launch milestones.</p><br><p><strong>3. Refund & Cancellation:</strong> Initial technical audits and completed milestone deliverables are non-refundable once delivered; unstarted future milestones may be cancelled with written notice.</p>"
+                body: "<p><strong>1. Client IP Ownership:</strong> Custom source code, UI assets, and database schemas created for a client project transfer fully to the client upon final milestone payment. Third-party cloud hosting, domain renewals, and SaaS APIs are billed directly to the client's own accounts.</p><br><p><strong>2. Milestone Approvals:</strong> Projects are divided into clear discovery, staging prototype, and production launch milestones.</p><br><p><strong>3. Refund & Cancellation:</strong> Initial technical audits and completed milestone deliverables are non-refundable once delivered; unstarted future milestones may be cancelled with written notice.</p>"
             }
         };
 
