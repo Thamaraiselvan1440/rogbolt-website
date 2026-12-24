@@ -65,7 +65,7 @@
               "name": "Are direct booking websites completely free of payment fees?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Direct bookings avoid OTA commissions (typically ~15%–25%), though standard payment gateway charges (~2%) for UPI or card settlements apply separately on the merchant's own account."
+                "text": "Direct bookings avoid typical ~15%–25% OTA commissions, though standard payment gateway charges (~2%) for UPI or card settlements apply separately on the merchant's own account."
               }
             },
             {
@@ -124,7 +124,7 @@
         nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.84rem; }
         nav a { color: var(--text-muted); text-decoration: none; font-weight: 700; }
         nav a:hover, nav a.active { color: var(--cyan); }
-        main { flex: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 28px 20px 48px; }
+        main { flex: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 28px 20px 68px; }
         .breadcrumb { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px; }
         .breadcrumb a { color: var(--cyan); text-decoration: none; }
         .hero {
@@ -240,17 +240,19 @@
         #netToast {
             display: none;
             position: fixed;
-            bottom: 16px;
+            top: 74px;
             left: 50%;
             transform: translateX(-50%);
             background: #7C2D12;
             border: 1px solid #FDBA74;
             color: #FFEDD5;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
-            padding: 8px 16px;
+            padding: 7px 15px;
             border-radius: 50px;
             z-index: 99;
+            pointer-events: none;
+            white-space: nowrap;
         }
         footer {
             text-align: center;
@@ -276,8 +278,12 @@
             <a href="/cloud-infrastructure/">Cloud</a>
             <a href="/website-development/" class="active">Websites</a>
             <a href="/cybersecurity/">Cybersecurity</a>
+            <a href="/cloud-cost-estimator/">Estimator</a>
+            <a href="/dns-email-checker/">DNS Checker</a>
         </nav>
     </header>
+
+    <div id="netToast" role="status">Offline mode: showing cached content where available.</div>
 
     <main>
         <div class="breadcrumb"><a href="/">Home</a> &rsaquo; Website Development</div>
@@ -357,14 +363,12 @@
         </div>
 
         <div class="offline-note">
-            <strong>PWA Offline Note:</strong> Cached pages and logos remain viewable without internet. WhatsApp quotes, email links, and external media require an active connection. <a href="/offline.html">View offline guide &rarr;</a>
+            <strong>PWA Offline Note:</strong> Cached pages, guided FAQ assistant, and logos remain viewable without internet. WhatsApp quotes, email links, and external media require an active connection. <a href="/offline.html">View offline guide &rarr;</a>
         </div>
     </main>
 
-    <div id="netToast" role="status">Offline mode: showing cached content where available.</div>
-
     <footer>
-        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; Sri Vijaya Puram &amp; South Andaman &bull; <a href="/cloud-infrastructure/">Cloud</a> &bull; <a href="/cybersecurity/">Cybersecurity</a> &bull; <a href="/.well-known/security.txt">security.txt</a></div>
+        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; Sri Vijaya Puram &amp; South Andaman &bull; <a href="/cloud-infrastructure/">Cloud</a> &bull; <a href="/cybersecurity/">Cybersecurity</a> &bull; <a href="/cloud-cost-estimator/">Estimator</a> &bull; <a href="/dns-email-checker/">DNS Checker</a> &bull; <a href="/.well-known/security.txt">security.txt</a></div>
     </footer>
 
     <script>
@@ -379,5 +383,6 @@
         window.addEventListener('offline', updateNetStatus);
         updateNetStatus();
     </script>
+    <script src="/assistant.js" defer></script>
 </body>
 </html>
