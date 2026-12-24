@@ -124,7 +124,7 @@
         nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.84rem; }
         nav a { color: var(--text-muted); text-decoration: none; font-weight: 700; }
         nav a:hover, nav a.active { color: var(--cyan); }
-        main { flex: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 28px 20px 48px; }
+        main { flex: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 28px 20px 68px; }
         .breadcrumb { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px; }
         .breadcrumb a { color: var(--cyan); text-decoration: none; }
         .hero {
@@ -230,17 +230,19 @@
         #netToast {
             display: none;
             position: fixed;
-            bottom: 16px;
+            top: 74px;
             left: 50%;
             transform: translateX(-50%);
             background: #7C2D12;
             border: 1px solid #FDBA74;
             color: #FFEDD5;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
-            padding: 8px 16px;
+            padding: 7px 15px;
             border-radius: 50px;
             z-index: 99;
+            pointer-events: none;
+            white-space: nowrap;
         }
         footer {
             text-align: center;
@@ -266,8 +268,12 @@
             <a href="/cloud-infrastructure/" class="active">Cloud</a>
             <a href="/website-development/">Websites</a>
             <a href="/cybersecurity/">Cybersecurity</a>
+            <a href="/cloud-cost-estimator/">Estimator</a>
+            <a href="/dns-email-checker/">DNS Checker</a>
         </nav>
     </header>
+
+    <div id="netToast" role="status">Offline mode: showing cached content where available.</div>
 
     <main>
         <div class="breadcrumb"><a href="/">Home</a> &rsaquo; Cloud &amp; Infrastructure</div>
@@ -279,7 +285,8 @@
                 <p>Clean Cloudflare Edge DNS setup, SSL/TLS 1.3 hardening, hosting migration, and backup planning for hotels, clinics, and SMBs across Andaman &amp; Nicobar Islands.</p>
                 <div class="cta-row">
                     <a class="btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20Cloudflare%20DNS%2C%20cloud%20hosting%20setup%2C%20or%20migration%20for%20my%20business.">Discuss Cloud &amp; DNS on WhatsApp &rarr;</a>
-                    <a class="btn-secondary" href="/">Back to Full Site</a>
+                    <a class="btn-secondary" href="/cloud-cost-estimator/">Open Cloud Cost Estimator &rarr;</a>
+                    <a class="btn-secondary" href="/dns-email-checker/">Check Public DNS &rarr;</a>
                 </div>
             </div>
             <img class="hero-img" src="/cloud-datacenter.jpg" alt="Cloud infrastructure and server deployment" width="600" height="240">
@@ -344,14 +351,12 @@
         </div>
 
         <div class="offline-note">
-            <strong>PWA Offline Note:</strong> Cached pages and logos remain viewable without internet. WhatsApp links, email actions, live videos, and DNS checks require an active connection. <a href="/offline.html">View offline guide &rarr;</a>
+            <strong>PWA Offline Note:</strong> Cached pages, guided FAQ assistant, and logos remain viewable without internet. WhatsApp links, email actions, live videos, and DNS checks require an active connection. <a href="/offline.html">View offline guide &rarr;</a>
         </div>
     </main>
 
-    <div id="netToast" role="status">Offline mode: showing cached content where available.</div>
-
     <footer>
-        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; Sri Vijaya Puram &amp; South Andaman &bull; <a href="/website-development/">Websites</a> &bull; <a href="/cybersecurity/">Cybersecurity</a> &bull; <a href="/.well-known/security.txt">security.txt</a></div>
+        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; Sri Vijaya Puram &amp; South Andaman &bull; <a href="/website-development/">Websites</a> &bull; <a href="/cybersecurity/">Cybersecurity</a> &bull; <a href="/cloud-cost-estimator/">Estimator</a> &bull; <a href="/dns-email-checker/">DNS Checker</a> &bull; <a href="/.well-known/security.txt">security.txt</a></div>
     </footer>
 
     <script>
@@ -366,5 +371,6 @@
         window.addEventListener('offline', updateNetStatus);
         updateNetStatus();
     </script>
+    <script src="/assistant.js" defer></script>
 </body>
 </html>
