@@ -55,7 +55,7 @@
         nav a { color: var(--text-muted); text-decoration: none; font-weight: 700; }
         nav a:hover, nav a.active { color: var(--cyan); }
 
-        main { flex: 1; max-width: 1040px; width: 100%; margin: 0 auto; padding: 26px 20px 56px; }
+        main { flex: 1; max-width: 1040px; width: 100%; margin: 0 auto; padding: 26px 20px 68px; }
         .breadcrumb { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; }
         .breadcrumb a { color: var(--cyan); text-decoration: none; }
         .kicker {
@@ -124,11 +124,7 @@
             font-size: 0.9rem;
             outline: none;
         }
-        input[type="range"] {
-            width: 100%;
-            accent-color: var(--cyan);
-            cursor: pointer;
-        }
+        input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
         .range-hints { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
         .toggle-row {
             display: flex;
@@ -197,6 +193,8 @@
             padding: 7px 15px;
             border-radius: 50px;
             z-index: 99;
+            pointer-events: none;
+            white-space: nowrap;
         }
         footer {
             text-align: center;
@@ -223,6 +221,7 @@
             <a href="/website-development/">Websites</a>
             <a href="/cybersecurity/">Cybersecurity</a>
             <a href="/cloud-cost-estimator/" class="active">Estimator</a>
+            <a href="/dns-email-checker/">DNS Checker</a>
         </nav>
     </header>
 
@@ -334,7 +333,7 @@
     </main>
 
     <footer>
-        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; <a href="/">Home</a> &bull; <a href="/cloud-infrastructure/">Cloud</a> &bull; <a href="/offline.html">Offline guide</a></div>
+        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; <a href="/">Home</a> &bull; <a href="/cloud-infrastructure/">Cloud</a> &bull; <a href="/dns-email-checker/">DNS Checker</a> &bull; <a href="/offline.html">Offline guide</a></div>
     </footer>
 
     <script>
@@ -446,5 +445,6 @@
             window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
         }
     </script>
+    <script src="/assistant.js" defer></script>
 </body>
 </html>
