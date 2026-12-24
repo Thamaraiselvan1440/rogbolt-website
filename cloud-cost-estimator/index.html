@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indicative Cloud Cost Estimator | ROGBOLT CLOUD</title>
+    <meta name="description" content="Estimate an indicative monthly cloud hosting budget range (AWS, Google Cloud, Managed VPS, or Cloudflare Static) before planning your migration with ROGBOLT CLOUD.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#040916">
+    <link rel="canonical" href="https://rogbolt.com/cloud-cost-estimator/">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/logo-icon.webp" sizes="192x192" type="image/webp">
+    <link rel="apple-touch-icon" href="/logo-icon.webp">
+
+    <style>
+        :root {
+            --bg-deep: #040916;
+            --bg-card: rgba(11, 22, 44, 0.92);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --cyan: #00D2FF;
+            --royal: #0066FF;
+            --emerald: #10B981;
+            --amber: #F59E0B;
+            --border: rgba(0, 210, 255, 0.25);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body {
+            background: radial-gradient(circle at 50% 0%, #0D2247 0%, var(--bg-deep) 80%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            padding: 12px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: rgba(4, 9, 22, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; color: #FFF; text-decoration: none; }
+        .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(0, 210, 255, 0.48); object-fit: cover; }
+        .brand-title { font-size: 1.1rem; font-weight: 800; letter-spacing: 1.4px; line-height: 1.1; }
+        .brand-sub { font-size: 0.58rem; color: var(--cyan); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; }
+        nav a { color: var(--text-muted); text-decoration: none; font-weight: 700; }
+        nav a:hover, nav a.active { color: var(--cyan); }
+
+        main { flex: 1; max-width: 1040px; width: 100%; margin: 0 auto; padding: 26px 20px 56px; }
+        .breadcrumb { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; }
+        .breadcrumb a { color: var(--cyan); text-decoration: none; }
+        .kicker {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #FBBF24;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 4px 10px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: clamp(1.7rem, 3.8vw, 2.45rem);
+            line-height: 1.18;
+            margin-bottom: 8px;
+            background: linear-gradient(95deg, #FFFFFF 30%, #7DD3FC 70%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .lead { color: #CBD5E1; font-size: 0.92rem; max-width: 760px; margin-bottom: 14px; }
+        .disclaimer-bar {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.8rem;
+            color: #FDE68A;
+            margin-bottom: 22px;
+        }
+
+        .calc-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+            align-items: start;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 22px;
+        }
+        .card h2 { font-size: 1.05rem; color: #FFFFFF; margin-bottom: 14px; }
+        .field { margin-bottom: 16px; }
+        .field label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #E2E8F0;
+            margin-bottom: 6px;
+        }
+        .field label span.val { color: var(--cyan); font-weight: 800; }
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            background: #030914;
+            color: #FFFFFF;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--cyan);
+            cursor: pointer;
+        }
+        .range-hints { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+        .toggle-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: rgba(4, 11, 24, 0.88);
+            border: 1px solid rgba(0, 210, 255, 0.24);
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            color: #E2E8F0;
+        }
+        .toggle-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--cyan); }
+
+        .result-box {
+            background: rgba(4, 11, 24, 0.92);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .result-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); }
+        .result-price { font-size: clamp(1.55rem, 3.6vw, 2.05rem); font-weight: 800; color: #34D399; margin: 4px 0; }
+        .result-sub { font-size: 0.76rem; color: #CBD5E1; }
+
+        .breakdown { list-style: none; margin-bottom: 16px; }
+        .bd-item { margin-bottom: 11px; }
+        .bd-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: #E2E8F0; margin-bottom: 4px; }
+        .bd-head strong { color: var(--cyan); }
+        .bar-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--royal), var(--cyan)); width: 0%; transition: width 0.25s ease; }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(90deg, var(--royal), var(--cyan));
+            color: #030A17;
+            font-weight: 800;
+            font-size: 0.88rem;
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .micro { font-size: 0.73rem; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
+        .notes-card { margin-top: 20px; }
+        .notes-card ul { padding-left: 18px; font-size: 0.82rem; color: #CBD5E1; line-height: 1.65; }
+
+        #netToast {
+            display: none;
+            position: fixed;
+            top: 74px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #7C2D12;
+            border: 1px solid #FDBA74;
+            color: #FFEDD5;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 7px 15px;
+            border-radius: 50px;
+            z-index: 99;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+        footer a { color: var(--cyan); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">
+            <img src="/logo-icon.webp" alt="ROGBOLT Logo" width="38" height="38">
+            <div>
+                <div class="brand-title">ROGBOLT</div>
+                <div class="brand-sub">CLOUD, WEB &amp; AI</div>
+            </div>
+        </a>
+        <nav aria-label="Primary navigation">
+            <a href="/">Home</a>
+            <a href="/cloud-infrastructure/">Cloud</a>
+            <a href="/website-development/">Websites</a>
+            <a href="/cybersecurity/">Cybersecurity</a>
+            <a href="/cloud-cost-estimator/" class="active">Estimator</a>
+        </nav>
+    </header>
+
+    <div id="netToast" role="status">Offline mode: calculator works locally; WhatsApp needs internet.</div>
+
+    <main>
+        <div class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/cloud-infrastructure/">Cloud</a> &rsaquo; Cost Estimator</div>
+
+        <span class="kicker">Indicative Planning Tool &bull; Not an Actual Quotation</span>
+        <h1>Indicative Cloud Cost Estimator</h1>
+        <p class="lead">Get a rough monthly hosting budget range in INR before selecting a cloud provider or scheduling a consultation. All cloud provider accounts stay directly in your name.</p>
+
+        <div class="disclaimer-bar">
+            <strong>Important Notice:</strong> These figures are illustrative monthly planning ranges only — <strong>not actual AWS, Google Cloud, or Cloudflare quotations</strong>. Final costs depend on region, currency exchange rates, GST, usage spikes, and reserved plans. Confirm exact numbers on the official provider pricing calculator or during discovery.
+        </div>
+
+        <div class="calc-layout">
+            <section class="card">
+                <h2>1. Configure Rough Workload</h2>
+
+                <div class="field">
+                    <label for="providerSelect">Cloud Provider Profile</label>
+                    <select id="providerSelect" onchange="calcCloud()">
+                        <option value="cf_static">Cloudflare + Static / GitHub Pages (Lowest)</option>
+                        <option value="vps">Managed / Standard Cloud VPS</option>
+                        <option value="aws" selected>Amazon Web Services (AWS)</option>
+                        <option value="gcp">Google Cloud Platform (GCP)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="workloadSelect">Workload Type</label>
+                    <select id="workloadSelect" onchange="calcCloud()">
+                        <option value="static">Static / Brochure Business Website</option>
+                        <option value="web" selected>Business Website / Direct Booking Flow</option>
+                        <option value="app">Custom Web App / API (Small Team)</option>
+                        <option value="db">App + Managed Database (Growing Traffic)</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="storageRange">Approx. Storage (Media / Files / DB) <span class="val" id="storageVal">50 GB</span></label>
+                    <input type="range" id="storageRange" min="10" max="1000" step="10" value="50" oninput="calcCloud()">
+                    <div class="range-hints"><span>10 GB</span><span>500 GB</span><span>1,000 GB</span></div>
+                </div>
+
+                <div class="field">
+                    <label for="trafficRange">Approx. Monthly Data Transfer / Traffic <span class="val" id="trafficVal">100 GB</span></label>
+                    <input type="range" id="trafficRange" min="10" max="1000" step="10" value="100" oninput="calcCloud()">
+                    <div class="range-hints"><span>10 GB</span><span>500 GB</span><span>1,000 GB</span></div>
+                </div>
+
+                <div class="field">
+                    <label for="backupSelect">Backup Frequency</label>
+                    <select id="backupSelect" onchange="calcCloud()">
+                        <option value="none">Git / Manual Export Only</option>
+                        <option value="weekly" selected>Weekly Automated Snapshots</option>
+                        <option value="daily">Daily Automated Backups (Partner-Delivered)</option>
+                    </select>
+                </div>
+
+                <label class="toggle-row">
+                    <input type="checkbox" id="amcCheck" onchange="calcCloud()">
+                    <span><strong>Include optional ROGBOLT Managed AMC (+&#8377;4,000/mo)</strong><br><small style="color:#94A3B8;">Routine updates, alert checks &amp; 4-hr human response target (9 AM–9 PM IST, Sri Vijaya Puram).</small></span>
+                </label>
+            </section>
+
+            <section class="card">
+                <h2>2. Estimated Monthly Planning Range</h2>
+
+                <div class="result-box">
+                    <div class="result-label" id="totalLabel">Estimated Cloud Infra Only (Excl. GST)</div>
+                    <div class="result-price" id="totalRange">&#8377;0 – &#8377;0 / mo</div>
+                    <div class="result-sub" id="amcSplitNote">Third-party hosting bills go directly to your provider account.</div>
+                </div>
+
+                <ul class="breakdown">
+                    <li class="bd-item">
+                        <div class="bd-head"><span>Compute / Hosting</span><strong id="bdCompute">—</strong></div>
+                        <div class="bar-track"><div class="bar-fill" id="barCompute"></div></div>
+                    </li>
+                    <li class="bd-item">
+                        <div class="bd-head"><span>Storage (Files &amp; DB)</span><strong id="bdStorage">—</strong></div>
+                        <div class="bar-track"><div class="bar-fill" id="barStorage"></div></div>
+                    </li>
+                    <li class="bd-item">
+                        <div class="bd-head"><span>Traffic / Bandwidth Egress</span><strong id="bdTraffic">—</strong></div>
+                        <div class="bar-track"><div class="bar-fill" id="barTraffic"></div></div>
+                    </li>
+                    <li class="bd-item">
+                        <div class="bd-head"><span>Backups</span><strong id="bdBackup">—</strong></div>
+                        <div class="bar-track"><div class="bar-fill" id="barBackup"></div></div>
+                    </li>
+                </ul>
+
+                <button type="button" class="btn-primary" onclick="sendEstimateWhatsApp()">Share Estimate for Exact Scoping on WhatsApp &rarr;</button>
+                <p class="micro">Domain renewal (typically ~&#8377;800–&#8377;1,200/year), paid SaaS/email licenses (e.g., Google Workspace / Zoho), payment gateway fees (~2%), and GST are not included above.</p>
+            </section>
+        </div>
+
+        <section class="card notes-card">
+            <h2>Assumptions Behind This Estimator</h2>
+            <ul>
+                <li>Ranges use approximate INR planning multipliers (~&#8377;2–&#8377;8/GB storage; lower egress when serving static files behind Cloudflare CDN vs. direct origin egress).</li>
+                <li>Free tiers on Cloudflare, GitHub Pages, AWS, or GCP can reduce early-stage static hosting costs near zero, subject to provider usage limits.</li>
+                <li>Selecting <em>Cloudflare + Static</em> automatically treats the workload as static/edge-hosted for rough comparison purposes; dynamic databases require a server or managed cloud tier.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; <a href="/">Home</a> &bull; <a href="/cloud-infrastructure/">Cloud</a> &bull; <a href="/offline.html">Offline guide</a></div>
+    </footer>
+
+    <script>
+        const WORKLOADS = {
+            static: { label: 'Static / Brochure Website', min: 0, max: 500 },
+            web:    { label: 'Business Website / Direct Booking', min: 600, max: 2000 },
+            app:    { label: 'Custom Web App / API', min: 2200, max: 6500 },
+            db:     { label: 'App + Managed Database', min: 5500, max: 14000 }
+        };
+        const PROVIDERS = {
+            cf_static: { label: 'Cloudflare + Static / GitHub Pages', mult: 0.5, egressMin: 0, egressMax: 1.5, storageMult: 0.6 },
+            vps:       { label: 'Managed / Standard VPS', mult: 0.65, egressMin: 1.5, egressMax: 5, storageMult: 0.8 },
+            aws:       { label: 'Amazon Web Services (AWS)', mult: 1.0, egressMin: 3, egressMax: 10, storageMult: 1.0 },
+            gcp:       { label: 'Google Cloud Platform (GCP)', mult: 1.0, egressMin: 3, egressMax: 9.5, storageMult: 1.0 }
+        };
+        const BACKUPS = {
+            none:   { label: 'Git / Manual Only', minPerGb: 0, maxPerGb: 0 },
+            weekly: { label: 'Weekly Snapshots', minPerGb: 1.5, maxPerGb: 3 },
+            daily:  { label: 'Daily Automated Backups', minPerGb: 3.5, maxPerGb: 7 }
+        };
+
+        function round50(n) {
+            return n <= 0 ? 0 : Math.round(n / 50) * 50;
+        }
+        function fmtRange(min, max) {
+            if (min === 0 && max === 0) return '₹0';
+            return '₹' + min.toLocaleString('en-IN') + ' – ₹' + max.toLocaleString('en-IN');
+        }
+
+        let lastSummary = '';
+
+        function calcCloud() {
+            const pKey = document.getElementById('providerSelect').value;
+            const wKey = document.getElementById('workloadSelect').value;
+            const bKey = document.getElementById('backupSelect').value;
+            const storageGb = parseInt(document.getElementById('storageRange').value, 10) || 10;
+            const trafficGb = parseInt(document.getElementById('trafficRange').value, 10) || 10;
+            const includeAmc = document.getElementById('amcCheck').checked;
+
+            document.getElementById('storageVal').textContent = storageGb + ' GB';
+            document.getElementById('trafficVal').textContent = trafficGb + ' GB';
+
+            const p = PROVIDERS[pKey];
+            const w = WORKLOADS[wKey];
+            const b = BACKUPS[bKey];
+
+            const compMin = wKey === 'static' && pKey === 'cf_static' ? 0 : round50(w.min * p.mult);
+            const compMax = wKey === 'static' && pKey === 'cf_static' ? 400 : round50(w.max * p.mult);
+
+            const storMin = pKey === 'cf_static' && wKey === 'static' ? 0 : round50(storageGb * 2 * p.storageMult);
+            const storMax = round50(storageGb * 8 * p.storageMult);
+
+            const trafMin = round50(trafficGb * p.egressMin);
+            const trafMax = round50(trafficGb * p.egressMax);
+
+            const backMin = round50(storageGb * b.minPerGb);
+            const backMax = round50(storageGb * b.maxPerGb);
+
+            const infraMin = compMin + storMin + trafMin + backMin;
+            const infraMax = compMax + storMax + trafMax + backMax;
+
+            const amcAdd = includeAmc ? 4000 : 0;
+            const grandMin = infraMin + amcAdd;
+            const grandMax = infraMax + amcAdd;
+
+            document.getElementById('totalLabel').textContent = includeAmc
+                ? 'Estimated Cloud + Optional AMC (Excl. GST)'
+                : 'Estimated Cloud Infra Only (Excl. GST)';
+            document.getElementById('totalRange').textContent = fmtRange(grandMin, grandMax) + ' / mo';
+            document.getElementById('amcSplitNote').textContent = includeAmc
+                ? `Cloud: ${fmtRange(infraMin, infraMax)}/mo (provider bill) + AMC: ₹4,000/mo (ROGBOLT).`
+                : 'Third-party hosting bills go directly to your provider account.';
+
+            document.getElementById('bdCompute').textContent = fmtRange(compMin, compMax);
+            document.getElementById('bdStorage').textContent = fmtRange(storMin, storMax);
+            document.getElementById('bdTraffic').textContent = fmtRange(trafMin, trafMax);
+            document.getElementById('bdBackup').textContent = fmtRange(backMin, backMax);
+
+            const scaleMax = Math.max(1, infraMax);
+            document.getElementById('barCompute').style.width = Math.min(100, Math.round((compMax / scaleMax) * 100)) + '%';
+            document.getElementById('barStorage').style.width = Math.min(100, Math.round((storMax / scaleMax) * 100)) + '%';
+            document.getElementById('barTraffic').style.width = Math.min(100, Math.round((trafMax / scaleMax) * 100)) + '%';
+            document.getElementById('barBackup').style.width = Math.min(100, Math.round((backMax / scaleMax) * 100)) + '%';
+
+            lastSummary =
+                `Provider: ${p.label}\n` +
+                `Workload: ${w.label}\n` +
+                `Storage: ${storageGb} GB | Traffic: ${trafficGb} GB/mo\n` +
+                `Backups: ${b.label}\n` +
+                `Optional AMC (₹4,000/mo): ${includeAmc ? 'Yes' : 'No'}\n` +
+                `Indicative Planning Range: ${fmtRange(grandMin, grandMax)}/mo (excl. GST)`;
+        }
+
+        function sendEstimateWhatsApp() {
+            const msg = `Hi ROGBOLT CLOUD,\nI used your Indicative Cloud Cost Estimator (understanding it is not an actual quotation):\n${lastSummary}\n\nPlease help scope the right setup.`;
+            window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        }
+
+        function updateNetStatus() {
+            const t = document.getElementById('netToast');
+            if (t) t.style.display = navigator.onLine ? 'none' : 'block';
+        }
+        window.addEventListener('online', updateNetStatus);
+        window.addEventListener('offline', updateNetStatus);
+        updateNetStatus();
+        calcCloud();
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+        }
+    </script>
+</body>
+</html>
