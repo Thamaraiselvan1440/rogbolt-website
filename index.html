@@ -260,8 +260,10 @@
         .drawer-accordion.expanded .drawer-sublinks { display: flex; }
         .drawer-sublink {
             background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.18); color: #CBD5E1;
-            padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; text-align: left; cursor: pointer;
+            padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+            text-align: left; cursor: pointer; text-decoration: none; display: block;
         }
+        .drawer-sublink:hover { border-color: var(--cyan); color: #FFFFFF; }
         .drawer-footer {
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
             padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--text-muted);
@@ -692,6 +694,26 @@
             display: flex; align-items: center; justify-content: space-between; text-decoration: none;
         }
 
+        /* Offline Toast (positioned below sticky header to avoid bottom dock/FABs) */
+        #netToast {
+            display: none;
+            position: fixed;
+            top: 74px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #7C2D12;
+            border: 1px solid #FDBA74;
+            color: #FFEDD5;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 7px 15px;
+            border-radius: 50px;
+            z-index: 150;
+            pointer-events: none;
+            white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
         /* Mobile Dock */
         .dot-dock {
             position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
@@ -731,6 +753,8 @@
     </div>
     <canvas id="lightningCanvas" aria-hidden="true"></canvas>
     <div class="video-overlay"></div>
+
+    <div id="netToast" role="status">Offline mode: showing cached content where available.</div>
 
     <button class="a11y-float-btn" onclick="openModal('a11yModal')" aria-label="Accessibility Adjustments" title="Accessibility Settings">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm9 7h-6v13h-2v-6h-2v6H9V9H3V7h18v2z"/></svg>
@@ -790,6 +814,15 @@
                         <button class="drawer-sublink" onclick="drawerGo(1)">Service Packages (Starter / Growth / Business)</button>
                         <button class="drawer-sublink" onclick="drawerGo(1)">5-Step Smart Project Discovery Form</button>
                         <button class="drawer-sublink" onclick="drawerGo(1)">Module Cost &amp; OTA Commission Estimators</button>
+                    </div>
+                </div>
+                <div class="drawer-accordion">
+                    <button class="drawer-acc-btn" onclick="toggleAccordion(this)"><span>Dedicated Service Pages</span><span class="chev">&#9662;</span></button>
+                    <div class="drawer-sublinks">
+                        <a class="drawer-sublink" href="/cloud-infrastructure/">Cloud Infrastructure, DNS &amp; Migration &rarr;</a>
+                        <a class="drawer-sublink" href="/website-development/">Website Development &amp; Direct Booking &rarr;</a>
+                        <a class="drawer-sublink" href="/cybersecurity/">Cybersecurity, Email Security &amp; AMC &rarr;</a>
+                        <a class="drawer-sublink" href="/offline.html">PWA Offline Mode Guide &rarr;</a>
                     </div>
                 </div>
                 <div class="drawer-accordion">
@@ -940,7 +973,7 @@
         <section class="view-section" id="page-1">
             <div class="section-header">
                 <h2>Services, Packages &amp; Smart Quote</h2>
-                <p>Transparent delivery status, clear package inclusions, and a 5-step project discovery form.</p>
+                <p>Transparent delivery status, clear package inclusions, dedicated service pages, and a 5-step project discovery form.</p>
             </div>
 
             <div class="sub-divider">Service Availability Legend</div>
@@ -966,7 +999,10 @@
                                 <li>Full Disaster Recovery Setup <span class="status-badge status-planned">Planned</span></li>
                             </ul>
                         </div>
-                        <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20Cloudflare%20DNS%20setup%2C%20cloud%20hosting%2C%20migration%2C%20or%20backup%20planning.">Ask About Cloud &amp; DNS &rarr;</a>
+                        <div>
+                            <a class="btn-secondary" style="width:100%; padding:9px 14px; font-size:0.8rem; margin-top:10px;" href="/cloud-infrastructure/">View Cloud Service Page &rarr;</a>
+                            <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20Cloudflare%20DNS%20setup%2C%20cloud%20hosting%2C%20migration%2C%20or%20backup%20planning.">Ask About Cloud &amp; DNS &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
@@ -985,7 +1021,10 @@
                                 <li>Android / iOS Mobile Apps <span class="status-badge status-partner">Partner</span></li>
                             </ul>
                         </div>
-                        <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20am%20interested%20in%20a%20fast%20mobile%20website%2C%20direct%20resort%20booking%20flow%2C%20or%20custom%20web%2Fmobile%20app.">Ask About Web &amp; Booking &rarr;</a>
+                        <div>
+                            <a class="btn-secondary" style="width:100%; padding:9px 14px; font-size:0.8rem; margin-top:10px;" href="/website-development/">View Website Service Page &rarr;</a>
+                            <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20am%20interested%20in%20a%20fast%20mobile%20website%2C%20direct%20resort%20booking%20flow%2C%20or%20custom%20web%2Fmobile%20app.">Ask About Web &amp; Booking &rarr;</a>
+                        </div>
                     </div>
                 </div>
 
@@ -1004,7 +1043,10 @@
                                 <li>Managed AMC (9 AM–9 PM IST) <span class="status-badge status-now">Now</span></li>
                             </ul>
                         </div>
-                        <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20SPF%2FDKIM%2FDMARC%20email%20security%2C%20a%20WhatsApp%2FWeb%20AI%20assistant%2C%20or%20a%20Managed%20AMC%20plan.">Ask About Managed AMC &amp; AI &rarr;</a>
+                        <div>
+                            <a class="btn-secondary" style="width:100%; padding:9px 14px; font-size:0.8rem; margin-top:10px;" href="/cybersecurity/">View Cybersecurity Service Page &rarr;</a>
+                            <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20SPF%2FDKIM%2FDMARC%20email%20security%2C%20a%20WhatsApp%2FWeb%20AI%20assistant%2C%20or%20a%20Managed%20AMC%20plan.">Ask About Managed AMC &amp; AI &rarr;</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1668,6 +1710,9 @@
             </a>
         </div>
         <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; Sri Vijaya Puram &amp; South Andaman &bull; <a class="footer-link" onclick="switchPage(3)">Trust Centre &amp; SLA</a> &bull; <a class="footer-link" href="/.well-known/security.txt" target="_blank" rel="noopener noreferrer">security.txt</a></div>
+        <div style="font-size:0.72rem; color:#94A3B8; max-width:680px;">
+            <strong style="color:#CBD5E1;">Offline Mode:</strong> Cached core pages &amp; logos work offline; WhatsApp messages, booking requests, and MP4 videos require internet. <a class="footer-link" href="/offline.html">Offline guide</a>
+        </div>
     </footer>
 
     <script>
@@ -1676,6 +1721,15 @@
         let deferredInstallPrompt = null;
         let fontScale = 1;
         let ambientPaused = false;
+
+        // Network status indicator toast
+        function updateNetStatus() {
+            const toast = document.getElementById('netToast');
+            if (toast) toast.style.display = navigator.onLine ? 'none' : 'block';
+        }
+        window.addEventListener('online', updateNetStatus);
+        window.addEventListener('offline', updateNetStatus);
+        updateNetStatus();
 
         // IST-locked date helper
         function getISTDateString(offsetDays) {
@@ -1983,10 +2037,10 @@
                 title: "Proof 01: ROGBOLT Edge Web Architecture",
                 body:
                     "<div class='cs-step'><strong>1. Problem</strong>Heavy framework sites and uncompressed sliders often stall on fluctuating island mobile data connections.</div>" +
-                    "<div class='cs-step'><strong>2. Approach</strong>Design a zero-framework, mobile-first single-page PWA with critical CSS inline, WebP media, and clean Service Worker caching rules.</div>" +
-                    "<div class='cs-step'><strong>3. Implementation</strong>Built index.html, manifest.json, and sw.js (skipping HTTP 206 video Range caching so media streams cleanly), paired with GitHub Pages and HTTPS/TLS 1.3.</div>" +
+                    "<div class='cs-step'><strong>2. Approach</strong>Design a zero-framework, mobile-first single-page PWA with critical CSS inline, WebP media, dedicated service pages, and clean Service Worker caching rules.</div>" +
+                    "<div class='cs-step'><strong>3. Implementation</strong>Built index.html, manifest.json, offline.html, 3 dedicated service pages, and sw.js (v4, skipping HTTP 206 video Range caching so media streams cleanly), paired with GitHub Pages and HTTPS/TLS 1.3.</div>" +
                     "<div class='cs-step'><strong>4. Measured Result</strong>DOM Interactive timing is calculated live inside each visitor's browser on the Overview page (no hardcoded placeholder values).</div>" +
-                    "<div class='cs-step'><strong>5. Technology Used</strong>HTML5, CSS3, Vanilla JS, WebP, Service Worker (v2), GitHub Pages, Cloudflare DNS/TLS, custom 404.html &amp; security.txt.</div>" +
+                    "<div class='cs-step'><strong>5. Technology Used</strong>HTML5, CSS3, Vanilla JS, WebP, Service Worker (v4), GitHub Pages, Cloudflare DNS/TLS, custom 404.html, offline.html &amp; security.txt.</div>" +
                     "<div class='cs-step'><strong>6. Status / Approval</strong>Internal Engineering Benchmark — ROGBOLT's own production domain (rogbolt.com). Not a third-party client engagement.</div>"
             },
             {
