@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Infrastructure, DNS &amp; Migration in Andaman &amp; Nicobar | ROGBOLT CLOUD</title>
+    <meta name="description" content="Cloudflare DNS, CDN, SSL/TLS 1.3, cloud hosting setup, and zero-downtime migration services in Sri Vijaya Puram (Port Blair), Andaman &amp; Nicobar Islands by ROGBOLT CLOUD.">
+    <meta name="keywords" content="Cloud services Port Blair, Cloudflare DNS Sri Vijaya Puram, Cloud migration Andaman, Website hosting Port Blair, ROGBOLT CLOUD">
+    <meta name="author" content="ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="IN-AN">
+    <meta name="geo.placename" content="Sri Vijaya Puram, South Andaman, Andaman and Nicobar Islands">
+    <meta name="theme-color" content="#040916">
+    <link rel="canonical" href="https://rogbolt.com/cloud-infrastructure/">
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/logo-icon.webp" sizes="192x192" type="image/webp">
+    <link rel="apple-touch-icon" href="/logo-icon.webp">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ROGBOLT CLOUD">
+    <meta property="og:title" content="Cloud Infrastructure, DNS &amp; Migration | ROGBOLT CLOUD">
+    <meta property="og:description" content="Cloudflare Edge DNS, SSL, cloud hosting setup, migration, and backup planning in Sri Vijaya Puram (Port Blair).">
+    <meta property="og:url" content="https://rogbolt.com/cloud-infrastructure/">
+    <meta property="og:image" content="https://rogbolt.com/cloud-datacenter.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Service",
+          "name": "Cloud & Infrastructure Services",
+          "serviceType": "Cloud Hosting Setup, Cloudflare DNS, CDN, SSL & Migration",
+          "url": "https://rogbolt.com/cloud-infrastructure/",
+          "provider": {
+            "@type": "Organization",
+            "@id": "https://rogbolt.com/#organization",
+            "name": "ROGBOLT CLOUD",
+            "legalName": "ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED",
+            "url": "https://rogbolt.com/",
+            "telephone": "+919547772348",
+            "email": "thamarai@rogbolt.com"
+          },
+          "areaServed": [
+            { "@type": "AdministrativeArea", "name": "Andaman and Nicobar Islands" },
+            { "@type": "City", "name": "Sri Vijaya Puram" },
+            { "@type": "City", "name": "Port Blair" },
+            { "@type": "Country", "name": "India" }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rogbolt.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Cloud & Infrastructure", "item": "https://rogbolt.com/cloud-infrastructure/" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Will moving my domain DNS to Cloudflare stop my business email?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our 4-step migration checklist exports existing DNS records first, keeps mail records DNS-only (grey cloud), lowers TTL ahead of cutover, and verifies MX, SPF, DKIM, and DMARC records after the switch to help prevent mail disruption."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who owns the cloud and Cloudflare accounts after setup?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The client owns the domain, Cloudflare, and hosting accounts directly. Third-party platform charges are billed straight to the client's own accounts, and temporary collaborator access is removed after handover."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg-deep: #040916;
+            --bg-card: rgba(11, 22, 44, 0.92);
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --cyan: #00D2FF;
+            --royal: #0066FF;
+            --emerald: #10B981;
+            --amber: #F59E0B;
+            --violet: #A78BFA;
+            --border: rgba(0, 210, 255, 0.25);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body {
+            background: radial-gradient(circle at 50% 0%, #0D2247 0%, var(--bg-deep) 80%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.62;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            padding: 12px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: rgba(4, 9, 22, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; color: #FFF; text-decoration: none; }
+        .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(0, 210, 255, 0.48); object-fit: cover; }
+        .brand-title { font-size: 1.1rem; font-weight: 800; letter-spacing: 1.4px; line-height: 1.1; }
+        .brand-sub { font-size: 0.58rem; color: var(--cyan); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.84rem; }
+        nav a { color: var(--text-muted); text-decoration: none; font-weight: 700; }
+        nav a:hover, nav a.active { color: var(--cyan); }
+        main { flex: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 28px 20px 48px; }
+        .breadcrumb { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px; }
+        .breadcrumb a { color: var(--cyan); text-decoration: none; }
+        .hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 26px;
+        }
+        .kicker {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            background: rgba(0, 210, 255, 0.12);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            padding: 4px 10px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: clamp(1.7rem, 3.8vw, 2.5rem);
+            line-height: 1.18;
+            margin-bottom: 10px;
+            background: linear-gradient(95deg, #FFFFFF 30%, #7DD3FC 70%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: #CBD5E1; font-size: 0.94rem; margin-bottom: 18px; }
+        .hero-img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(0, 210, 255, 0.3); display: block; }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .btn-primary {
+            background: linear-gradient(90deg, var(--royal), var(--cyan));
+            color: #030A17;
+            font-weight: 800;
+            font-size: 0.86rem;
+            padding: 11px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.86rem;
+            padding: 11px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .sub-divider {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin: 26px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sub-divider::after { content: ""; flex: 1; height: 1px; background: rgba(0, 210, 255, 0.25); }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+        .card h3 { font-size: 1rem; color: #FFFFFF; margin-bottom: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .card p { font-size: 0.84rem; color: #CBD5E1; }
+        .badge { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; padding: 2px 8px; border-radius: 50px; }
+        .b-now { background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .b-partner { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .b-planned { background: rgba(167, 139, 250, 0.16); color: #C4B5FD; border: 1px solid rgba(167, 139, 250, 0.4); }
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+        .step { background: rgba(4, 11, 24, 0.88); border-left: 3px solid var(--cyan); border-radius: 0 12px 12px 0; padding: 14px; font-size: 0.83rem; color: #CBD5E1; }
+        .step strong { display: block; color: var(--cyan); font-size: 0.78rem; text-transform: uppercase; margin-bottom: 4px; }
+        .price-note { font-size: 1.25rem; font-weight: 800; color: #34D399; margin: 4px 0; }
+        .faq-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+        details { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 10px 0; }
+        details:last-child { border-bottom: none; }
+        summary { font-weight: 700; font-size: 0.88rem; cursor: pointer; color: #FFFFFF; }
+        details p { font-size: 0.83rem; color: #CBD5E1; margin-top: 6px; }
+        .offline-note {
+            margin-top: 22px;
+            background: rgba(4, 11, 24, 0.85);
+            border: 1px dashed rgba(0, 210, 255, 0.32);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+        .offline-note strong { color: #CBD5E1; }
+        .offline-note a { color: var(--cyan); text-decoration: none; }
+        #netToast {
+            display: none;
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #7C2D12;
+            border: 1px solid #FDBA74;
+            color: #FFEDD5;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 50px;
+            z-index: 99;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+        footer a { color: var(--cyan); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="brand" href="/">
+            <img src="/logo-icon.webp" alt="ROGBOLT Logo" width="38" height="38">
+            <div>
+                <div class="brand-title">ROGBOLT</div>
+                <div class="brand-sub">CLOUD, WEB &amp; AI</div>
+            </div>
+        </a>
+        <nav aria-label="Primary navigation">
+            <a href="/">Home</a>
+            <a href="/cloud-infrastructure/" class="active">Cloud</a>
+            <a href="/website-development/">Websites</a>
+            <a href="/cybersecurity/">Cybersecurity</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="breadcrumb"><a href="/">Home</a> &rsaquo; Cloud &amp; Infrastructure</div>
+
+        <section class="hero">
+            <div>
+                <span class="kicker">Division 01 &bull; Sri Vijaya Puram</span>
+                <h1>Cloud Infrastructure, DNS &amp; Migration</h1>
+                <p>Clean Cloudflare Edge DNS setup, SSL/TLS 1.3 hardening, hosting migration, and backup planning for hotels, clinics, and SMBs across Andaman &amp; Nicobar Islands.</p>
+                <div class="cta-row">
+                    <a class="btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20Cloudflare%20DNS%2C%20cloud%20hosting%20setup%2C%20or%20migration%20for%20my%20business.">Discuss Cloud &amp; DNS on WhatsApp &rarr;</a>
+                    <a class="btn-secondary" href="/">Back to Full Site</a>
+                </div>
+            </div>
+            <img class="hero-img" src="/cloud-datacenter.jpg" alt="Cloud infrastructure and server deployment" width="600" height="240">
+        </section>
+
+        <div class="sub-divider">Capabilities &amp; Delivery Status</div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Cloudflare DNS, CDN &amp; SSL <span class="badge b-now">Available Now</span></h3>
+                <p>Edge caching configuration, HTTPS/TLS 1.3 enforcement, DNSSEC setup, and basic WAF rules to improve mobile stability and protect origins.</p>
+            </div>
+            <div class="card">
+                <h3>Cloud Hosting Setup &amp; Migration <span class="badge b-now">Available Now</span></h3>
+                <p>Structured move from slow or expiring shared hosts to GitHub Pages, AWS, or Google Cloud—keeping full ownership on your own accounts.</p>
+            </div>
+            <div class="card">
+                <h3>Automated Offsite Backups <span class="badge b-partner">Partner Delivered</span></h3>
+                <p>Scheduled server and database backup workflows scoped in writing with vetted infrastructure specialists before deployment.</p>
+            </div>
+            <div class="card">
+                <h3>Full Disaster Recovery Setup <span class="badge b-planned">Planned</span></h3>
+                <p>Multi-region active failover architecture is on our future roadmap and is not currently sold as a standard retainer package.</p>
+            </div>
+        </div>
+
+        <div class="sub-divider">Reference Playbook: Zero-Downtime DNS &amp; Mail Cutover</div>
+        <div class="steps">
+            <div class="step"><strong>Step 1 &bull; Export</strong>Export the full existing DNS zone file (A, CNAME, MX, TXT, SPF, DKIM, DMARC) before making changes.</div>
+            <div class="step"><strong>Step 2 &bull; Replicate</strong>Mirror mail records on Cloudflare as DNS-only (grey cloud) so business email stays routed correctly.</div>
+            <div class="step"><strong>Step 3 &bull; Lower TTL</strong>Reduce record TTL about 24 hours before switching nameservers at the domain registrar.</div>
+            <div class="step"><strong>Step 4 &bull; Verify</strong>Test HTTPS loading, mail send/receive, and DNSSEC / DMARC alignment after propagation.</div>
+        </div>
+
+        <div class="sub-divider">Indicative Pricing</div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Starter Audit &amp; Check</h3>
+                <div class="price-note">&#8377; 3,500</div>
+                <p>One-time manual review of DNS, SSL/TLS, mobile speed bottlenecks, and email auth records with an actionable fix checklist.</p>
+            </div>
+            <div class="card">
+                <h3>Cloud Setup, DNS &amp; Mail Module</h3>
+                <div class="price-note">&#8377; 8,500</div>
+                <p>One-time indicative setup for standard SMB domains. Complex servers and ongoing third-party hosting bills are quoted separately.</p>
+            </div>
+        </div>
+
+        <div class="sub-divider">Frequently Asked Questions</div>
+        <div class="faq-box">
+            <details open>
+                <summary>Will moving my domain DNS to Cloudflare stop my business email?</summary>
+                <p>Following our 4-step export and grey-cloud mail record protocol helps avoid mail interruption during nameserver transitions.</p>
+            </details>
+            <details>
+                <summary>Who owns the cloud and domain accounts?</summary>
+                <p>You retain full ownership of your domain registrar, Cloudflare, and hosting accounts. Temporary collaborator access used during setup is removed after handover.</p>
+            </details>
+            <details>
+                <summary>What are your support hours?</summary>
+                <p>Automated uptime alerts run 24/7 on managed setups; human response under active AMC plans (&#8377;4,000/mo) operates between <strong>9:00 AM and 9:00 PM IST</strong> in Sri Vijaya Puram. Third-party provider or ISP/submarine cable outages are excluded.</p>
+            </details>
+        </div>
+
+        <div class="offline-note">
+            <strong>PWA Offline Note:</strong> Cached pages and logos remain viewable without internet. WhatsApp links, email actions, live videos, and DNS checks require an active connection. <a href="/offline.html">View offline guide &rarr;</a>
+        </div>
+    </main>
+
+    <div id="netToast" role="status">Offline mode: showing cached content where available.</div>
+
+    <footer>
+        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; Sri Vijaya Puram &amp; South Andaman &bull; <a href="/website-development/">Websites</a> &bull; <a href="/cybersecurity/">Cybersecurity</a> &bull; <a href="/.well-known/security.txt">security.txt</a></div>
+    </footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+        }
+        function updateNetStatus() {
+            const t = document.getElementById('netToast');
+            if (t) t.style.display = navigator.onLine ? 'none' : 'block';
+        }
+        window.addEventListener('online', updateNetStatus);
+        window.addEventListener('offline', updateNetStatus);
+        updateNetStatus();
+    </script>
+</body>
+</html>
