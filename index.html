@@ -111,7 +111,7 @@
               "name": "What are ROGBOLT CLOUD's support hours and SLA terms?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Managed cloud deployments include automated 24/7 uptime monitoring (not 24/7 human staffing). Human emergency response under active AMC plans in Sri Vijaya Puram has a documented 4-hour response target between 9:00 AM and 9:00 PM IST."
+                "text": "Managed cloud deployments include automated 24/7 uptime monitoring alerts (not 24/7 human staffing). Human emergency response under active AMC plans (₹4,000/mo) in Sri Vijaya Puram operates between 9:00 AM and 9:00 PM IST with a 4-hour response target."
               }
             }
           ]
@@ -131,6 +131,7 @@
             --royal: #0066FF;
             --emerald: #10B981;
             --amber: #F59E0B;
+            --rose: #FB7185;
             --gold-bright: #FDE047;
             --violet: #A78BFA;
             --linkedin: #0A66C2;
@@ -348,9 +349,7 @@
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         }
         .btn-secondary:hover { background: rgba(0, 210, 255, 0.14); border-color: var(--cyan); }
-        .btn-card-link {
-            width: 100%; padding: 9px 14px; font-size: 0.79rem; margin-top: 8px;
-        }
+        .btn-card-link { width: 100%; padding: 9px 14px; font-size: 0.79rem; margin-top: 8px; }
         .btn-wa-ctx {
             background: rgba(16, 185, 129, 0.14); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.45);
             padding: 9px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 800; text-decoration: none;
@@ -382,6 +381,36 @@
         .industry-body h4 { font-size: 0.98rem; color: #FFF; margin-bottom: 4px; }
         .industry-body p { font-size: 0.82rem; color: var(--text-muted); }
 
+        /* Enhanced Live Core Web Vitals & Device/Network Telemetry Proof */
+        .telemetry-proof-card {
+            background: linear-gradient(135deg, rgba(8, 24, 52, 0.94), rgba(5, 14, 32, 0.94));
+            border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 18px; padding: 20px; margin-bottom: 22px; text-align: left;
+        }
+        .tele-head-row {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;
+        }
+        .tele-kicker { font-size: 0.7rem; font-weight: 800; letter-spacing: 1.1px; color: #34D399; text-transform: uppercase; }
+        .tele-refresh-btn {
+            background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.35); color: var(--cyan);
+            border-radius: 8px; padding: 5px 11px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+        }
+        .tele-refresh-btn:hover { background: rgba(0, 210, 255, 0.22); color: #FFFFFF; }
+        .telemetry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+        .tele-stat { background: rgba(3, 9, 20, 0.88); border: 1px solid rgba(0, 210, 255, 0.22); border-radius: 12px; padding: 12px; }
+        .tele-stat span.lbl { display: block; font-size: 0.67rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; margin-bottom: 3px; }
+        .tele-stat strong { display: block; font-size: 1.05rem; color: #34D399; line-height: 1.25; }
+        .tele-stat strong.metric-good { color: #34D399; }
+        .tele-stat strong.metric-warn { color: #FBBF24; }
+        .tele-stat strong.metric-bad { color: #FB7185; }
+        .tele-stat strong.metric-wait { color: #7DD3FC; font-size: 0.9rem; }
+        .tele-stat small { display: block; font-size: 0.68rem; color: #94A3B8; margin-top: 3px; }
+        .tele-env-bar {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;
+            margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.75rem; color: #CBD5E1;
+        }
+        .tele-env-item strong { color: var(--cyan); font-weight: 700; margin-right: 4px; }
+
         /* Free Planning & Security Tools Strip */
         .tools-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0 24px; }
         .tool-card {
@@ -393,6 +422,54 @@
         .tool-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
         .tool-card h3 { font-size: 1rem; color: #FFFFFF; margin: 6px 0 4px; }
         .tool-card p { font-size: 0.82rem; color: #CBD5E1; line-height: 1.5; }
+
+        /* Pricing Clarity Banner & Table */
+        .sla-clarity-banner {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.48);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            font-size: 0.83rem;
+            color: #FDE68A;
+            line-height: 1.55;
+            text-align: left;
+        }
+        .sla-clarity-banner strong { color: #FFFFFF; }
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--bg-card);
+            margin-bottom: 24px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .pricing-table {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.8rem;
+        }
+        .pricing-table th, .pricing-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            vertical-align: top;
+            line-height: 1.5;
+        }
+        .pricing-table thead th {
+            background: rgba(4, 11, 24, 0.92);
+            color: var(--cyan);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .pricing-table tbody tr:last-child td { border-bottom: none; }
+        .pricing-table td.plan-col { font-weight: 800; color: #FFFFFF; white-space: nowrap; }
+        .pricing-table td.plan-col span { display: block; color: #34D399; font-size: 0.95rem; margin-top: 2px; }
+        .pricing-table td.plan-col small { display: block; color: var(--text-muted); font-size: 0.7rem; font-weight: 600; }
 
         /* Free Website Health Check Box */
         .lead-capture-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-top: 22px; text-align: left; }
@@ -419,7 +496,7 @@
         .hc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
 
         /* Package Comparison Cards */
-        .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; }
         .pkg-card {
             background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
             display: flex; flex-direction: column; justify-content: space-between; position: relative;
@@ -427,7 +504,11 @@
         .pkg-card.featured { border-color: var(--cyan); box-shadow: 0 0 24px rgba(0, 210, 255, 0.22); }
         .pkg-tag { display: inline-block; align-self: flex-start; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 50px; margin-bottom: 10px; }
         .pkg-price { font-size: 1.45rem; font-weight: 800; color: #FFFFFF; margin: 6px 0 2px; }
-        .pkg-recur { font-size: 0.78rem; color: var(--cyan); margin-bottom: 12px; font-weight: 600; }
+        .pkg-recur { font-size: 0.78rem; color: var(--cyan); margin-bottom: 10px; font-weight: 600; }
+        .pkg-hours {
+            font-size: 0.73rem; color: #BAE6FD; background: rgba(0, 210, 255, 0.08);
+            border: 1px solid rgba(0, 210, 255, 0.24); border-radius: 8px; padding: 6px 9px; margin-bottom: 12px;
+        }
         .pkg-list { list-style: none; font-size: 0.82rem; color: #E2E8F0; margin-bottom: 10px; }
         .pkg-list li { padding: 4px 0 4px 20px; position: relative; }
         .pkg-list li.inc::before { content: "✓"; position: absolute; left: 0; color: var(--emerald); font-weight: 800; }
@@ -562,16 +643,7 @@
         .security-contact-box a { color: #34D399; font-weight: 700; text-decoration: none; }
         .security-contact-box a:hover { text-decoration: underline; }
 
-        /* Telemetry, Video Banner, Compare Slider & Calculator */
-        .telemetry-proof-card {
-            background: linear-gradient(135deg, rgba(8, 24, 52, 0.94), rgba(5, 14, 32, 0.94));
-            border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 18px; padding: 18px; margin-bottom: 22px; text-align: left;
-        }
-        .telemetry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
-        .tele-stat { background: rgba(3, 9, 20, 0.85); border: 1px solid rgba(0, 210, 255, 0.22); border-radius: 12px; padding: 10px; }
-        .tele-stat span { display: block; font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
-        .tele-stat strong { font-size: 0.96rem; color: #34D399; }
-
+        /* Video Banner, Compare Slider & Calculator */
         .cloud-video-banner {
             position: relative; width: 100%; height: 185px; border-radius: 18px; overflow: hidden;
             border: 1px solid rgba(0, 210, 255, 0.4); margin-bottom: 18px;
@@ -649,13 +721,8 @@
             background: linear-gradient(135deg, var(--royal), var(--cyan));
             box-shadow: 0 8px 24px rgba(0, 210, 255, 0.22);
         }
-        .founder-photo-wrap img {
-            width: 100%; height: 100%; object-fit: cover; object-position: 40% 22%; display: block;
-        }
-        .founder-fallback {
-            display: none; width: 100%; height: 100%; place-items: center;
-            font-weight: 800; font-size: 1.5rem; color: #030914;
-        }
+        .founder-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 22%; display: block; }
+        .founder-fallback { display: none; width: 100%; height: 100%; place-items: center; font-weight: 800; font-size: 1.5rem; color: #030914; }
         .founder-meta { flex: 1; min-width: 220px; }
         .founder-meta h4 { color: #FFFFFF; font-size: 1.04rem; margin-bottom: 2px; }
         .founder-role { color: var(--cyan); font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
@@ -710,24 +777,12 @@
             display: flex; align-items: center; justify-content: space-between; text-decoration: none;
         }
 
-        /* Offline Toast (positioned below sticky header to avoid bottom dock/FABs) */
+        /* Offline Toast */
         #netToast {
-            display: none;
-            position: fixed;
-            top: 74px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #7C2D12;
-            border: 1px solid #FDBA74;
-            color: #FFEDD5;
-            font-size: 0.76rem;
-            font-weight: 700;
-            padding: 7px 15px;
-            border-radius: 50px;
-            z-index: 150;
-            pointer-events: none;
-            white-space: nowrap;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+            display: none; position: fixed; top: 74px; left: 50%; transform: translateX(-50%);
+            background: #7C2D12; border: 1px solid #FDBA74; color: #FFEDD5;
+            font-size: 0.76rem; font-weight: 700; padding: 7px 15px; border-radius: 50px;
+            z-index: 150; pointer-events: none; white-space: nowrap; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
         }
 
         /* Mobile Dock */
@@ -828,7 +883,7 @@
                 <div class="drawer-accordion expanded">
                     <button class="drawer-acc-btn" onclick="toggleAccordion(this)"><span>Services &amp; Pricing</span><span class="chev">&#9662;</span></button>
                     <div class="drawer-sublinks">
-                        <button class="drawer-sublink" onclick="drawerGo(1)">Service Packages (Starter / Growth / Business)</button>
+                        <button class="drawer-sublink" onclick="drawerGo(1)">Packages, Scope &amp; Support Hours Matrix</button>
                         <button class="drawer-sublink" onclick="drawerGo(1)">5-Step Smart Project Discovery Form</button>
                         <button class="drawer-sublink" onclick="drawerGo(1)">Module Cost &amp; OTA Commission Estimators</button>
                     </div>
@@ -836,11 +891,11 @@
                 <div class="drawer-accordion">
                     <button class="drawer-acc-btn" onclick="toggleAccordion(this)"><span>Dedicated Pages &amp; Free Tools</span><span class="chev">&#9662;</span></button>
                     <div class="drawer-sublinks">
-                        <a class="drawer-sublink" href="/cloud-infrastructure/">Cloud Infrastructure, DNS &amp; Migration &rarr;</a>
-                        <a class="drawer-sublink" href="/website-development/">Website Development &amp; Direct Booking &rarr;</a>
-                        <a class="drawer-sublink" href="/cybersecurity/">Cybersecurity, Email Security &amp; AMC &rarr;</a>
-                        <a class="drawer-sublink" href="/cloud-cost-estimator/">Indicative Cloud Cost Estimator &rarr;</a>
-                        <a class="drawer-sublink" href="/dns-email-checker/">Public DNS &amp; Email Security Checker &rarr;</a>
+                        <a class="drawer-sublink" href="/cloud-infrastructure/" data-track-event="tool_link_click" data-track-label="Cloud Page">Cloud Infrastructure, DNS &amp; Migration &rarr;</a>
+                        <a class="drawer-sublink" href="/website-development/" data-track-event="tool_link_click" data-track-label="Websites Page">Website Development &amp; Direct Booking &rarr;</a>
+                        <a class="drawer-sublink" href="/cybersecurity/" data-track-event="tool_link_click" data-track-label="Cybersecurity Page">Cybersecurity, Email Security &amp; AMC &rarr;</a>
+                        <a class="drawer-sublink" href="/cloud-cost-estimator/" data-track-event="tool_link_click" data-track-label="Cloud Estimator">Indicative Cloud Cost Estimator &rarr;</a>
+                        <a class="drawer-sublink" href="/dns-email-checker/" data-track-event="tool_link_click" data-track-label="DNS Checker">Public DNS &amp; Email Security Checker &rarr;</a>
                         <a class="drawer-sublink" href="/offline.html">PWA Offline Mode Guide &rarr;</a>
                     </div>
                 </div>
@@ -942,15 +997,40 @@
                     </div>
                 </div>
 
-                <!-- Live Self-Benchmark -->
-                <div class="telemetry-proof-card reveal-item">
-                    <span style="font-size:0.7rem; font-weight:800; letter-spacing:1.1px; color:#34D399; text-transform:uppercase;">Internal Engineering Benchmark &bull; Measured on This Site</span>
-                    <div class="telemetry-grid">
-                        <div class="tele-stat"><span>DOM Interactive</span><strong id="liveDomMetric">Measuring...</strong></div>
-                        <div class="tele-stat"><span>Media Strategy</span><strong>WebP + Lightweight CSS</strong></div>
-                        <div class="tele-stat"><span>Transport</span><strong>HTTPS / TLS 1.3</strong></div>
-                        <div class="tele-stat"><span>Client Control</span><strong>Full Domain &amp; Code Ownership</strong></div>
+                <!-- Enhanced Live Technical Proof (Core Web Vitals + Test Date / Device / Network) -->
+                <div class="telemetry-proof-card reveal-item" id="telemetryProof">
+                    <div class="tele-head-row">
+                        <span class="tele-kicker">Internal Engineering Benchmark &bull; Live Browser Measurement</span>
+                        <button type="button" class="tele-refresh-btn" id="recheckPerfBtn" onclick="refreshPerfSnapshot()">&#8635; Refresh Reading</button>
                     </div>
+                    <div class="telemetry-grid">
+                        <div class="tele-stat">
+                            <span class="lbl">DOM Interactive Time</span>
+                            <strong id="liveDomMetric" class="metric-wait">Pending</strong>
+                            <small>Navigation Timing API</small>
+                        </div>
+                        <div class="tele-stat">
+                            <span class="lbl">Largest Contentful Paint</span>
+                            <strong id="liveLcpMetric" class="metric-wait">Pending</strong>
+                            <small>Good &le; 2.5s (LCP)</small>
+                        </div>
+                        <div class="tele-stat">
+                            <span class="lbl">Cumulative Layout Shift</span>
+                            <strong id="liveClsMetric" class="metric-wait">Pending</strong>
+                            <small>Good &le; 0.10 (CLS)</small>
+                        </div>
+                        <div class="tele-stat">
+                            <span class="lbl">Interaction to Next Paint</span>
+                            <strong id="liveInpMetric" class="metric-wait">Tap to measure</strong>
+                            <small>Good &le; 200ms (session est.)</small>
+                        </div>
+                    </div>
+                    <div class="tele-env-bar">
+                        <div class="tele-env-item"><strong>Test Date (IST):</strong><span id="liveTestDate">—</span></div>
+                        <div class="tele-env-item"><strong>Device / Viewport:</strong><span id="liveDeviceInfo">—</span></div>
+                        <div class="tele-env-item"><strong>Network:</strong><span id="liveNetworkInfo">—</span></div>
+                    </div>
+                    <p class="micro-note">Captured live in <em>your</em> browser on this visit — no hardcoded or simulated scores. INP updates after you tap/click or press a key; browsers without Network Information or Event Timing support show <em>Not reported</em>.</p>
                 </div>
 
                 <!-- Honest Free Website Health Check Request + Public DoH Checker Link -->
@@ -963,11 +1043,11 @@
                         <button type="submit">Get Review Checklist</button>
                     </form>
                     <div class="hc-actions">
-                        <a class="btn-secondary" style="padding:8px 16px; font-size:0.8rem;" href="/dns-email-checker/">&#128737; Open Public DNS Checker (SPF / DMARC / DNSSEC) &rarr;</a>
-                        <a class="btn-secondary" style="padding:8px 16px; font-size:0.8rem;" href="/cloud-cost-estimator/">&#129518; Cloud Cost Estimator &rarr;</a>
+                        <a class="btn-secondary" style="padding:8px 16px; font-size:0.8rem;" href="/dns-email-checker/" data-track-event="tool_link_click" data-track-label="DNS Checker (Overview)">&#128737; Open Public DNS Checker (SPF / DMARC / DNSSEC) &rarr;</a>
+                        <a class="btn-secondary" style="padding:8px 16px; font-size:0.8rem;" href="/cloud-cost-estimator/" data-track-event="tool_link_click" data-track-label="Cloud Estimator (Overview)">&#129518; Cloud Cost Estimator &rarr;</a>
                     </div>
                     <div class="scanner-result" id="scanResultCard">
-                        <p style="font-size:0.84rem; color:#CBD5E1;">Preliminary Manual Audit Checklist for: <strong id="scannedUrlText" style="color:#FFF;"></strong></p>
+                        <p style="font-size:0.84rem; color:#CBD5E1;">Preliminary Manual Audit Checklist for: <strong id="scannedUrlText" style="color:#FFF;"></strong> <span id="hcRefBadge" style="color:var(--cyan); font-size:0.74rem; font-weight:700;"></span></p>
                         <div class="scanner-grid">
                             <div class="scan-metric"><span>Check 1</span><strong>Mobile Load &amp; Image Size</strong></div>
                             <div class="scan-metric"><span>Check 2</span><strong>Cloudflare DNS &amp; SSL</strong></div>
@@ -992,11 +1072,11 @@
             </div>
         </section>
 
-        <!-- PAGE 1: SERVICES, AVAILABILITY STATUS, TOOLS, PACKAGES, 5-STEP DISCOVERY & ESTIMATORS -->
+        <!-- PAGE 1: SERVICES, PRICING CLARITY MATRIX, TOOLS, PACKAGES, 5-STEP DISCOVERY & ESTIMATORS -->
         <section class="view-section" id="page-1">
             <div class="section-header">
                 <h2>Services, Packages &amp; Smart Quote</h2>
-                <p>Transparent delivery status, dedicated service pages, free planning/DNS tools, and a 5-step project discovery form.</p>
+                <p>Transparent delivery status, explicit pricing scope &amp; exclusions, dedicated service pages, and a 5-step project discovery form.</p>
             </div>
 
             <div class="sub-divider">Service Availability Legend</div>
@@ -1023,9 +1103,9 @@
                             </ul>
                         </div>
                         <div>
-                            <a class="btn-secondary btn-card-link" href="/cloud-infrastructure/">View Cloud Service Page &rarr;</a>
-                            <a class="btn-secondary btn-card-link" href="/cloud-cost-estimator/">Open Cloud Cost Estimator &rarr;</a>
-                            <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20Cloudflare%20DNS%20setup%2C%20cloud%20hosting%2C%20migration%2C%20or%20backup%20planning.">Ask About Cloud &amp; DNS &rarr;</a>
+                            <a class="btn-secondary btn-card-link" href="/cloud-infrastructure/" data-track-event="tool_link_click" data-track-label="Cloud Page (Div01)">View Cloud Service Page &rarr;</a>
+                            <a class="btn-secondary btn-card-link" href="/cloud-cost-estimator/" data-track-event="tool_link_click" data-track-label="Cloud Estimator (Div01)">Open Cloud Cost Estimator &rarr;</a>
+                            <a class="btn-wa-ctx" data-track-event="division_wa_click" data-track-label="Cloud" data-ref-prefix="CLD" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20Cloudflare%20DNS%20setup%2C%20cloud%20hosting%2C%20migration%2C%20or%20backup%20planning.">Ask About Cloud &amp; DNS &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -1046,8 +1126,8 @@
                             </ul>
                         </div>
                         <div>
-                            <a class="btn-secondary btn-card-link" href="/website-development/">View Website Service Page &rarr;</a>
-                            <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20am%20interested%20in%20a%20fast%20mobile%20website%2C%20direct%20resort%20booking%20flow%2C%20or%20custom%20web%2Fmobile%20app.">Ask About Web &amp; Booking &rarr;</a>
+                            <a class="btn-secondary btn-card-link" href="/website-development/" data-track-event="tool_link_click" data-track-label="Websites Page (Div02)">View Website Service Page &rarr;</a>
+                            <a class="btn-wa-ctx" data-track-event="division_wa_click" data-track-label="Web" data-ref-prefix="WEB" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20am%20interested%20in%20a%20fast%20mobile%20website%2C%20direct%20resort%20booking%20flow%2C%20or%20custom%20web%2Fmobile%20app.">Ask About Web &amp; Booking &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -1068,9 +1148,9 @@
                             </ul>
                         </div>
                         <div>
-                            <a class="btn-secondary btn-card-link" href="/cybersecurity/">View Cybersecurity Service Page &rarr;</a>
-                            <a class="btn-secondary btn-card-link" href="/dns-email-checker/">Run DNS &amp; Email Checker &rarr;</a>
-                            <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20SPF%2FDKIM%2FDMARC%20email%20security%2C%20a%20WhatsApp%2FWeb%20AI%20assistant%2C%20or%20a%20Managed%20AMC%20plan.">Ask About Managed AMC &amp; AI &rarr;</a>
+                            <a class="btn-secondary btn-card-link" href="/cybersecurity/" data-track-event="tool_link_click" data-track-label="Cybersecurity Page (Div03)">View Cybersecurity Service Page &rarr;</a>
+                            <a class="btn-secondary btn-card-link" href="/dns-email-checker/" data-track-event="tool_link_click" data-track-label="DNS Checker (Div03)">Run DNS &amp; Email Checker &rarr;</a>
+                            <a class="btn-wa-ctx" data-track-event="division_wa_click" data-track-label="Security_AMC_AI" data-ref-prefix="SEC" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20SPF%2FDKIM%2FDMARC%20email%20security%2C%20a%20WhatsApp%2FWeb%20AI%20assistant%2C%20or%20a%20Managed%20AMC%20plan.">Ask About Managed AMC &amp; AI &rarr;</a>
                         </div>
                     </div>
                 </div>
@@ -1085,7 +1165,7 @@
                         <h3>&#129518; Cloud Cost Estimator</h3>
                         <p>Compare rough monthly hosting ranges (INR, excl. GST) across Cloudflare Static, VPS, AWS, and Google Cloud before you migrate.</p>
                     </div>
-                    <a class="btn-primary" style="width:100%; padding:10px 16px; font-size:0.84rem;" href="/cloud-cost-estimator/">Open Cloud Cost Estimator &rarr;</a>
+                    <a class="btn-primary" style="width:100%; padding:10px 16px; font-size:0.84rem;" href="/cloud-cost-estimator/" data-track-event="tool_link_click" data-track-label="Cloud Estimator (Strip)">Open Cloud Cost Estimator &rarr;</a>
                 </div>
                 <div class="tool-card">
                     <div>
@@ -1093,48 +1173,54 @@
                         <h3>&#128737; DNS &amp; Email Security Checker</h3>
                         <p>Inspect authorized public A, AAAA, MX, NS, CAA, SPF, DMARC, DKIM (with selector), and DNSSEC records directly from your browser.</p>
                     </div>
-                    <a class="btn-primary" style="width:100%; padding:10px 16px; font-size:0.84rem;" href="/dns-email-checker/">Open DNS &amp; Email Checker &rarr;</a>
+                    <a class="btn-primary" style="width:100%; padding:10px 16px; font-size:0.84rem;" href="/dns-email-checker/" data-track-event="tool_link_click" data-track-label="DNS Checker (Strip)">Open DNS &amp; Email Checker &rarr;</a>
                 </div>
             </div>
 
-            <!-- Package Comparison (Starter / Growth / Business) -->
-            <div class="sub-divider">Service Package Comparison</div>
+            <!-- Package Comparison + Clear Support Hours & Exclusions Banner -->
+            <div class="sub-divider">Service Package Comparison &amp; Pricing Clarity</div>
+            <div class="sla-clarity-banner" role="note">
+                <strong>Important Support Notice — 24/7 Automated Alerts &ne; 24/7 Human Support:</strong> Managed setups run automated uptime alerting around the clock. Human support, audit follow-ups, and the 4-hour local Severity-1 response target (Sri Vijaya Puram, active AMC) operate strictly between <strong>9:00 AM and 9:00 PM IST</strong>. Prices below are indicative INR figures, excluding GST if applicable.
+            </div>
+
             <div class="pkg-grid">
                 <div class="pkg-card">
                     <div>
                         <span class="pkg-tag" style="background:rgba(0,210,255,0.14); color:var(--cyan);">Starter</span>
                         <h3>Audit &amp; Hardening</h3>
-                        <div class="pkg-price">₹ 3,500</div>
+                        <div class="pkg-price">&#8377; 3,500</div>
                         <div class="pkg-recur">One-Time &bull; No recurring fee</div>
+                        <div class="pkg-hours"><strong>Turnaround &amp; Hours:</strong> ~2–3 business days; Q&amp;A 9 AM–9 PM IST</div>
                         <ul class="pkg-list">
                             <li class="inc">Manual Speed &amp; Mobile Review</li>
                             <li class="inc">Cloudflare DNS &amp; SSL Check</li>
                             <li class="inc">SPF / DKIM / DMARC Email Audit</li>
                             <li class="inc">Actionable PDF Fix Checklist</li>
-                            <li class="exc">Website Redesign or Code Build</li>
-                            <li class="exc">Ongoing Monthly Support</li>
+                            <li class="exc">Website Redesign or Code Fixes</li>
+                            <li class="exc">Ongoing Support / Refunds Post-Delivery</li>
                         </ul>
                     </div>
-                    <a class="btn-secondary" style="width:100%;" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20want%20to%20book%20the%20Starter%20Audit%20%26%20Hardening%20package%20(%E2%82%B93%2C500).">Book Starter Audit &rarr;</a>
+                    <a class="btn-secondary" style="width:100%;" data-track-event="package_cta_click" data-track-label="Starter_3500" data-ref-prefix="STR" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20want%20to%20book%20the%20Starter%20Audit%20%26%20Hardening%20package%20(%E2%82%B93%2C500).">Book Starter Audit &rarr;</a>
                 </div>
 
                 <div class="pkg-card featured">
                     <div>
                         <span class="pkg-tag" style="background:rgba(245,158,11,0.18); color:#FBBF24;">Growth &bull; Popular</span>
                         <h3>Fast Web &amp; Booking Launch</h3>
-                        <div class="pkg-price">₹ 25,000+</div>
-                        <div class="pkg-recur">One-Time Project &bull; Optional AMC ₹4,000/mo</div>
+                        <div class="pkg-price">&#8377; 25,000+</div>
+                        <div class="pkg-recur">One-Time Project &bull; Optional AMC &#8377;4,000/mo</div>
+                        <div class="pkg-hours"><strong>Support Hours:</strong> Milestone reviews &amp; warranty fixes 9 AM–9 PM IST</div>
                         <ul class="pkg-list">
                             <li class="inc">Fast Mobile-First Website (target &lt;2s)</li>
                             <li class="inc">Direct WhatsApp &amp; Booking CTA Flow</li>
                             <li class="inc">Cloudflare Edge + TLS 1.3 Setup</li>
                             <li class="inc">90-Day Code Defect Warranty*</li>
                             <li class="inc">Full Domain &amp; Code Handover</li>
-                            <li class="exc">Third-Party Hosting / Gateway Fees</li>
+                            <li class="exc">Hosting, Domain &amp; Gateway Fees (~2%)</li>
                         </ul>
                         <p class="pkg-footnote">*Covers defects in delivered custom scope only; excludes new features, third-party API changes, and external edits. <button type="button" class="inline-link-btn" onclick="openGovModal('terms')">View warranty terms</button></p>
                     </div>
-                    <a class="btn-primary" style="width:100%;" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20want%20to%20request%20a%20quote%20for%20the%20Growth%20Fast%20Web%20%26%20Booking%20package.">Request Growth Quote &rarr;</a>
+                    <a class="btn-primary" style="width:100%;" data-track-event="package_cta_click" data-track-label="Growth_25000" data-ref-prefix="GRW" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20want%20to%20request%20a%20quote%20for%20the%20Growth%20Fast%20Web%20%26%20Booking%20package.">Request Growth Quote &rarr;</a>
                 </div>
 
                 <div class="pkg-card">
@@ -1143,23 +1229,59 @@
                         <h3>Custom App, Cloud &amp; AI</h3>
                         <div class="pkg-price">Custom Quote</div>
                         <div class="pkg-recur">Scoped by Milestone &bull; Optional AMC</div>
+                        <div class="pkg-hours"><strong>Support Hours:</strong> Defined in written SLA (9 AM–9 PM IST baseline)</div>
                         <ul class="pkg-list">
                             <li class="inc">Custom Web / Mobile App / API</li>
                             <li class="inc">AI WhatsApp / Web Assistant Setup</li>
                             <li class="inc">Dedicated Cloud Architecture</li>
                             <li class="inc">Partner-Delivered Specialist Team</li>
                             <li class="inc">Written Scope &amp; SLA Agreement</li>
-                            <li class="exc">Unscoped Feature Changes</li>
+                            <li class="exc">Unscoped Feature Changes &amp; SaaS Bills</li>
                         </ul>
                     </div>
-                    <a class="btn-secondary" style="width:100%;" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20would%20like%20to%20request%20a%20custom%20quote%20for%20the%20Business%20package.">Request Custom Quote &rarr;</a>
+                    <a class="btn-secondary" style="width:100%;" data-track-event="package_cta_click" data-track-label="Business_Custom" data-ref-prefix="BIZ" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20would%20like%20to%20request%20a%20custom%20quote%20for%20the%20Business%20package.">Request Custom Quote &rarr;</a>
                 </div>
             </div>
+
+            <!-- Detailed Scope / Support Hours / Exclusions Matrix (incl. ₹4,000/mo AMC) -->
+            <div class="table-scroll" aria-label="Pricing scope, support hours, and exclusions table">
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>Plan / Retainer</th>
+                            <th>Included Scope</th>
+                            <th>Delivery &amp; Support Hours</th>
+                            <th>Key Exclusions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="plan-col">Starter Audit<span>&#8377;3,500</span><small>One-Time</small></td>
+                            <td>Manual mobile speed &amp; UX check, Cloudflare DNS/SSL review, SPF/DKIM/DMARC audit, PDF action checklist.</td>
+                            <td>Report delivered in ~2–3 business days; brief Q&amp;A via WhatsApp/email (<strong>9 AM – 9 PM IST</strong>).</td>
+                            <td>No hands-on code fixes or redesign; no continuous monitoring; non-refundable once PDF report is delivered.</td>
+                        </tr>
+                        <tr>
+                            <td class="plan-col">Growth Website<span>&#8377;25,000+</span><small>One-Time Project</small></td>
+                            <td>Mobile-first website build (lean target &lt;2s*), direct WhatsApp/booking flow, Cloudflare Edge + TLS 1.3 setup, staging review, full code/domain handover, 90-day defect warranty.</td>
+                            <td>Milestone delivery timeline agreed in writing; communication &amp; warranty fixes during <strong>9 AM – 9 PM IST</strong>.</td>
+                            <td>Domain renewals, hosting/VPS bills, Workspace/Zoho mail licenses, payment gateway fees (~2%), new feature requests, third-party API changes, external edits.</td>
+                        </tr>
+                        <tr>
+                            <td class="plan-col">Managed AMC<span>&#8377;4,000/mo</span><small>Optional Monthly Retainer</small></td>
+                            <td>Automated 24/7 uptime alert setup, minor text/link updates, basic security/DNS health checks, Severity-1 outage troubleshooting.</td>
+                            <td><strong>9:00 AM – 9:00 PM IST</strong> human support (4-hr Severity-1 response target in Sri Vijaya Puram). <em>Alerts are automated 24/7; human staffing is not 24/7.</em></td>
+                            <td>Overnight human staffing (9 PM – 9 AM IST), AWS/Cloudflare/ISP/submarine cable or payment gateway outages, major redesigns, new feature builds.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="micro-note" style="margin-top:-16px; margin-bottom:20px;">*Actual page speed depends on visitor network quality, hosting tier, and final media uploaded. All third-party provider accounts remain owned by the client.</p>
 
             <!-- 5-Step Smart Project Discovery Form -->
             <div class="wizard-box" id="smartDiscovery">
                 <h3>&#9889; Smart Project Discovery Form</h3>
-                <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:14px;">Answer 5 quick steps and we will prepare a structured brief for WhatsApp.</p>
+                <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:14px;">Answer 5 quick steps and we will prepare a structured brief tagged with an anonymous Reference ID for WhatsApp.</p>
 
                 <div class="wizard-steps" aria-label="Discovery form progress">
                     <div class="wiz-dot active" id="wd-1"><span class="wiz-num">1</span><span class="wiz-label">Business</span></div>
@@ -1208,10 +1330,10 @@
                 <div class="wiz-panel" id="wp-4">
                     <strong>Step 4: What is your approximate budget range?</strong>
                     <div class="wiz-grid">
-                        <button type="button" class="wiz-opt selected" onclick="pickWiz('budget', 'Under ₹5,000 (Audit / Quick Fix)', this)">Under ₹5,000</button>
-                        <button type="button" class="wiz-opt" onclick="pickWiz('budget', '₹15,000 – ₹30,000', this)">₹15,000 – ₹30,000</button>
-                        <button type="button" class="wiz-opt" onclick="pickWiz('budget', '₹30,000 – ₹60,000', this)">₹30,000 – ₹60,000</button>
-                        <button type="button" class="wiz-opt" onclick="pickWiz('budget', '₹60,000+', this)">₹60,000+</button>
+                        <button type="button" class="wiz-opt selected" onclick="pickWiz('budget', 'Under ₹5,000 (Audit / Quick Fix)', this)">Under &#8377;5,000</button>
+                        <button type="button" class="wiz-opt" onclick="pickWiz('budget', '₹15,000 – ₹30,000', this)">&#8377;15,000 – &#8377;30,000</button>
+                        <button type="button" class="wiz-opt" onclick="pickWiz('budget', '₹30,000 – ₹60,000', this)">&#8377;30,000 – &#8377;60,000</button>
+                        <button type="button" class="wiz-opt" onclick="pickWiz('budget', '₹60,000+', this)">&#8377;60,000+</button>
                         <button type="button" class="wiz-opt" onclick="pickWiz('budget', 'Not sure yet — please advise', this)">Not sure yet — advise me</button>
                     </div>
                 </div>
@@ -1224,7 +1346,7 @@
                     </div>
                     <div class="form-group"><label for="wizEmail">Email (optional)</label><input type="email" id="wizEmail" placeholder="you@business.com"></div>
                     <p class="wiz-error" id="wizError"></p>
-                    <p class="micro-note">Clicking Finish opens WhatsApp with your 5-step brief pre-filled; tap <strong>Send</strong> in WhatsApp to deliver it to our team.</p>
+                    <p class="micro-note">Clicking Finish opens WhatsApp with your 5-step brief and anonymous Reference ID pre-filled; tap <strong>Send</strong> in WhatsApp to deliver it to our team.</p>
                 </div>
 
                 <div class="wiz-nav">
@@ -1241,37 +1363,37 @@
                     <span>&#9662;</span>
                 </summary>
                 <div class="quote-accordion-body">
-                    <p class="micro-note" style="margin-top:10px;">Select individual modules below to see an indicative breakdown (final pricing is confirmed in writing after discovery):</p>
+                    <p class="micro-note" style="margin-top:10px;">Select individual modules below to see an indicative breakdown (final pricing is confirmed in writing after discovery; GST extra if applicable):</p>
                     <div class="quote-options">
                         <label class="quote-option selected">
                             <input type="checkbox" checked value="3500" data-type="onetime" data-name="Speed & Security Audit (₹3,500)" onchange="updateQuoteBuilder()">
-                            <div><span class="quote-opt-title">Speed &amp; Security Audit</span><span class="quote-opt-price">₹ 3,500 (One-Time)</span></div>
+                            <div><span class="quote-opt-title">Speed &amp; Security Audit</span><span class="quote-opt-price">&#8377; 3,500 (One-Time)</span></div>
                         </label>
                         <label class="quote-option">
                             <input type="checkbox" value="25000" data-type="onetime" data-name="Fast Mobile Web / Direct Booking (₹25,000+)" onchange="updateQuoteBuilder()">
-                            <div><span class="quote-opt-title">Fast Web / Booking Flow</span><span class="quote-opt-price">₹ 25,000+ (One-Time)</span></div>
+                            <div><span class="quote-opt-title">Fast Web / Booking Flow</span><span class="quote-opt-price">&#8377; 25,000+ (One-Time)</span></div>
                         </label>
                         <label class="quote-option">
                             <input type="checkbox" value="8500" data-type="onetime" data-name="Cloud Setup, DNS & Mail (₹8,500)" onchange="updateQuoteBuilder()">
-                            <div><span class="quote-opt-title">Cloud Setup, DNS &amp; Mail</span><span class="quote-opt-price">₹ 8,500 (One-Time)</span></div>
+                            <div><span class="quote-opt-title">Cloud Setup, DNS &amp; Mail</span><span class="quote-opt-price">&#8377; 8,500 (One-Time)</span></div>
                         </label>
                         <label class="quote-option">
                             <input type="checkbox" value="15000" data-type="onetime" data-name="AI Assistant Integration (₹15,000)" onchange="updateQuoteBuilder()">
-                            <div><span class="quote-opt-title">AI Assistant Integration</span><span class="quote-opt-price">₹ 15,000 (One-Time)</span></div>
+                            <div><span class="quote-opt-title">AI Assistant Integration</span><span class="quote-opt-price">&#8377; 15,000 (One-Time)</span></div>
                         </label>
                         <label class="quote-option">
                             <input type="checkbox" value="55000" data-type="onetime" data-name="Custom App / MVP (₹55,000+)" onchange="updateQuoteBuilder()">
-                            <div><span class="quote-opt-title">Custom App / MVP Build</span><span class="quote-opt-price">₹ 55,000+ (Project)</span></div>
+                            <div><span class="quote-opt-title">Custom App / MVP Build</span><span class="quote-opt-price">&#8377; 55,000+ (Project)</span></div>
                         </label>
                         <label class="quote-option">
                             <input type="checkbox" value="4000" data-type="monthly" data-name="Managed IT & AMC Support (₹4,000/mo)" onchange="updateQuoteBuilder()">
-                            <div><span class="quote-opt-title">Managed IT &amp; AMC (9 AM–9 PM IST)</span><span class="quote-opt-price">₹ 4,000 / month</span></div>
+                            <div><span class="quote-opt-title">Managed IT &amp; AMC (9 AM–9 PM IST)</span><span class="quote-opt-price">&#8377; 4,000 / month</span></div>
                         </label>
                     </div>
                     <div class="quote-summary-bar">
                         <div>
                             <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">INDICATIVE ESTIMATE</div>
-                            <div class="quote-total-val" id="quoteTotalDisplay">₹ 3,500 One-Time</div>
+                            <div class="quote-total-val" id="quoteTotalDisplay">&#8377; 3,500 One-Time</div>
                         </div>
                         <button type="button" class="btn-primary" style="padding:10px 18px;" onclick="sendBuiltQuote()">Send Estimate via WhatsApp &rarr;</button>
                     </div>
@@ -1287,12 +1409,12 @@
                 <div class="calc-inner">
                     <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:10px;">Indicative annual OTA commission saved when shifting bookings direct (~18% average; payment gateway charges ~2% apply separately):</p>
                     <div class="calc-grid">
-                        <div class="calc-input-group"><label for="calcArr">Average Room Rate (₹ / night)</label><input type="number" id="calcArr" min="0" placeholder="e.g., 4500" oninput="calculateSavings()"></div>
+                        <div class="calc-input-group"><label for="calcArr">Average Room Rate (&#8377; / night)</label><input type="number" id="calcArr" min="0" placeholder="e.g., 4500" oninput="calculateSavings()"></div>
                         <div class="calc-input-group"><label for="calcBookings">Monthly Direct-Shifted Bookings</label><input type="number" id="calcBookings" min="0" placeholder="e.g., 60" oninput="calculateSavings()"></div>
                     </div>
                     <div class="calc-result">
                         <p style="font-size:0.82rem; color:#E2E8F0;">Estimated Annual OTA Commission Saved (~18% avg.)</p>
-                        <span id="savingsResult">₹ 0</span>
+                        <span id="savingsResult">&#8377; 0</span>
                     </div>
                 </div>
             </div>
@@ -1319,7 +1441,7 @@
                             <p>Built on this domain (rogbolt.com): lightweight CSS, WebP imagery, dedicated service/tool pages, guided FAQ assistant, and Service Worker caching.</p>
                         </div>
                         <div>
-                            <div class="deliverable-box"><strong>Status:</strong> Live on our own domain (check DOM metric on Overview).</div>
+                            <div class="deliverable-box"><strong>Status:</strong> Live on our own domain (check DOM / LCP / CLS / INP on Overview).</div>
                             <button type="button" class="btn-secondary" style="width:100%; padding:9px 14px; font-size:0.8rem;" onclick="openCaseStudy(0)">View 6-Step Breakdown &rarr;</button>
                         </div>
                     </div>
@@ -1510,7 +1632,7 @@
                     <div>
                         <div class="trust-card-head"><span class="trust-icon">&#128220;</span><h4>Data Protection &amp; Privacy</h4></div>
                         <ul class="trust-bullets">
-                            <li>Minimal voluntary contact collection</li>
+                            <li>Cookie-less, anonymous funnel event hooks</li>
                             <li>No client data resale or ad tracking</li>
                             <li>WhatsApp-routed static forms (no hidden DB)</li>
                         </ul>
@@ -1615,7 +1737,7 @@
 
                 <div class="quick-channels">
                     <a href="https://x.com/TamRogbolt" target="_blank" rel="noopener noreferrer" class="social-pill-btn btn-x">X (@TamRogbolt)</a>
-                    <a href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20would%20like%20to%20book%20a%2030-minute%20consultation." target="_blank" rel="noopener noreferrer" class="social-pill-btn btn-whatsapp">WhatsApp</a>
+                    <a href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20would%20like%20to%20book%20a%2030-minute%20consultation." data-track-event="contact_wa_click" data-track-label="Direct_WhatsApp" data-ref-prefix="WA" target="_blank" rel="noopener noreferrer" class="social-pill-btn btn-whatsapp">WhatsApp</a>
                     <a href="https://www.facebook.com/rogboltcloud" target="_blank" rel="noopener noreferrer" class="social-pill-btn btn-facebook">Facebook</a>
                     <a href="https://www.instagram.com/thamaraiselvan1440/" target="_blank" rel="noopener noreferrer" class="social-pill-btn btn-instagram">Instagram</a>
                     <a href="https://www.linkedin.com/in/thamarai-selvan-5a2268453" target="_blank" rel="noopener noreferrer" class="social-pill-btn btn-linkedin">LinkedIn</a>
@@ -1706,12 +1828,12 @@
                 <h3 style="font-size:1.18rem;">How can we help?</h3>
                 <button class="close-drawer-btn" style="width:32px; height:32px;" onclick="closeModal('triageModal')">&times;</button>
             </div>
-            <button type="button" class="triage-option" onclick="closeModal('triageModal'); switchPage(1);"><div><strong>Get a Project Quote</strong><div style="font-size:0.76rem; color:var(--cyan);">Packages &amp; 5-step discovery form</div></div><span>&rarr;</span></button>
-            <a href="/cloud-cost-estimator/" class="triage-option"><div><strong>Cloud Cost Estimator</strong><div style="font-size:0.76rem; color:var(--cyan);">Indicative monthly hosting ranges</div></div><span>&rarr;</span></a>
-            <a href="/dns-email-checker/" class="triage-option"><div><strong>DNS &amp; Email Security Checker</strong><div style="font-size:0.76rem; color:var(--cyan);">Authorized public SPF / DMARC / DNSSEC check</div></div><span>&rarr;</span></a>
+            <button type="button" class="triage-option" onclick="closeModal('triageModal'); switchPage(1);"><div><strong>Get a Project Quote</strong><div style="font-size:0.76rem; color:var(--cyan);">Packages, matrix &amp; 5-step discovery form</div></div><span>&rarr;</span></button>
+            <a href="/cloud-cost-estimator/" class="triage-option" data-track-event="tool_link_click" data-track-label="Cloud Estimator (Triage)"><div><strong>Cloud Cost Estimator</strong><div style="font-size:0.76rem; color:var(--cyan);">Indicative monthly hosting ranges</div></div><span>&rarr;</span></a>
+            <a href="/dns-email-checker/" class="triage-option" data-track-event="tool_link_click" data-track-label="DNS Checker (Triage)"><div><strong>DNS &amp; Email Security Checker</strong><div style="font-size:0.76rem; color:var(--cyan);">Authorized public SPF / DMARC / DNSSEC check</div></div><span>&rarr;</span></a>
             <button type="button" class="triage-option" onclick="closeModal('triageModal'); switchPage(3);"><div><strong>Inspect Trust Centre</strong><div style="font-size:0.76rem; color:var(--cyan);">Security, Privacy, Backup, AI &amp; SLA</div></div><span>&rarr;</span></button>
             <button type="button" class="triage-option" onclick="closeModal('triageModal'); switchPage(4);"><div><strong>Book a 30-Min Consultation</strong><div style="font-size:0.76rem; color:var(--cyan);">Pick date &amp; IST time slot</div></div><span>&rarr;</span></button>
-            <a href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20my%20website%20or%20cloud%20setup." target="_blank" rel="noopener noreferrer" class="triage-option" style="margin-bottom:0;"><div><strong>Chat on WhatsApp</strong><div style="font-size:0.76rem; color:#34D399;">Direct Sri Vijaya Puram desk</div></div><span>&#128172;</span></a>
+            <a href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20my%20website%20or%20cloud%20setup." data-track-event="contact_wa_click" data-track-label="Triage_WhatsApp" data-ref-prefix="TRG" target="_blank" rel="noopener noreferrer" class="triage-option" style="margin-bottom:0;"><div><strong>Chat on WhatsApp</strong><div style="font-size:0.76rem; color:#34D399;">Direct Sri Vijaya Puram desk</div></div><span>&#128172;</span></a>
         </div>
     </div>
 
@@ -1753,7 +1875,7 @@
             <a href="https://www.linkedin.com/in/thamarai-selvan-5a2268453" target="_blank" rel="noopener noreferrer" class="social-circle li" aria-label="Tamarai Selvan on LinkedIn" title="LinkedIn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
             </a>
-            <a href="https://wa.me/919547772348" target="_blank" rel="noopener noreferrer" class="social-circle wa" aria-label="Chat on WhatsApp" title="WhatsApp">
+            <a href="https://wa.me/919547772348" data-track-event="contact_wa_click" data-track-label="Footer_WhatsApp" data-ref-prefix="FTR" target="_blank" rel="noopener noreferrer" class="social-circle wa" aria-label="Chat on WhatsApp" title="WhatsApp">
                 <svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.784-1.778a12.74 12.74 0 0 0 6.12 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.715 12.715 0 0 0 16.004 3.2zm0 23.42h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.026 1.056 1.074-3.924-.252-.402a10.576 10.576 0 0 1-1.622-5.64c0-5.856 4.766-10.62 10.626-10.62 2.838 0 5.504 1.106 7.51 3.112a10.553 10.553 0 0 1 3.11 7.512c0 5.858-4.766 10.616-10.624 10.616zm5.826-7.954c-.32-.16-1.888-.932-2.18-1.038-.292-.106-.506-.16-.718.16-.214.32-.826 1.038-1.012 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.026-.558-.08-.16-.718-1.732-.984-2.372-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.292.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.328 1.356.526 1.82.672.764.244 1.46.21 2.01.128.614-.092 1.888-.772 2.154-1.518.266-.746.266-1.384.186-1.518-.08-.132-.292-.212-.612-.372z"/></svg>
             </a>
         </div>
@@ -1778,14 +1900,265 @@
         let deferredInstallPrompt = null;
         let fontScale = 1;
         let ambientPaused = false;
+        let lastHealthRef = '';
+
+        // ============================================================
+        // 1. Privacy-Friendly Anonymous Funnel Analytics & Ref IDs
+        // No cookies, no PII. Forwards automatically to Plausible or
+        // Umami if loaded later, plus keeps a capped tab-local buffer.
+        // ============================================================
+        const FUNNEL_KEY = 'rb_funnel_events_v1';
+        function makeRefId(prefix) {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 4; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return 'RB-' + prefix + '-' + code;
+        }
+        window.rbTrack = function (eventName, props) {
+            const cleanProps = Object.assign({ page: 'tab-' + currentIndex }, props || {});
+            try {
+                if (typeof window.plausible === 'function') {
+                    window.plausible(eventName, { props: cleanProps });
+                }
+                if (window.umami && typeof window.umami.track === 'function') {
+                    window.umami.track(eventName, cleanProps);
+                }
+            } catch (_) {}
+            try {
+                const raw = sessionStorage.getItem(FUNNEL_KEY);
+                const log = raw ? JSON.parse(raw) : [];
+                log.push({ event: eventName, props: cleanProps, ts: new Date().toISOString() });
+                if (log.length > 50) log.shift();
+                sessionStorage.setItem(FUNNEL_KEY, JSON.stringify(log));
+            } catch (_) {}
+        };
+        // Console helper for owner verification: rbFunnelSummary()
+        window.rbFunnelSummary = function () {
+            try {
+                const raw = sessionStorage.getItem(FUNNEL_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (_) {
+                return [];
+            }
+        };
+
+        // Attach anonymous REF tagging & click tracking to data-track-event links
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[data-track-event]');
+            if (!link) return;
+            const ev = link.getAttribute('data-track-event');
+            const label = link.getAttribute('data-track-label') || '';
+            const prefix = link.getAttribute('data-ref-prefix');
+            let ref = '';
+            if (prefix && link.href && link.href.includes('wa.me/')) {
+                ref = makeRefId(prefix);
+                try {
+                    const u = new URL(link.href);
+                    const base = link.getAttribute('data-wa-base') || u.searchParams.get('text') || 'Hi ROGBOLT CLOUD,';
+                    link.setAttribute('data-wa-base', base);
+                    u.searchParams.set('text', base + '\n[REF: ' + ref + ']');
+                    link.href = u.toString();
+                } catch (_) {}
+            }
+            window.rbTrack(ev, ref ? { label, ref } : { label });
+        });
+
+        // ============================================================
+        // 2. Live Browser Technical Proof (DOM, LCP, CLS, INP + Env)
+        // Strictly real browser APIs — no hardcoded placeholder scores.
+        // ============================================================
+        const perfState = {
+            domMs: null,
+            lcpMs: null,
+            clsVal: 0,
+            clsSupported: false,
+            inpMs: null,
+            inpSupported: false
+        };
+
+        function setMetricText(id, text, cls) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = text;
+            el.className = cls || 'metric-wait';
+        }
+
+        function updateEnvDetails() {
+            const dateEl = document.getElementById('liveTestDate');
+            const devEl = document.getElementById('liveDeviceInfo');
+            const netEl = document.getElementById('liveNetworkInfo');
+
+            if (dateEl) {
+                try {
+                    dateEl.textContent = new Intl.DateTimeFormat('en-IN', {
+                        timeZone: 'Asia/Kolkata',
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: true
+                    }).format(new Date());
+                } catch (_) {
+                    dateEl.textContent = new Date().toLocaleString();
+                }
+            }
+
+            if (devEl) {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                const type = w < 768 ? 'Mobile' : (w < 1024 ? 'Tablet' : 'Desktop');
+                devEl.textContent = `${type} (${w}×${h}px)`;
+            }
+
+            if (netEl) {
+                if (!navigator.onLine) {
+                    netEl.textContent = 'Offline';
+                } else {
+                    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+                    if (conn && (conn.effectiveType || typeof conn.downlink === 'number')) {
+                        const parts = [];
+                        if (conn.effectiveType) parts.push(conn.effectiveType.toUpperCase());
+                        if (typeof conn.downlink === 'number' && conn.downlink > 0) parts.push('~' + conn.downlink + ' Mbps');
+                        netEl.textContent = parts.join(' • ');
+                    } else {
+                        netEl.textContent = 'Not reported by browser';
+                    }
+                }
+            }
+        }
+
+        function renderPerfMetrics() {
+            if (perfState.domMs !== null && perfState.domMs > 0) {
+                const cls = perfState.domMs <= 1500 ? 'metric-good' : (perfState.domMs <= 3000 ? 'metric-warn' : 'metric-bad');
+                setMetricText('liveDomMetric', Math.round(perfState.domMs) + ' ms', cls);
+            } else {
+                setMetricText('liveDomMetric', 'Not reported', 'metric-wait');
+            }
+
+            if (perfState.lcpMs !== null && perfState.lcpMs > 0) {
+                const sec = (perfState.lcpMs / 1000).toFixed(2) + ' s';
+                const cls = perfState.lcpMs <= 2500 ? 'metric-good' : (perfState.lcpMs <= 4000 ? 'metric-warn' : 'metric-bad');
+                setMetricText('liveLcpMetric', sec, cls);
+            }
+
+            if (perfState.clsSupported) {
+                const val = perfState.clsVal.toFixed(3);
+                const cls = perfState.clsVal <= 0.1 ? 'metric-good' : (perfState.clsVal <= 0.25 ? 'metric-warn' : 'metric-bad');
+                setMetricText('liveClsMetric', val, cls);
+            }
+
+            if (perfState.inpSupported && perfState.inpMs !== null) {
+                const cls = perfState.inpMs <= 200 ? 'metric-good' : (perfState.inpMs <= 500 ? 'metric-warn' : 'metric-bad');
+                setMetricText('liveInpMetric', Math.round(perfState.inpMs) + ' ms', cls);
+            }
+        }
+
+        function initLiveWebVitals() {
+            updateEnvDetails();
+
+            // DOM Interactive
+            try {
+                const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+                if (nav && nav.domInteractive > 0) {
+                    perfState.domMs = nav.domInteractive;
+                }
+            } catch (_) {}
+
+            if (typeof PerformanceObserver !== 'function') {
+                setMetricText('liveLcpMetric', 'Not supported', 'metric-wait');
+                setMetricText('liveClsMetric', 'Not supported', 'metric-wait');
+                setMetricText('liveInpMetric', 'Not supported', 'metric-wait');
+                renderPerfMetrics();
+                return;
+            }
+
+            // LCP Observer
+            try {
+                const lcpObs = new PerformanceObserver((list) => {
+                    const entries = list.getEntries();
+                    const last = entries[entries.length - 1];
+                    if (last) {
+                        perfState.lcpMs = last.startTime;
+                        renderPerfMetrics();
+                    }
+                });
+                lcpObs.observe({ type: 'largest-contentful-paint', buffered: true });
+            } catch (_) {
+                setMetricText('liveLcpMetric', 'Not supported', 'metric-wait');
+            }
+
+            // CLS Observer (session window calculation)
+            try {
+                let sessionValue = 0;
+                let sessionEntries = [];
+                perfState.clsSupported = true;
+                const clsObs = new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        if (entry.hadRecentInput) continue;
+                        const first = sessionEntries[0];
+                        const last = sessionEntries[sessionEntries.length - 1];
+                        if (sessionValue && entry.startTime - last.startTime < 1000 && entry.startTime - first.startTime < 5000) {
+                            sessionValue += entry.value;
+                            sessionEntries.push(entry);
+                        } else {
+                            sessionValue = entry.value;
+                            sessionEntries = [entry];
+                        }
+                        if (sessionValue > perfState.clsVal) {
+                            perfState.clsVal = sessionValue;
+                        }
+                    }
+                    renderPerfMetrics();
+                });
+                clsObs.observe({ type: 'layout-shift', buffered: true });
+            } catch (_) {
+                perfState.clsSupported = false;
+                setMetricText('liveClsMetric', 'Not supported', 'metric-wait');
+            }
+
+            // INP approximation via Event Timing API
+            try {
+                perfState.inpSupported = true;
+                const inpObs = new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        const isInteraction = (entry.interactionId && entry.interactionId > 0) || ['click', 'pointerdown', 'keydown'].includes(entry.name);
+                        if (isInteraction && entry.duration > (perfState.inpMs || 0)) {
+                            perfState.inpMs = entry.duration;
+                            renderPerfMetrics();
+                        }
+                    }
+                });
+                inpObs.observe({ type: 'event', buffered: true, durationThreshold: 16 });
+            } catch (_) {
+                perfState.inpSupported = false;
+                setMetricText('liveInpMetric', 'Not supported', 'metric-wait');
+            }
+
+            renderPerfMetrics();
+        }
+
+        function refreshPerfSnapshot() {
+            try {
+                const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+                if (nav && nav.domInteractive > 0) perfState.domMs = nav.domInteractive;
+            } catch (_) {}
+            updateEnvDetails();
+            renderPerfMetrics();
+            window.rbTrack('perf_snapshot_refreshed', { lcp: perfState.lcpMs ? Math.round(perfState.lcpMs) : null });
+        }
 
         // Network status indicator toast
         function updateNetStatus() {
             const toast = document.getElementById('netToast');
             if (toast) toast.style.display = navigator.onLine ? 'none' : 'block';
+            updateEnvDetails();
         }
         window.addEventListener('online', updateNetStatus);
         window.addEventListener('offline', updateNetStatus);
+        window.addEventListener('resize', updateEnvDetails, { passive: true });
         updateNetStatus();
 
         // IST-locked date helper
@@ -1877,23 +2250,15 @@
             draw();
         })();
 
-        // Reveal Observer & Honest Self-Telemetry
+        // Reveal Observer & Performance Boot
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
         }, { threshold: 0.1 });
         function observeReveals() { document.querySelectorAll('.reveal-item').forEach(el => revealObserver.observe(el)); }
         window.addEventListener('load', () => {
             observeReveals();
-            setTimeout(() => {
-                const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-                const el = document.getElementById('liveDomMetric');
-                if (!el) return;
-                if (nav && nav.domInteractive > 0) {
-                    el.textContent = Math.round(nav.domInteractive) + ' ms (Measured)';
-                } else {
-                    el.textContent = 'Not Reported by Browser';
-                }
-            }, 300);
+            setTimeout(initLiveWebVitals, 200);
+            window.rbTrack('page_view', { tab: 0 });
         });
 
         // Navigation
@@ -1904,6 +2269,7 @@
             document.querySelectorAll('.desk-nav-item').forEach((item, i) => item.classList.toggle('active', i === index));
             window.scrollTo({ top: 0, behavior: 'smooth' });
             setTimeout(observeReveals, 80);
+            window.rbTrack('page_view', { tab: index });
         }
         function stepPage(delta) { switchPage((currentIndex + delta + totalPages) % totalPages); }
         function openDrawer() { document.getElementById('enterpriseDrawer').classList.add('open'); }
@@ -1921,11 +2287,11 @@
             }
         });
 
-        // Mobile Horizontal Touch Swipe (ignores open modals, drawer, slider & controls)
+        // Mobile Horizontal Touch Swipe (ignores open modals, drawer, slider, tables & controls)
         let touchStartX = 0, touchStartY = 0, ignoreSwipe = false;
         document.addEventListener('touchstart', e => {
             const overlayOpen = !!document.querySelector('.float-modal.open, .enterprise-drawer.open, #rbAsstPanel.open');
-            ignoreSwipe = overlayOpen || !!e.target.closest('.compare-wrapper, input, select, textarea, .slot-grid, .wiz-grid');
+            ignoreSwipe = overlayOpen || !!e.target.closest('.compare-wrapper, .table-scroll, input, select, textarea, .slot-grid, .wiz-grid');
             touchStartX = e.changedTouches[0].screenX;
             touchStartY = e.changedTouches[0].screenY;
         }, { passive: true });
@@ -1946,21 +2312,27 @@
         }
         function adjustLine(v) { document.documentElement.style.setProperty('--line-scale', v); }
 
-        // Honest Health Check Checklist
+        // Honest Health Check Checklist + Anonymous Ref ID
         function prepareHealthCheck(e) {
             e.preventDefault();
             const url = document.getElementById('scanUrlInput').value.trim();
+            lastHealthRef = makeRefId('HC');
             document.getElementById('scannedUrlText').textContent = url;
+            const badge = document.getElementById('hcRefBadge');
+            if (badge) badge.textContent = '(' + lastHealthRef + ')';
             document.getElementById('scanResultCard').style.display = 'block';
+            window.rbTrack('health_check_checklist', { ref: lastHealthRef });
         }
         function sendAuditToWhatsApp() {
             const url = document.getElementById('scannedUrlText').textContent;
             const email = document.getElementById('scanEmailInput').value.trim();
-            const msg = `Hi ROGBOLT CLOUD,\nPlease perform a manual Website Health Check (speed, DNS/SSL & email auth) for: ${url}${email ? '\nEmail: ' + email : ''}`;
+            const ref = lastHealthRef || makeRefId('HC');
+            window.rbTrack('health_check_wa_click', { ref });
+            const msg = `Hi ROGBOLT CLOUD,\nPlease perform a manual Website Health Check (speed, DNS/SSL & email auth) for: ${url}${email ? '\nEmail: ' + email : ''}\n[REF: ${ref}]`;
             window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         }
 
-        // 5-Step Smart Discovery Wizard
+        // 5-Step Smart Discovery Wizard + Funnel Tracking
         let wizStep = 1;
         const wizLabels = {
             1: 'Step 1 of 5: Business Type',
@@ -2005,13 +2377,18 @@
                     document.getElementById('wizEmail').focus();
                     return;
                 }
+                const ref = makeRefId('DISC');
+                window.rbTrack('discovery_wa_click', { ref, service: wizData.srv, budget: wizData.budget });
                 if (ackEl) {
                     ackEl.style.display = 'block';
-                    ackEl.textContent = `Brief prepared for ${name} (${wizData.srv} • ${wizData.budget}). Tap Send inside WhatsApp to deliver it to our team.`;
+                    ackEl.textContent = `Brief prepared (${ref}) for ${name}. Tap Send inside WhatsApp to deliver it to our team.`;
                 }
-                const msg = `Hi ROGBOLT CLOUD,\nSmart Discovery Brief:\n• Business: ${wizData.biz}\n• Problem: ${wizData.prob}\n• Required Service: ${wizData.srv}\n• Budget Range: ${wizData.budget}\n• Name: ${name}\n• Organization: ${org}${email ? '\n• Email: ' + email : ''}`;
+                const msg = `Hi ROGBOLT CLOUD,\nSmart Discovery Brief:\n• Business: ${wizData.biz}\n• Problem: ${wizData.prob}\n• Required Service: ${wizData.srv}\n• Budget Range: ${wizData.budget}\n• Name: ${name}\n• Organization: ${org}${email ? '\n• Email: ' + email : ''}\n[REF: ${ref}]`;
                 window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
                 return;
+            }
+            if (delta === 1) {
+                window.rbTrack('discovery_step_completed', { step: wizStep });
             }
             wizStep = Math.min(5, Math.max(1, wizStep + delta));
             for (let i = 1; i <= 5; i++) {
@@ -2049,7 +2426,9 @@
                 items.push('• ' + cb.getAttribute('data-name'));
             });
             const summary = document.getElementById('quoteTotalDisplay').textContent;
-            const msg = `Hi ROGBOLT CLOUD,\nIndicative Module Estimate:\n${items.length ? items.join('\n') : '• Custom Consultation'}\nTotal Estimate: ${summary}`;
+            const ref = makeRefId('EST');
+            window.rbTrack('module_quote_wa_click', { ref, modules: items.length });
+            const msg = `Hi ROGBOLT CLOUD,\nIndicative Module Estimate:\n${items.length ? items.join('\n') : '• Custom Consultation'}\nTotal Estimate: ${summary}\n[REF: ${ref}]`;
             window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         }
 
@@ -2074,10 +2453,12 @@
             const name = document.getElementById('senderName').value.trim();
             const org = document.getElementById('senderOrg').value.trim();
             const service = document.getElementById('serviceType').value;
+            const ref = makeRefId('BOOK');
+            window.rbTrack('booking_wa_click', { ref, mode, service });
             const banner = document.getElementById('inquiryAckBanner');
             banner.style.display = 'block';
-            banner.textContent = `Consultation request ready for ${name}: ${date} at ${selectedSlot} IST via ${mode}. Tap Send inside WhatsApp to confirm availability.`;
-            const msg = `Hi ROGBOLT CLOUD,\nConsultation Booking Request:\n• Date: ${date}\n• Time: ${selectedSlot} IST\n• Mode: ${mode}\n• Name: ${name}\n• Organization: ${org}\n• Topic: ${service}`;
+            banner.textContent = `Consultation request ready (${ref}) for ${name}: ${date} at ${selectedSlot} IST via ${mode}. Tap Send inside WhatsApp to confirm availability.`;
+            const msg = `Hi ROGBOLT CLOUD,\nConsultation Booking Request:\n• Date: ${date}\n• Time: ${selectedSlot} IST\n• Mode: ${mode}\n• Name: ${name}\n• Organization: ${org}\n• Topic: ${service}\n[REF: ${ref}]`;
             window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         }
 
@@ -2096,8 +2477,8 @@
                     "<div class='cs-step'><strong>1. Problem</strong>Heavy framework sites and uncompressed sliders often stall on fluctuating island mobile data connections.</div>" +
                     "<div class='cs-step'><strong>2. Approach</strong>Design a zero-framework, mobile-first PWA with inline critical CSS, WebP media, dedicated service/tool pages, a guided EN/TA FAQ assistant, and clean Service Worker caching rules.</div>" +
                     "<div class='cs-step'><strong>3. Implementation</strong>Built index.html, manifest.json, offline.html, 3 service pages, cloud-cost-estimator, dns-email-checker (public DoH read-only), assistant.js, and sw.js (skipping HTTP 206 video Range caching so media streams cleanly), paired with GitHub Pages and HTTPS/TLS 1.3.</div>" +
-                    "<div class='cs-step'><strong>4. Measured Result</strong>DOM Interactive timing is calculated live inside each visitor's browser on the Overview page (no hardcoded placeholder values).</div>" +
-                    "<div class='cs-step'><strong>5. Technology Used</strong>HTML5, CSS3, Vanilla JS, WebP, Service Worker (network-first), Cloudflare DoH, GitHub Pages, custom 404.html, offline.html &amp; security.txt.</div>" +
+                    "<div class='cs-step'><strong>4. Measured Result</strong>DOM Interactive, LCP, CLS, and session INP estimate are measured live inside each visitor's browser on the Overview page with actual IST test time, viewport, and network info (no hardcoded placeholder values).</div>" +
+                    "<div class='cs-step'><strong>5. Technology Used</strong>HTML5, CSS3, Vanilla JS, Web Performance APIs, WebP, Service Worker (network-first), Cloudflare DoH, GitHub Pages, custom 404.html, offline.html &amp; security.txt.</div>" +
                     "<div class='cs-step'><strong>6. Status / Approval</strong>Internal Engineering Benchmark — ROGBOLT's own production domain (rogbolt.com). Not a third-party client engagement.</div>"
             },
             {
@@ -2127,13 +2508,14 @@
             document.getElementById('govModalTitle').textContent = cs.title;
             document.getElementById('govModalBody').innerHTML = cs.body;
             openModal('govModal');
+            window.rbTrack('case_study_open', { idx });
         }
 
         // Trust Centre Policy Modals
         const govPolicies = {
             privacy: {
                 title: "Data Protection & Privacy Policy",
-                body: "<p><strong>Minimal Collection:</strong> We collect only business contact and project details voluntarily shared during consultations or discovery.</p><br><p><strong>No Backend Database on This Site:</strong> Interactive forms prepare structured WhatsApp messages or email drafts; data reaches us only when you tap Send. Public DNS lookups run directly from your browser via DoH.</p><br><p><strong>No Resale:</strong> Client contact lists and operational details are not sold or shared with third-party marketers.</p>"
+                body: "<p><strong>Minimal Collection:</strong> We collect only business contact and project details voluntarily shared during consultations or discovery.</p><br><p><strong>Privacy-Friendly Funnel Hooks:</strong> This site uses no ad cookies or cross-site trackers. Interaction hooks record only anonymous event names (e.g., tab views or CTA clicks) and short random reference tags (<code>[REF: RB-...]</code>) — no personal names, emails, or phone numbers are sent to analytics.</p><br><p><strong>No Backend Database on This Site:</strong> Forms prepare structured WhatsApp messages or email drafts; data reaches us only when you tap Send. Public DNS lookups run directly from your browser via DoH.</p><br><p><strong>No Resale:</strong> Client contact lists and operational details are not sold or shared with third-party marketers.</p>"
             },
             security: {
                 title: "Security & Access Control Practices",
@@ -2145,11 +2527,11 @@
             },
             backup_sla: {
                 title: "Backup Policy, SLA & Incident Response",
-                body: "<p><strong>Backups:</strong> Static sites stay version-controlled in Git; server/database backup frequency is scoped per project in writing before launch (Partner-Delivered for complex cloud backups).</p><br><p><strong>Monitoring vs. Human Support:</strong> Automated uptime alerts run 24/7. Human emergency response under active AMC plans (₹4,000/mo) operates between <strong>9:00 AM and 9:00 PM IST</strong> with a 4-hour response target for Severity-1 outages in Sri Vijaya Puram.</p><br><p><strong>Exclusions:</strong> Third-party outages (AWS, Cloudflare, ISP/submarine cable issues, or payment gateway downtime) and new feature requests fall outside emergency SLA scope.</p>"
+                body: "<p><strong>Backups:</strong> Static sites stay version-controlled in Git; server/database backup frequency is scoped per project in writing before launch (Partner-Delivered for complex cloud backups).</p><br><p><strong>Monitoring vs. Human Support:</strong> Automated uptime alerts run 24/7. Human emergency response under active AMC plans (₹4,000/mo) operates between <strong>9:00 AM and 9:00 PM IST</strong> with a 4-hour response target for Severity-1 outages in Sri Vijaya Puram.</p><br><p><strong>Exclusions:</strong> Overnight human staffing (9 PM – 9 AM IST), third-party outages (AWS, Cloudflare, ISP/submarine cable issues, or payment gateway downtime), and new feature requests fall outside emergency SLA scope.</p>"
             },
             ai_use: {
                 title: "AI & Responsible Use Policy",
-                body: "<p><strong>Grounded Responses:</strong> Our site's EN/TA widget uses approved static FAQs only, and partner-delivered WhatsApp/Web AI assistants are configured to answer from verified tariff sheets, hours, and FAQs rather than fabricating terms.</p><br><p><strong>Human Escalation:</strong> Complex complaints, pricing exceptions, and booking confirmations route to human staff.</p><br><p><strong>Data Handling:</strong> Public browser code never exposes LLM API keys; client data is not used to train public models by ROGBOLT.</p>"
+                body: "<p><strong>Grounded Responses:</strong> Our site's EN/TA widget uses approved static FAQs only, and partner-delivered WhatsApp/Web AI assistants are configured to answer from verified tariff sheets, hours, and FAQs rather than fabricating terms.</p><br><p><strong>Human Escalation:</strong> Complex complaints, pricing exceptions, and booking confirmations route to human staff.</p><br><p><strong>Data Handling:</strong> Public browser code keeps LLM API keys out of view; client data is not used to train public models by ROGBOLT.</p>"
             },
             terms: {
                 title: "IP Ownership, Warranty & Refund Terms",
@@ -2164,6 +2546,7 @@
             document.getElementById('govModalTitle').textContent = item.title;
             document.getElementById('govModalBody').innerHTML = item.body;
             openModal('govModal');
+            window.rbTrack('trust_policy_open', { policy: key });
         }
 
         const researchBriefings = [
@@ -2201,6 +2584,7 @@
                 btn.textContent = 'Copied!';
                 setTimeout(() => { btn.textContent = 'Copy Email'; }, 2000);
             };
+            window.rbTrack('copy_email_click');
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(email).then(done).catch(() => fallbackCopy(email, done));
             } else {
@@ -2232,6 +2616,7 @@
             if (!deferredInstallPrompt) return;
             deferredInstallPrompt.prompt();
             const { outcome } = await deferredInstallPrompt.userChoice;
+            window.rbTrack('pwa_install_prompt', { outcome });
             if (outcome === 'accepted') document.getElementById('installPwaBtn').style.display = 'none';
             deferredInstallPrompt = null;
         }
