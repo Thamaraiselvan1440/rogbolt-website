@@ -348,10 +348,13 @@
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         }
         .btn-secondary:hover { background: rgba(0, 210, 255, 0.14); border-color: var(--cyan); }
+        .btn-card-link {
+            width: 100%; padding: 9px 14px; font-size: 0.79rem; margin-top: 8px;
+        }
         .btn-wa-ctx {
             background: rgba(16, 185, 129, 0.14); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.45);
             padding: 9px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 800; text-decoration: none;
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 10px; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 8px; cursor: pointer;
         }
         .btn-wa-ctx:hover { background: rgba(16, 185, 129, 0.25); color: #FFFFFF; }
 
@@ -379,6 +382,18 @@
         .industry-body h4 { font-size: 0.98rem; color: #FFF; margin-bottom: 4px; }
         .industry-body p { font-size: 0.82rem; color: var(--text-muted); }
 
+        /* Free Planning & Security Tools Strip */
+        .tools-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0 24px; }
+        .tool-card {
+            background: linear-gradient(135deg, rgba(10, 25, 52, 0.94), rgba(5, 14, 32, 0.94));
+            border: 1px solid rgba(0, 210, 255, 0.36); border-radius: 16px; padding: 18px;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 12px; text-align: left;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .tool-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+        .tool-card h3 { font-size: 1rem; color: #FFFFFF; margin: 6px 0 4px; }
+        .tool-card p { font-size: 0.82rem; color: #CBD5E1; line-height: 1.5; }
+
         /* Free Website Health Check Box */
         .lead-capture-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-top: 22px; text-align: left; }
         .lead-capture-label { font-size: 1rem; color: #FFFFFF; margin-bottom: 4px; font-weight: 800; }
@@ -401,6 +416,7 @@
         .scan-metric { background: rgba(255, 255, 255, 0.05); padding: 10px; border-radius: 8px; }
         .scan-metric span { display: block; font-size: 0.68rem; color: var(--text-muted); margin-bottom: 3px; font-weight: 700; text-transform: uppercase; }
         .scan-metric strong { font-size: 0.86rem; color: #FFFFFF; }
+        .hc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
 
         /* Package Comparison Cards */
         .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px; }
@@ -727,6 +743,7 @@
 
         footer { text-align: center; padding: 20px 20px 80px; color: var(--text-muted); font-size: 0.78rem; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; align-items: center; gap: 12px; }
         footer a.footer-link { color: var(--cyan); text-decoration: none; cursor: pointer; }
+        .footer-nav-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; font-size: 0.76rem; }
 
         @media (max-width: 640px) {
             .wiz-dot .wiz-label { display: none; }
@@ -817,11 +834,13 @@
                     </div>
                 </div>
                 <div class="drawer-accordion">
-                    <button class="drawer-acc-btn" onclick="toggleAccordion(this)"><span>Dedicated Service Pages</span><span class="chev">&#9662;</span></button>
+                    <button class="drawer-acc-btn" onclick="toggleAccordion(this)"><span>Dedicated Pages &amp; Free Tools</span><span class="chev">&#9662;</span></button>
                     <div class="drawer-sublinks">
                         <a class="drawer-sublink" href="/cloud-infrastructure/">Cloud Infrastructure, DNS &amp; Migration &rarr;</a>
                         <a class="drawer-sublink" href="/website-development/">Website Development &amp; Direct Booking &rarr;</a>
                         <a class="drawer-sublink" href="/cybersecurity/">Cybersecurity, Email Security &amp; AMC &rarr;</a>
+                        <a class="drawer-sublink" href="/cloud-cost-estimator/">Indicative Cloud Cost Estimator &rarr;</a>
+                        <a class="drawer-sublink" href="/dns-email-checker/">Public DNS &amp; Email Security Checker &rarr;</a>
                         <a class="drawer-sublink" href="/offline.html">PWA Offline Mode Guide &rarr;</a>
                     </div>
                 </div>
@@ -934,15 +953,19 @@
                     </div>
                 </div>
 
-                <!-- Honest Free Website Health Check Request -->
+                <!-- Honest Free Website Health Check Request + Public DoH Checker Link -->
                 <div class="lead-capture-box reveal-item">
                     <div class="lead-capture-label">&#128269; Free Website Health Check Request</div>
-                    <div class="lead-capture-sub">Enter your website URL to generate a <strong>preliminary manual review checklist</strong>. (This form does not run an automated live scan—our team manually audits your domain after you message us.)</div>
+                    <div class="lead-capture-sub">Enter your domain for a <strong>preliminary manual review checklist</strong>, or use our read-only <strong>Public DNS &amp; Email Security Checker</strong> for authorized domains.</div>
                     <form class="lead-capture-form" onsubmit="prepareHealthCheck(event)">
                         <input type="text" id="scanUrlInput" placeholder="Your website URL (e.g., yourhotel.com)" required>
                         <input type="email" id="scanEmailInput" placeholder="Your email (optional)">
                         <button type="submit">Get Review Checklist</button>
                     </form>
+                    <div class="hc-actions">
+                        <a class="btn-secondary" style="padding:8px 16px; font-size:0.8rem;" href="/dns-email-checker/">&#128737; Open Public DNS Checker (SPF / DMARC / DNSSEC) &rarr;</a>
+                        <a class="btn-secondary" style="padding:8px 16px; font-size:0.8rem;" href="/cloud-cost-estimator/">&#129518; Cloud Cost Estimator &rarr;</a>
+                    </div>
                     <div class="scanner-result" id="scanResultCard">
                         <p style="font-size:0.84rem; color:#CBD5E1;">Preliminary Manual Audit Checklist for: <strong id="scannedUrlText" style="color:#FFF;"></strong></p>
                         <div class="scanner-grid">
@@ -951,7 +974,7 @@
                             <div class="scan-metric"><span>Check 3</span><strong>SPF / DKIM / DMARC Mail</strong></div>
                         </div>
                         <button type="button" class="btn-primary" style="width:100%; padding:10px;" onclick="sendAuditToWhatsApp()">Request Manual Health Check via WhatsApp &rarr;</button>
-                        <p class="micro-note">Note: Because this site has no backend database, your request reaches us only after you tap <strong>Send</strong> in WhatsApp.</p>
+                        <p class="micro-note">Note: Because this site has no backend database, your request reaches us only after you tap <strong>Send</strong> in WhatsApp. HTTP security headers and SSL expiry are reviewed manually.</p>
                     </div>
                 </div>
 
@@ -969,11 +992,11 @@
             </div>
         </section>
 
-        <!-- PAGE 1: SERVICES, AVAILABILITY STATUS, PACKAGES, 5-STEP DISCOVERY & ESTIMATORS -->
+        <!-- PAGE 1: SERVICES, AVAILABILITY STATUS, TOOLS, PACKAGES, 5-STEP DISCOVERY & ESTIMATORS -->
         <section class="view-section" id="page-1">
             <div class="section-header">
                 <h2>Services, Packages &amp; Smart Quote</h2>
-                <p>Transparent delivery status, clear package inclusions, dedicated service pages, and a 5-step project discovery form.</p>
+                <p>Transparent delivery status, dedicated service pages, free planning/DNS tools, and a 5-step project discovery form.</p>
             </div>
 
             <div class="sub-divider">Service Availability Legend</div>
@@ -1000,7 +1023,8 @@
                             </ul>
                         </div>
                         <div>
-                            <a class="btn-secondary" style="width:100%; padding:9px 14px; font-size:0.8rem; margin-top:10px;" href="/cloud-infrastructure/">View Cloud Service Page &rarr;</a>
+                            <a class="btn-secondary btn-card-link" href="/cloud-infrastructure/">View Cloud Service Page &rarr;</a>
+                            <a class="btn-secondary btn-card-link" href="/cloud-cost-estimator/">Open Cloud Cost Estimator &rarr;</a>
                             <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20Cloudflare%20DNS%20setup%2C%20cloud%20hosting%2C%20migration%2C%20or%20backup%20planning.">Ask About Cloud &amp; DNS &rarr;</a>
                         </div>
                     </div>
@@ -1022,7 +1046,7 @@
                             </ul>
                         </div>
                         <div>
-                            <a class="btn-secondary" style="width:100%; padding:9px 14px; font-size:0.8rem; margin-top:10px;" href="/website-development/">View Website Service Page &rarr;</a>
+                            <a class="btn-secondary btn-card-link" href="/website-development/">View Website Service Page &rarr;</a>
                             <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20am%20interested%20in%20a%20fast%20mobile%20website%2C%20direct%20resort%20booking%20flow%2C%20or%20custom%20web%2Fmobile%20app.">Ask About Web &amp; Booking &rarr;</a>
                         </div>
                     </div>
@@ -1044,10 +1068,32 @@
                             </ul>
                         </div>
                         <div>
-                            <a class="btn-secondary" style="width:100%; padding:9px 14px; font-size:0.8rem; margin-top:10px;" href="/cybersecurity/">View Cybersecurity Service Page &rarr;</a>
+                            <a class="btn-secondary btn-card-link" href="/cybersecurity/">View Cybersecurity Service Page &rarr;</a>
+                            <a class="btn-secondary btn-card-link" href="/dns-email-checker/">Run DNS &amp; Email Checker &rarr;</a>
                             <a class="btn-wa-ctx" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20SPF%2FDKIM%2FDMARC%20email%20security%2C%20a%20WhatsApp%2FWeb%20AI%20assistant%2C%20or%20a%20Managed%20AMC%20plan.">Ask About Managed AMC &amp; AI &rarr;</a>
                         </div>
                     </div>
+                </div>
+            </div>
+
+            <!-- Free Planning & Diagnostic Tools Strip -->
+            <div class="sub-divider">Free Self-Service Planning &amp; DNS Tools</div>
+            <div class="tools-strip">
+                <div class="tool-card">
+                    <div>
+                        <span class="status-badge status-partner" style="margin-left:0;">Indicative Planning</span>
+                        <h3>&#129518; Cloud Cost Estimator</h3>
+                        <p>Compare rough monthly hosting ranges (INR, excl. GST) across Cloudflare Static, VPS, AWS, and Google Cloud before you migrate.</p>
+                    </div>
+                    <a class="btn-primary" style="width:100%; padding:10px 16px; font-size:0.84rem;" href="/cloud-cost-estimator/">Open Cloud Cost Estimator &rarr;</a>
+                </div>
+                <div class="tool-card">
+                    <div>
+                        <span class="status-badge status-now" style="margin-left:0;">Public DoH Read-Only</span>
+                        <h3>&#128737; DNS &amp; Email Security Checker</h3>
+                        <p>Inspect authorized public A, AAAA, MX, NS, CAA, SPF, DMARC, DKIM (with selector), and DNSSEC records directly from your browser.</p>
+                    </div>
+                    <a class="btn-primary" style="width:100%; padding:10px 16px; font-size:0.84rem;" href="/dns-email-checker/">Open DNS &amp; Email Checker &rarr;</a>
                 </div>
             </div>
 
@@ -1270,7 +1316,7 @@
                         <div>
                             <span class="proof-pill proof-internal">Internal Engineering Benchmark</span>
                             <h3>ROGBOLT Edge Web Architecture</h3>
-                            <p>Built on this domain (rogbolt.com): lightweight CSS, WebP imagery, inline critical styling, and Service Worker caching for island mobile networks.</p>
+                            <p>Built on this domain (rogbolt.com): lightweight CSS, WebP imagery, dedicated service/tool pages, guided FAQ assistant, and Service Worker caching.</p>
                         </div>
                         <div>
                             <div class="deliverable-box"><strong>Status:</strong> Live on our own domain (check DOM metric on Overview).</div>
@@ -1661,6 +1707,8 @@
                 <button class="close-drawer-btn" style="width:32px; height:32px;" onclick="closeModal('triageModal')">&times;</button>
             </div>
             <button type="button" class="triage-option" onclick="closeModal('triageModal'); switchPage(1);"><div><strong>Get a Project Quote</strong><div style="font-size:0.76rem; color:var(--cyan);">Packages &amp; 5-step discovery form</div></div><span>&rarr;</span></button>
+            <a href="/cloud-cost-estimator/" class="triage-option"><div><strong>Cloud Cost Estimator</strong><div style="font-size:0.76rem; color:var(--cyan);">Indicative monthly hosting ranges</div></div><span>&rarr;</span></a>
+            <a href="/dns-email-checker/" class="triage-option"><div><strong>DNS &amp; Email Security Checker</strong><div style="font-size:0.76rem; color:var(--cyan);">Authorized public SPF / DMARC / DNSSEC check</div></div><span>&rarr;</span></a>
             <button type="button" class="triage-option" onclick="closeModal('triageModal'); switchPage(3);"><div><strong>Inspect Trust Centre</strong><div style="font-size:0.76rem; color:var(--cyan);">Security, Privacy, Backup, AI &amp; SLA</div></div><span>&rarr;</span></button>
             <button type="button" class="triage-option" onclick="closeModal('triageModal'); switchPage(4);"><div><strong>Book a 30-Min Consultation</strong><div style="font-size:0.76rem; color:var(--cyan);">Pick date &amp; IST time slot</div></div><span>&rarr;</span></button>
             <a href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20my%20website%20or%20cloud%20setup." target="_blank" rel="noopener noreferrer" class="triage-option" style="margin-bottom:0;"><div><strong>Chat on WhatsApp</strong><div style="font-size:0.76rem; color:#34D399;">Direct Sri Vijaya Puram desk</div></div><span>&#128172;</span></a>
@@ -1709,9 +1757,18 @@
                 <svg width="17" height="17" viewBox="0 0 32 32" fill="currentColor"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 29l6.784-1.778a12.74 12.74 0 0 0 6.12 1.56h.006c7.058 0 12.798-5.74 12.798-12.8 0-3.42-1.332-6.636-3.75-9.054A12.715 12.715 0 0 0 16.004 3.2zm0 23.42h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-4.026 1.056 1.074-3.924-.252-.402a10.576 10.576 0 0 1-1.622-5.64c0-5.856 4.766-10.62 10.626-10.62 2.838 0 5.504 1.106 7.51 3.112a10.553 10.553 0 0 1 3.11 7.512c0 5.858-4.766 10.616-10.624 10.616zm5.826-7.954c-.32-.16-1.888-.932-2.18-1.038-.292-.106-.506-.16-.718.16-.214.32-.826 1.038-1.012 1.252-.186.212-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.214.052-.4-.026-.558-.08-.16-.718-1.732-.984-2.372-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.292.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.212 2.252 3.438 5.456 4.822.762.328 1.356.526 1.82.672.764.244 1.46.21 2.01.128.614-.092 1.888-.772 2.154-1.518.266-.746.266-1.384.186-1.518-.08-.132-.292-.212-.612-.372z"/></svg>
             </a>
         </div>
-        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; Sri Vijaya Puram &amp; South Andaman &bull; <a class="footer-link" onclick="switchPage(3)">Trust Centre &amp; SLA</a> &bull; <a class="footer-link" href="/.well-known/security.txt" target="_blank" rel="noopener noreferrer">security.txt</a></div>
+        <div class="footer-nav-row">
+            <a class="footer-link" href="/cloud-infrastructure/">Cloud</a>
+            <a class="footer-link" href="/website-development/">Websites</a>
+            <a class="footer-link" href="/cybersecurity/">Cybersecurity</a>
+            <a class="footer-link" href="/cloud-cost-estimator/">Cost Estimator</a>
+            <a class="footer-link" href="/dns-email-checker/">DNS Checker</a>
+            <a class="footer-link" onclick="switchPage(3)">Trust Centre &amp; SLA</a>
+            <a class="footer-link" href="/.well-known/security.txt" target="_blank" rel="noopener noreferrer">security.txt</a>
+        </div>
+        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; Sri Vijaya Puram &amp; South Andaman</div>
         <div style="font-size:0.72rem; color:#94A3B8; max-width:680px;">
-            <strong style="color:#CBD5E1;">Offline Mode:</strong> Cached core pages &amp; logos work offline; WhatsApp messages, booking requests, and MP4 videos require internet. <a class="footer-link" href="/offline.html">Offline guide</a>
+            <strong style="color:#CBD5E1;">Offline Mode:</strong> Cached core pages, guided FAQ assistant &amp; logos work offline; WhatsApp messages, booking requests, live DNS lookups &amp; MP4 videos require internet. <a class="footer-link" href="/offline.html">Offline guide</a>
         </div>
     </footer>
 
@@ -1867,7 +1924,7 @@
         // Mobile Horizontal Touch Swipe (ignores open modals, drawer, slider & controls)
         let touchStartX = 0, touchStartY = 0, ignoreSwipe = false;
         document.addEventListener('touchstart', e => {
-            const overlayOpen = !!document.querySelector('.float-modal.open, .enterprise-drawer.open');
+            const overlayOpen = !!document.querySelector('.float-modal.open, .enterprise-drawer.open, #rbAsstPanel.open');
             ignoreSwipe = overlayOpen || !!e.target.closest('.compare-wrapper, input, select, textarea, .slot-grid, .wiz-grid');
             touchStartX = e.changedTouches[0].screenX;
             touchStartY = e.changedTouches[0].screenY;
@@ -2037,10 +2094,10 @@
                 title: "Proof 01: ROGBOLT Edge Web Architecture",
                 body:
                     "<div class='cs-step'><strong>1. Problem</strong>Heavy framework sites and uncompressed sliders often stall on fluctuating island mobile data connections.</div>" +
-                    "<div class='cs-step'><strong>2. Approach</strong>Design a zero-framework, mobile-first single-page PWA with critical CSS inline, WebP media, dedicated service pages, and clean Service Worker caching rules.</div>" +
-                    "<div class='cs-step'><strong>3. Implementation</strong>Built index.html, manifest.json, offline.html, 3 dedicated service pages, and sw.js (v4, skipping HTTP 206 video Range caching so media streams cleanly), paired with GitHub Pages and HTTPS/TLS 1.3.</div>" +
+                    "<div class='cs-step'><strong>2. Approach</strong>Design a zero-framework, mobile-first PWA with inline critical CSS, WebP media, dedicated service/tool pages, a guided EN/TA FAQ assistant, and clean Service Worker caching rules.</div>" +
+                    "<div class='cs-step'><strong>3. Implementation</strong>Built index.html, manifest.json, offline.html, 3 service pages, cloud-cost-estimator, dns-email-checker (public DoH read-only), assistant.js, and sw.js (skipping HTTP 206 video Range caching so media streams cleanly), paired with GitHub Pages and HTTPS/TLS 1.3.</div>" +
                     "<div class='cs-step'><strong>4. Measured Result</strong>DOM Interactive timing is calculated live inside each visitor's browser on the Overview page (no hardcoded placeholder values).</div>" +
-                    "<div class='cs-step'><strong>5. Technology Used</strong>HTML5, CSS3, Vanilla JS, WebP, Service Worker (v4), GitHub Pages, Cloudflare DNS/TLS, custom 404.html, offline.html &amp; security.txt.</div>" +
+                    "<div class='cs-step'><strong>5. Technology Used</strong>HTML5, CSS3, Vanilla JS, WebP, Service Worker (network-first), Cloudflare DoH, GitHub Pages, custom 404.html, offline.html &amp; security.txt.</div>" +
                     "<div class='cs-step'><strong>6. Status / Approval</strong>Internal Engineering Benchmark — ROGBOLT's own production domain (rogbolt.com). Not a third-party client engagement.</div>"
             },
             {
@@ -2050,7 +2107,7 @@
                     "<div class='cs-step'><strong>2. Approach</strong>Audit and export the full DNS zone file before making any registrar changes, separating web traffic (proxied) from mail traffic (DNS-only).</div>" +
                     "<div class='cs-step'><strong>3. Implementation</strong>(a) Record export; (b) Replicate MX, SPF, DKIM &amp; DMARC records; (c) Lower TTL ~24 hours prior; (d) Nameserver switch and post-cutover verification.</div>" +
                     "<div class='cs-step'><strong>4. Target Outcome</strong>Minimal email disruption during transition, plus spoof-resistance baseline via properly aligned SPF/DKIM/DMARC records.</div>" +
-                    "<div class='cs-step'><strong>5. Technology Used</strong>Cloudflare DNS &amp; Edge SSL, DNSSEC, SPF / DKIM / DMARC TXT verification tools.</div>" +
+                    "<div class='cs-step'><strong>5. Technology Used</strong>Cloudflare DNS &amp; Edge SSL, DNSSEC, SPF / DKIM / DMARC TXT verification tools (including our public /dns-email-checker/).</div>" +
                     "<div class='cs-step'><strong>6. Status / Approval</strong>Reference Architecture — Standardized engineering playbook. Third-party client examples will be added only with written client permission.</div>"
             },
             {
@@ -2076,7 +2133,7 @@
         const govPolicies = {
             privacy: {
                 title: "Data Protection & Privacy Policy",
-                body: "<p><strong>Minimal Collection:</strong> We collect only business contact and project details voluntarily shared during consultations or discovery.</p><br><p><strong>No Backend Database on This Site:</strong> Interactive forms prepare structured WhatsApp messages or email drafts; data reaches us only when you tap Send.</p><br><p><strong>No Resale:</strong> Client contact lists and operational details are not sold or shared with third-party marketers.</p>"
+                body: "<p><strong>Minimal Collection:</strong> We collect only business contact and project details voluntarily shared during consultations or discovery.</p><br><p><strong>No Backend Database on This Site:</strong> Interactive forms prepare structured WhatsApp messages or email drafts; data reaches us only when you tap Send. Public DNS lookups run directly from your browser via DoH.</p><br><p><strong>No Resale:</strong> Client contact lists and operational details are not sold or shared with third-party marketers.</p>"
             },
             security: {
                 title: "Security & Access Control Practices",
@@ -2084,7 +2141,7 @@
             },
             subprocessors: {
                 title: "Infrastructure & Subprocessors",
-                body: "<p>Depending on the chosen project scope, deployments rely on third-party platforms billed directly to client-owned accounts:</p><br><ul style='padding-left:18px; line-height:1.8;'><li><strong>Cloudflare:</strong> DNS, CDN, SSL/TLS &amp; WAF protection</li><li><strong>GitHub Pages / AWS / Google Cloud:</strong> Static hosting, compute, storage &amp; backups</li><li><strong>Google Workspace / Zoho Mail:</strong> Business email infrastructure</li><li><strong>Razorpay / Cashfree:</strong> Direct UPI &amp; card payment settlement</li></ul>"
+                body: "<p>Depending on the chosen project scope, deployments rely on third-party platforms billed directly to client-owned accounts:</p><br><ul style='padding-left:18px; line-height:1.8;'><li><strong>Cloudflare:</strong> DNS, CDN, SSL/TLS, DoH &amp; WAF protection</li><li><strong>GitHub Pages / AWS / Google Cloud:</strong> Static hosting, compute, storage &amp; backups</li><li><strong>Google Workspace / Zoho Mail:</strong> Business email infrastructure</li><li><strong>Razorpay / Cashfree:</strong> Direct UPI &amp; card payment settlement</li></ul>"
             },
             backup_sla: {
                 title: "Backup Policy, SLA & Incident Response",
@@ -2092,7 +2149,7 @@
             },
             ai_use: {
                 title: "AI & Responsible Use Policy",
-                body: "<p><strong>Grounded Responses:</strong> Business WhatsApp/Web AI assistants deployed via our partner network are configured to answer from verified tariff sheets, hours, and FAQs rather than fabricating terms.</p><br><p><strong>Human Escalation:</strong> Complex complaints, pricing exceptions, and booking confirmations route to human staff.</p><br><p><strong>Data Handling:</strong> Third-party AI API privacy terms are reviewed before connecting customer chat data; client data is not used to train public models by ROGBOLT.</p>"
+                body: "<p><strong>Grounded Responses:</strong> Our site's EN/TA widget uses approved static FAQs only, and partner-delivered WhatsApp/Web AI assistants are configured to answer from verified tariff sheets, hours, and FAQs rather than fabricating terms.</p><br><p><strong>Human Escalation:</strong> Complex complaints, pricing exceptions, and booking confirmations route to human staff.</p><br><p><strong>Data Handling:</strong> Public browser code never exposes LLM API keys; client data is not used to train public models by ROGBOLT.</p>"
             },
             terms: {
                 title: "IP Ownership, Warranty & Refund Terms",
@@ -2179,5 +2236,6 @@
             deferredInstallPrompt = null;
         }
     </script>
+    <script src="/assistant.js" defer></script>
 </body>
 </html>
