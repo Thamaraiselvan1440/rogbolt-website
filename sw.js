@@ -1,15 +1,27 @@
-const CACHE_NAME = 'rogbolt-cloud-v3';
-const ASSETS_TO_CACHE = [
+const CACHE_NAME = 'rogbolt-cloud-v4';
+const CORE_ASSETS = [
   '/',
   '/index.html',
+  '/offline.html',
   '/manifest.json',
   '/logo-icon.webp',
   '/logo-full.webp'
 ];
+const SERVICE_PAGES = [
+  '/cloud-infrastructure/',
+  '/cloud-infrastructure/index.html',
+  '/website-development/',
+  '/website-development/index.html',
+  '/cybersecurity/',
+  '/cybersecurity/index.html'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(CORE_ASSETS);
+      await Promise.allSettled(SERVICE_PAGES.map((url) => cache.add(url)));
+    })
   );
   self.skipWaiting();
 });
@@ -55,9 +67,16 @@ self.addEventListener('fetch', (event) => {
       .catch(async () => {
         const cached = await caches.match(req, { ignoreSearch: true });
         if (cached) return cached;
+
         if (req.mode === 'navigate') {
-          const shell = await caches.match('/index.html');
-          if (shell) return shell;
+          const altPath = url.pathname.endsWith('/')
+            ? url.pathname + 'index.html'
+            : url.pathname + '/index.html';
+          const altCached = await caches.match(altPath, { ignoreSearch: true });
+          if (altCached) return altCached;
+
+          const offlinePage = await caches.match('/offline.html');
+          if (offlinePage) return offlinePage;
         }
         return Response.error();
       })
