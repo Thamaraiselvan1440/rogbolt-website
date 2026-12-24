@@ -16,7 +16,7 @@ Official website for **ROGBOLT CLOUD** (`ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMI
 ## Key Files
 - `index.html` — Main web application
 - `manifest.json` — PWA metadata & icons
-- `sw.js` — Service worker (`rogbolt-cloud-v4`)
+- `sw.js` — Service worker (`rogbolt-cloud-v5`)
 - `offline.html` — PWA offline fallback & guide page
 - `cloud-infrastructure/` — Cloud Infrastructure, DNS & Migration service page
 - `website-development/` — Website Development & Direct Booking service page
