@@ -1,0 +1,4 @@
+Contact: mailto:thamarai@rogbolt.com
+Expires: 2027-12-24T23:59:59.000Z
+Preferred-Languages: en, ta
+Canonical: https://rogbolt.com/.well-known/security.txt
