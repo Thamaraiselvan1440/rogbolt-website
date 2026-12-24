@@ -123,7 +123,7 @@
         nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 0.84rem; }
         nav a { color: var(--text-muted); text-decoration: none; font-weight: 700; }
         nav a:hover, nav a.active { color: var(--cyan); }
-        main { flex: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 28px 20px 48px; }
+        main { flex: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 28px 20px 68px; }
         .breadcrumb { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 18px; }
         .breadcrumb a { color: var(--cyan); text-decoration: none; }
         .hero {
@@ -236,17 +236,19 @@
         #netToast {
             display: none;
             position: fixed;
-            bottom: 16px;
+            top: 74px;
             left: 50%;
             transform: translateX(-50%);
             background: #7C2D12;
             border: 1px solid #FDBA74;
             color: #FFEDD5;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
-            padding: 8px 16px;
+            padding: 7px 15px;
             border-radius: 50px;
             z-index: 99;
+            pointer-events: none;
+            white-space: nowrap;
         }
         footer {
             text-align: center;
@@ -272,8 +274,12 @@
             <a href="/cloud-infrastructure/">Cloud</a>
             <a href="/website-development/">Websites</a>
             <a href="/cybersecurity/" class="active">Cybersecurity</a>
+            <a href="/cloud-cost-estimator/">Estimator</a>
+            <a href="/dns-email-checker/">DNS Checker</a>
         </nav>
     </header>
+
+    <div id="netToast" role="status">Offline mode: showing cached content where available.</div>
 
     <main>
         <div class="breadcrumb"><a href="/">Home</a> &rsaquo; Cybersecurity &amp; Managed IT</div>
@@ -285,7 +291,7 @@
                 <p>Practical protection for business domains and websites: SPF/DKIM/DMARC email authentication, Cloudflare WAF hardening, basic security reviews, and clearly scoped Managed AMC support.</p>
                 <div class="cta-row">
                     <a class="btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/919547772348?text=Hi%20ROGBOLT%2C%20I%20need%20help%20with%20SPF%2FDKIM%2FDMARC%20email%20security%2C%20a%20security%20audit%2C%20or%20a%20Managed%20AMC%20plan.">Request Security Audit on WhatsApp &rarr;</a>
-                    <a class="btn-secondary" href="/">Back to Full Site</a>
+                    <a class="btn-secondary" href="/dns-email-checker/">Open Public DNS &amp; Email Checker &rarr;</a>
                 </div>
             </div>
             <img class="hero-img" src="/Cyber%20security.jpg" alt="Cybersecurity and monitoring center" width="600" height="240">
@@ -343,20 +349,18 @@
                 <p>Whenever supported, we work via scoped IAM roles or temporary collaborator access rather than shared master passwords, and remove setup access upon handover.</p>
             </details>
             <details>
-                <summary>Does this audit guarantee complete immunity from cyberattacks?</summary>
-                <p>No security service can eliminate all risk. Basic hardening reduces common misconfigurations (weak DNS, missing TLS, spoofable email) and sets up practical monitoring.</p>
+                <summary>Does this audit remove all risk of cyberattacks?</summary>
+                <p>No security service removes all risk. Basic hardening reduces common misconfigurations (weak DNS, missing TLS, spoofable email) and sets up practical monitoring.</p>
             </details>
         </div>
 
         <div class="offline-note">
-            <strong>PWA Offline Note:</strong> Cached pages and logos remain viewable without internet. WhatsApp links, email links, and live external security checks require an active connection. <a href="/offline.html">View offline guide &rarr;</a>
+            <strong>PWA Offline Note:</strong> Cached pages, guided FAQ assistant, and logos remain viewable without internet. WhatsApp links, email links, and live DNS lookups require an active connection. <a href="/offline.html">View offline guide &rarr;</a>
         </div>
     </main>
 
-    <div id="netToast" role="status">Offline mode: showing cached content where available.</div>
-
     <footer>
-        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; Sri Vijaya Puram &amp; South Andaman &bull; <a href="/cloud-infrastructure/">Cloud</a> &bull; <a href="/website-development/">Websites</a> &bull; <a href="/.well-known/security.txt">security.txt</a></div>
+        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; Sri Vijaya Puram &amp; South Andaman &bull; <a href="/cloud-infrastructure/">Cloud</a> &bull; <a href="/website-development/">Websites</a> &bull; <a href="/cloud-cost-estimator/">Estimator</a> &bull; <a href="/dns-email-checker/">DNS Checker</a> &bull; <a href="/.well-known/security.txt">security.txt</a></div>
     </footer>
 
     <script>
@@ -371,5 +375,6 @@
         window.addEventListener('offline', updateNetStatus);
         updateNetStatus();
     </script>
+    <script src="/assistant.js" defer></script>
 </body>
 </html>
