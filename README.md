@@ -18,10 +18,10 @@ Official website for **ROGBOLT CLOUD** (`ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMI
 - `CNAME` — Custom domain (`rogbolt.com`)
 - `404.html` — Custom not-found page
 - `well-known/security.txt`
-- Security disclosure contact
-- cloud-infrastructure
-- website-development
-- cybersecurity
+- 'Security disclosure contact' 
+- 'cloud-infrastructure' 
+- 'website-development' 
+- 'cybersecurity' 
 
 ## Contact
 - Email: thamarai@rogbolt.com
