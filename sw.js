@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rogbolt-cloud-v5';
+const CACHE_NAME = 'rogbolt-cloud-v6';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -16,7 +16,9 @@ const SERVICE_PAGES = [
   '/cybersecurity/',
   '/cybersecurity/index.html',
   '/cloud-cost-estimator/',
-  '/cloud-cost-estimator/index.html'
+  '/cloud-cost-estimator/index.html',
+  '/dns-email-checker/',
+  '/dns-email-checker/index.html'
 ];
 
 self.addEventListener('install', (event) => {
