@@ -13,7 +13,7 @@ Official website for **ROGBOLT CLOUD** (`ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMI
 ## Key Files
 - `index.html` — Main web application
 - `manifest.json` — PWA metadata & icons
-- `sw.js` — Service worker (`rogbolt-cloud-v2`)
+- `sw.js` — Service worker (`rogbolt-cloud-v3`)
 - `robots.txt` / `sitemap.xml` — Search indexing configuration
 - `CNAME` — Custom domain (`rogbolt.com`)
 - `404.html` — Custom not-found page
