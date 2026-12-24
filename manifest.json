@@ -1,25 +1,28 @@
 {
-  "name": "ROGBOLT CLOUD | IT & Cloud Engineering",
+  "id": "/?source=pwa",
+  "name": "ROGBOLT CLOUD | Websites, Cloud, Security & AI",
   "short_name": "ROGBOLT",
-  "description": "Sub-2-second websites, Cloudflare Edge security, and commission-free booking engines in Port Blair.",
+  "lang": "en",
+  "description": "Fast mobile websites, direct booking flows, Cloudflare Edge security, and AI solutions in Sri Vijaya Puram (Port Blair), Andaman & Nicobar.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#050C1B",
-  "theme_color": "#050C1B",
+  "orientation": "any",
+  "background_color": "#040916",
+  "theme_color": "#040916",
+  "categories": ["business", "technology"],
   "icons": [
     {
       "src": "logo-icon.webp",
       "sizes": "192x192",
       "type": "image/webp",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "logo-full.webp",
       "sizes": "512x512",
       "type": "image/webp",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
