@@ -12,14 +12,14 @@ Official website for **ROGBOLT CLOUD** (`ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMI
 - 6-card Trust Centre (Security, Privacy, Subprocessors, Backup & SLA, AI Responsible Use, Terms) paired with `/.well-known/security.txt`
 - Founder profile, honest proof labels (Internal Benchmark / Reference Architecture / POC), and 6-step case study breakdowns
 - 5-step Smart Project Discovery Form, module/OTA estimators, and IST Consultation Slot Request (routed via WhatsApp)
-- Service Worker (`sw.js` — `rogbolt-cloud-v7`), Web App Manifest (`manifest.json`), and `offline.html` fallback configured for lightweight caching and video range safety
+- Service Worker (`sw.js` — `rogbolt-cloud-v8`), Web App Manifest (`manifest.json`), and `offline.html` fallback configured for lightweight caching and video range safety
 - Search engine metadata (`robots.txt`, `sitemap.xml`, JSON-LD structured data)
 
 ## Key Files
 - `index.html` — Main web application
 - `assistant.js` — Bilingual (EN / தமிழ்) guided FAQ assistant widget
 - `manifest.json` — PWA metadata & icons
-- `sw.js` — Service worker (`rogbolt-cloud-v7`)
+- `sw.js` — Service worker (`rogbolt-cloud-v8`)
 - `offline.html` — PWA offline fallback & guide page
 - `cloud-infrastructure/` — Cloud Infrastructure, DNS & Migration service page
 - `website-development/` — Website Development & Direct Booking service page
