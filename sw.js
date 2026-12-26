@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rogbolt-cloud-v9';
+const CACHE_NAME = 'rogbolt-cloud-v10';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -18,7 +18,9 @@ const SERVICE_PAGES = [
   '/cloud-cost-estimator/',
   '/cloud-cost-estimator/index.html',
   '/dns-email-checker/',
-  '/dns-email-checker/index.html'
+  '/dns-email-checker/index.html',
+  '/status/',
+  '/status/index.html'
 ];
 
 self.addEventListener('install', (event) => {
@@ -83,7 +85,7 @@ self.addEventListener('fetch', (event) => {
           const offlinePage = await caches.match('/offline.html');
           if (offlinePage) return offlinePage;
         }
-        return Response.error();
+        return new Response('Offline', { status: 503, statusText: 'Offline' });
       })
   );
 });
