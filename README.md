@@ -12,7 +12,7 @@ Official website for **ROGBOLT CLOUD** (*ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMI
 * Free self-service tools: `/cloud-cost-estimator/` (indicative monthly hosting ranges), `/dns-email-checker/` (authorized public DNS-over-HTTPS lookups), and instant client-side **PDF Quote Generator** (`jsPDF`)
 * Guided bilingual FAQ assistant (`assistant.js`, English & தமிழ்) answering strictly from approved ROGBOLT facts with WhatsApp escalation
 * 6-card Trust Centre (Security, Privacy, Subprocessors, Backup & SLA, AI Responsible Use, Terms) paired with `/.well-known/security.txt`
-* Service Worker (`sw.js` — `rogbolt-cloud-v8`), Web App Manifest (`manifest.json`), and `offline.html` fallback configured for lightweight caching and video range safety
+* Service Worker (`sw.js` — `rogbolt-cloud-v10`), Web App Manifest (`manifest.json`), and `offline.html` fallback configured for lightweight caching and video range safety
 * Search engine metadata (`robots.txt`, `sitemap.xml`, JSON-LD structured data)
 
 ## Key Files
@@ -20,7 +20,7 @@ Official website for **ROGBOLT CLOUD** (*ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMI
 * `index.html` — Main web application & PDF quote generator
 * `assistant.js` — Bilingual (EN / தமிழ்) guided FAQ assistant widget
 * `manifest.json` — PWA metadata & icons
-* `sw.js` — Service worker (`rogbolt-cloud-v8`)
+* `sw.js` — Service worker (`rogbolt-cloud-v10`)
 * `offline.html` — PWA offline fallback & guide page
 * `cloud-infrastructure/` — Cloud Infrastructure, DNS & Migration service page
 * `website-development/` — Website Development & Direct Booking service page
