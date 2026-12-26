@@ -285,7 +285,7 @@
 
                 <label class="toggle-row">
                     <input type="checkbox" id="amcCheck" onchange="calcCloud()">
-                    <span><strong>Include optional ROGBOLT Managed AMC (+&#8377;4,000/mo)</strong><br><small style="color:#94A3B8;">Routine updates, alert checks &amp; 4-hr human response target (9 AM–9 PM IST, Sri Vijaya Puram).</small></span>
+                    <span><strong>Include optional ROGBOLT Managed AMC (+&#8377;4,500/mo)</strong><br><small style="color:#94A3B8;">Routine updates, alert checks &amp; 4-hr human response target (9 AM–9 PM IST, Sri Vijaya Puram). Annual: &#8377;45,000/yr.</small></span>
                 </label>
             </section>
 
@@ -395,7 +395,7 @@
             const infraMin = compMin + storMin + trafMin + backMin;
             const infraMax = compMax + storMax + trafMax + backMax;
 
-            const amcAdd = includeAmc ? 4000 : 0;
+            const amcAdd = includeAmc ? 4500 : 0;
             const grandMin = infraMin + amcAdd;
             const grandMax = infraMax + amcAdd;
 
@@ -404,7 +404,7 @@
                 : 'Estimated Cloud Infra Only (Excl. GST)';
             document.getElementById('totalRange').textContent = fmtRange(grandMin, grandMax) + ' / mo';
             document.getElementById('amcSplitNote').textContent = includeAmc
-                ? `Cloud: ${fmtRange(infraMin, infraMax)}/mo (provider bill) + AMC: ₹4,000/mo (ROGBOLT).`
+                ? `Cloud: ${fmtRange(infraMin, infraMax)}/mo (provider bill) + AMC: ₹4,500/mo (ROGBOLT).`
                 : 'Third-party hosting bills go directly to your provider account.';
 
             document.getElementById('bdCompute').textContent = fmtRange(compMin, compMax);
@@ -423,7 +423,7 @@
                 `Workload: ${w.label}\n` +
                 `Storage: ${storageGb} GB | Traffic: ${trafficGb} GB/mo\n` +
                 `Backups: ${b.label}\n` +
-                `Optional AMC (₹4,000/mo): ${includeAmc ? 'Yes' : 'No'}\n` +
+                `Optional AMC (₹4,500/mo): ${includeAmc ? 'Yes' : 'No'}\n` +
                 `Indicative Planning Range: ${fmtRange(grandMin, grandMax)}/mo (excl. GST)`;
         }
 
