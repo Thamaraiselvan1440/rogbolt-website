@@ -427,7 +427,7 @@
             <div class="cta-box">
                 <div>
                     <h3>Need Help Fixing SPF, DKIM, DMARC, or Cloudflare DNS?</h3>
-                    <p>Send these public findings to our team on WhatsApp to request a manual Starter Audit (&#8377;3,500 one-time) covering full DNS review, HTTP headers, SSL/TLS expiry, and mobile speed.</p>
+                    <p>Send these public findings to our team on WhatsApp to request a manual Diagnostic Audit (&#8377;4,999 fixed — 100% credited toward Growth) covering full DNS review, HTTP headers, SSL/TLS expiry, and mobile speed.</p>
                 </div>
                 <button type="button" class="btn-primary" id="waSendBtn">Send Findings on WhatsApp &rarr;</button>
             </div>
@@ -1042,7 +1042,7 @@
 
             waSendBtn.addEventListener('click', () => {
                 const body = lastReportText || 'Public DNS lookup requested.';
-                const msg = 'Hi ROGBOLT CLOUD,\nI ran the public DNS & Email Security Checker on my authorized domain:\n' + body + '\n\nPlease share details about the manual Starter Audit (₹3,500) covering HTTP headers, SSL expiry & speed.';
+                const msg = 'Hi ROGBOLT CLOUD,\nI ran the public DNS & Email Security Checker on my authorized domain:\n' + body + '\n\nPlease share details about the Diagnostic Audit (₹4,999 fixed) covering HTTP headers, SSL expiry & speed.';
                 window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
             });
 
