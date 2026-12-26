@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rogbolt-cloud-v8';
+const CACHE_NAME = 'rogbolt-cloud-v9';
 const CORE_ASSETS = [
   '/',
   '/index.html',
