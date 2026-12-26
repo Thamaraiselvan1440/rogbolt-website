@@ -27,6 +27,9 @@
     <link rel="shortcut icon" href="logo-icon.webp" type="image/webp">
     <link rel="apple-touch-icon" href="logo-icon.webp">
 
+    <!-- jsPDF for Client-Side Fixed-Price PDF Quote Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ROGBOLT CLOUD — ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED">
@@ -113,7 +116,7 @@
               "name": "What are ROGBOLT CLOUD's support hours and SLA terms?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Managed cloud deployments include automated 24/7 uptime monitoring alerts (not 24/7 human staffing). Human emergency response under active AMC plans (₹4,500/mo) in Sri Vijaya Puram operates between 9:00 AM and 9:00 PM IST with a 4-hour response target."
+                "text": "Managed cloud deployments include automated 24/7 uptime monitoring alerts (not 24/7 human staffing). Human emergency response under active AMC plans (₹4,500/mo or ₹45,000/yr) in Sri Vijaya Puram operates between 9:00 AM and 9:00 PM IST with a 4-hour response target."
               }
             }
           ]
@@ -386,7 +389,7 @@
         .industry-body h4 { font-size: 0.98rem; color: #FFF; margin-bottom: 4px; }
         .industry-body p { font-size: 0.82rem; color: var(--text-muted); }
 
-        /* Enhanced Live Core Web Vitals & Device/Network Telemetry Proof */
+        /* Live Core Web Vitals */
         .telemetry-proof-card {
             background: linear-gradient(135deg, rgba(8, 24, 52, 0.94), rgba(5, 14, 32, 0.94));
             border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 18px; padding: 20px; margin-bottom: 22px; text-align: left;
@@ -416,7 +419,7 @@
         }
         .tele-env-item strong { color: var(--cyan); font-weight: 700; margin-right: 4px; }
 
-        /* Free Planning & Security Tools Strip */
+        /* Tools Strip */
         .tools-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0 24px; }
         .tool-card {
             background: linear-gradient(135deg, rgba(10, 25, 52, 0.94), rgba(5, 14, 32, 0.94));
@@ -887,7 +890,7 @@
                     <div class="drawer-sublinks">
                         <button class="drawer-sublink" onclick="drawerGo(1)">Fixed Packages, Scope &amp; Support Hours Matrix</button>
                         <button class="drawer-sublink" onclick="drawerGo(1)">5-Step Smart Project Discovery Form</button>
-                        <button class="drawer-sublink" onclick="drawerGo(1)">Module Cost &amp; OTA Commission Estimators</button>
+                        <button class="drawer-sublink" onclick="drawerGo(1)">Module Cost &amp; PDF Quote Generator</button>
                     </div>
                 </div>
                 <div class="drawer-accordion">
@@ -1357,14 +1360,14 @@
                 <div class="ack-banner" id="wizAckBanner"></div>
             </div>
 
-            <!-- Expandable Module Cost Estimator -->
-            <details class="quote-accordion">
+            <!-- Expandable Module Cost Estimator + Instant PDF Quote Generator -->
+            <details class="quote-accordion" open>
                 <summary>
-                    <span>&#129518; Optional: Build a Fixed Module Estimate (One-Time vs Monthly)</span>
+                    <span>&#129518; Build a Fixed Module Estimate &amp; Download Official PDF Quote</span>
                     <span>&#9662;</span>
                 </summary>
                 <div class="quote-accordion-body">
-                    <p class="micro-note" style="margin-top:10px;">Select individual modules below to see the exact fixed total (final scope confirmed in writing; GST extra if applicable):</p>
+                    <p class="micro-note" style="margin-top:10px;">Select individual modules below to see the exact fixed total and download a printable PDF quotation (GST extra if applicable):</p>
                     <div class="quote-options">
                         <label class="quote-option selected">
                             <input type="checkbox" checked value="4999" data-type="onetime" data-name="Diagnostic Speed & Security Audit (₹4,999)" onchange="updateQuoteBuilder()">
@@ -1396,7 +1399,10 @@
                             <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">FIXED MODULE TOTAL</div>
                             <div class="quote-total-val" id="quoteTotalDisplay">&#8377; 4,999 One-Time</div>
                         </div>
-                        <button type="button" class="btn-primary" style="padding:10px 18px;" onclick="sendBuiltQuote()">Send Estimate via WhatsApp &rarr;</button>
+                        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                            <button type="button" class="btn-secondary" style="padding:10px 16px;" onclick="downloadPdfQuote()">&#128196; Download PDF Quote</button>
+                            <button type="button" class="btn-primary" style="padding:10px 18px;" onclick="sendBuiltQuote()">Send Estimate via WhatsApp &rarr;</button>
+                        </div>
                     </div>
                 </div>
             </details>
@@ -1439,7 +1445,7 @@
                         <div>
                             <span class="proof-pill proof-internal">Internal Engineering Benchmark</span>
                             <h3>ROGBOLT Edge Web Architecture</h3>
-                            <p>Built on this domain (rogbolt.com): lightweight CSS, WebP imagery, dedicated service/tool pages, guided FAQ assistant, and Service Worker caching.</p>
+                            <p>Built on this domain (rogbolt.com): lightweight CSS, WebP imagery, dedicated service/tool pages, guided FAQ assistant, PDF quote generator, and Service Worker caching.</p>
                         </div>
                         <div>
                             <div class="deliverable-box"><strong>Status:</strong> Live on our own domain (check DOM / LCP / CLS / INP on Overview).</div>
@@ -1846,7 +1852,7 @@
                 <h3 style="font-size:1.18rem;">How can we help?</h3>
                 <button class="close-drawer-btn" style="width:32px; height:32px;" onclick="closeModal('triageModal')">&times;</button>
             </div>
-            <button type="button" class="triage-option" onclick="closeModal('triageModal'); switchPage(1);"><div><strong>Get a Project Quote</strong><div style="font-size:0.76rem; color:var(--cyan);">Packages, matrix &amp; 5-step discovery form</div></div><span>&rarr;</span></button>
+            <button type="button" class="triage-option" onclick="closeModal('triageModal'); switchPage(1);"><div><strong>Get a Project Quote</strong><div style="font-size:0.76rem; color:var(--cyan);">Packages, matrix &amp; PDF quote generator</div></div><span>&rarr;</span></button>
             <a href="/cloud-cost-estimator/" class="triage-option" data-track-event="tool_link_click" data-track-label="Cloud Estimator (Triage)"><div><strong>Cloud Cost Estimator</strong><div style="font-size:0.76rem; color:var(--cyan);">Indicative monthly hosting ranges</div></div><span>&rarr;</span></a>
             <a href="/dns-email-checker/" class="triage-option" data-track-event="tool_link_click" data-track-label="DNS Checker (Triage)"><div><strong>DNS &amp; Email Security Checker</strong><div style="font-size:0.76rem; color:var(--cyan);">Authorized public SPF / DMARC / DNSSEC check</div></div><span>&rarr;</span></a>
             <button type="button" class="triage-option" onclick="closeModal('triageModal'); switchPage(3);"><div><strong>Inspect Trust Centre</strong><div style="font-size:0.76rem; color:var(--cyan);">Security, Privacy, Backup, AI &amp; SLA</div></div><span>&rarr;</span></button>
@@ -2416,6 +2422,92 @@
             if (monthly > 0) parts.push('₹ ' + monthly.toLocaleString('en-IN') + '/mo');
             document.getElementById('quoteTotalDisplay').textContent = parts.length ? parts.join(' + ') : '₹ 0';
         }
+
+        function downloadPdfQuote() {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                alert('PDF generator is still loading. Please try again in a moment.');
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const refId = makeRefId('QTE');
+            const today = new Date().toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+            // Header Banner
+            doc.setFillColor(4, 9, 22);
+            doc.rect(0, 0, 210, 38, 'F');
+            doc.setTextColor(0, 210, 255);
+            doc.setFontSize(20);
+            doc.setFont('helvetica', 'bold');
+            doc.text('ROGBOLT CLOUD', 15, 18);
+            doc.setTextColor(248, 250, 252);
+            doc.setFontSize(9);
+            doc.setFont('helvetica', 'normal');
+            doc.text('ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED | Sri Vijaya Puram, South Andaman', 15, 26);
+            doc.text('Website: https://rogbolt.com/ | Official Fixed-Price Quotation', 15, 32);
+
+            // Metadata
+            doc.setTextColor(15, 23, 42);
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Official Fixed-Price Estimate', 15, 52);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.text(`Reference ID: ${refId}`, 15, 60);
+            doc.text(`Date (IST): ${today}`, 15, 66);
+
+            // Table Header
+            let y = 80;
+            doc.setFillColor(226, 232, 240);
+            doc.rect(15, y - 6, 180, 9, 'F');
+            doc.setFont('helvetica', 'bold');
+            doc.text('Selected Module / Service', 18, y);
+            y += 12;
+
+            // Selected Items
+            doc.setFont('helvetica', 'normal');
+            const checked = document.querySelectorAll('.quote-option input[type="checkbox"]:checked');
+            if (checked.length === 0) {
+                doc.text('- Custom Discovery Consultation Required', 18, y);
+                y += 8;
+            } else {
+                checked.forEach(cb => {
+                    const name = (cb.getAttribute('data-name') || 'Service Module').replace(/₹/g, 'INR ');
+                    doc.text(`• ${name}`, 18, y);
+                    y += 8;
+                });
+            }
+
+            // Total
+            y += 6;
+            doc.setDrawColor(0, 102, 255);
+            doc.line(15, y, 195, y);
+            y += 10;
+            const totalText = (document.getElementById('quoteTotalDisplay').textContent || '0').replace(/₹/g, 'INR ');
+            doc.setFontSize(12);
+            doc.setFont('helvetica', 'bold');
+            doc.text(`Fixed Module Total: ${totalText}`, 15, y);
+
+            // Footer Notes
+            y += 16;
+            doc.setFontSize(8.5);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(71, 85, 105);
+            const notes = [
+                'Terms & Notes:',
+                '1. All prices listed are fixed rates in INR (excl. GST if applicable).',
+                '2. Third-party domain renewals, hosting bills, and payment gateway fees (~2%) apply separately.',
+                '3. This quote is valid for 15 days. Quote your Reference ID when confirming via https://rogbolt.com/.'
+            ];
+            notes.forEach(line => {
+                doc.text(line, 15, y);
+                y += 6;
+            });
+
+            doc.save(`ROGBOLT-Quote-${refId}.pdf`);
+            window.rbTrack('pdf_quote_downloaded', { ref: refId });
+        }
+
         function sendBuiltQuote() {
             const items = [];
             document.querySelectorAll('.quote-option input[type="checkbox"]:checked').forEach(cb => {
@@ -2467,10 +2559,10 @@
                 title: "Proof 01: ROGBOLT Edge Web Architecture",
                 body:
                     "<div class='cs-step'><strong>1. Problem</strong>Heavy framework sites and uncompressed sliders often stall on fluctuating island mobile data connections.</div>" +
-                    "<div class='cs-step'><strong>2. Approach</strong>Design a zero-framework, mobile-first PWA with inline critical CSS, WebP media, dedicated service/tool pages, a guided EN/TA FAQ assistant, and clean Service Worker caching rules.</div>" +
+                    "<div class='cs-step'><strong>2. Approach</strong>Design a zero-framework, mobile-first PWA with inline critical CSS, WebP media, dedicated service/tool pages, a guided EN/TA FAQ assistant, PDF quote generator, and clean Service Worker caching rules.</div>" +
                     "<div class='cs-step'><strong>3. Implementation</strong>Built index.html, manifest.json, offline.html, 3 service pages, cloud-cost-estimator, dns-email-checker (public DoH read-only), assistant.js, and sw.js (skipping HTTP 206 video Range caching so media streams cleanly), paired with GitHub Pages and HTTPS/TLS 1.3.</div>" +
                     "<div class='cs-step'><strong>4. Measured Result</strong>DOM Interactive, LCP, CLS, and session INP estimate are measured live inside each visitor's browser on the Overview page with actual IST test time, viewport, and network info (no hardcoded placeholder values).</div>" +
-                    "<div class='cs-step'><strong>5. Technology Used</strong>HTML5, CSS3, Vanilla JS, Web Performance APIs, WebP, Service Worker (network-first), Cloudflare DoH, GitHub Pages, custom 404.html, offline.html &amp; security.txt.</div>" +
+                    "<div class='cs-step'><strong>5. Technology Used</strong>HTML5, CSS3, Vanilla JS, jsPDF, Web Performance APIs, WebP, Service Worker (network-first), Cloudflare DoH, GitHub Pages, custom 404.html, offline.html &amp; security.txt.</div>" +
                     "<div class='cs-step'><strong>6. Status / Approval</strong>Internal Engineering Benchmark — ROGBOLT's own production domain (rogbolt.com). Not a third-party client engagement.</div>"
             },
             {
@@ -2518,7 +2610,7 @@
             },
             backup_sla: {
                 title: "Backup Policy, SLA & Incident Response",
-                body: "<p><strong>Backups:</strong> Static sites stay version-controlled in Git; server/database backup frequency is scoped per project in writing before launch (Partner-Delivered for complex cloud backups).</p><br><p><strong>Monitoring vs. Human Support:</strong> Automated uptime alerts run 24/7. Human emergency response under active AMC plans (₹4,500/mo) operates between <strong>9:00 AM and 9:00 PM IST</strong> with a 4-hour response target for Severity-1 outages in Sri Vijaya Puram.</p><br><p><strong>Exclusions:</strong> Overnight human staffing (9 PM – 9 AM IST), third-party outages (AWS, Cloudflare, ISP/submarine cable issues, or payment gateway downtime), and new feature requests fall outside emergency SLA scope.</p>"
+                body: "<p><strong>Backups:</strong> Static sites stay version-controlled in Git; server/database backup frequency is scoped per project in writing before launch (Partner-Delivered for complex cloud backups).</p><br><p><strong>Monitoring vs. Human Support:</strong> Automated uptime alerts run 24/7. Human emergency response under active AMC plans (₹4,500/mo or ₹45,000/yr) operates between <strong>9:00 AM and 9:00 PM IST</strong> with a 4-hour response target for Severity-1 outages in Sri Vijaya Puram.</p><br><p><strong>Exclusions:</strong> Overnight human staffing (9 PM – 9 AM IST), third-party outages (AWS, Cloudflare, ISP/submarine cable issues, or payment gateway downtime), and new feature requests fall outside emergency SLA scope.</p>"
             },
             ai_use: {
                 title: "AI & Responsible Use Policy",
