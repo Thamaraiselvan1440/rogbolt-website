@@ -1,364 +1,307 @@
 <!DOCTYPE html>
-<html lang="en" prefix="og: https://ogp.me/ns#">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DNS &amp; Email Security Checker (SPF, DKIM, DMARC, DNSSEC) | ROGBOLT CLOUD</title>
-    <meta name="description" content="Check authorized public DNS records (A, AAAA, MX, NS, CAA, SPF, DMARC, DKIM with selector, and DNSSEC) using DNS-over-HTTPS from your browser. Built by ROGBOLT CLOUD.">
-    <meta name="keywords" content="DNS checker India, SPF DKIM DMARC checker, DNSSEC check, Email security Port Blair, Cloudflare DNS check, ROGBOLT CLOUD">
-    <meta name="author" content="ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED">
-    <meta name="robots" content="index, follow">
+    <title>DNS &amp; Email Security Checker | ROGBOLT CLOUD</title>
+    <meta name="description" content="Inspect public DNS records (A, AAAA, MX, NS, CAA, SPF, DMARC, DKIM, DNSSEC) with visual email journey mapping, spoofing risk simulation, resolver latency benchmark, and PDF audit certificate by ROGBOLT CLOUD.">
     <meta name="theme-color" content="#040916">
     <link rel="canonical" href="https://rogbolt.com/dns-email-checker/">
-
-    <link rel="manifest" href="/manifest.json">
-    <link rel="icon" href="/logo-icon.webp" sizes="192x192" type="image/webp">
-    <link rel="apple-touch-icon" href="/logo-icon.webp">
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ROGBOLT CLOUD">
-    <meta property="og:title" content="DNS &amp; Email Security Checker | ROGBOLT CLOUD">
-    <meta property="og:description" content="Inspect authorized public SPF, DMARC, DKIM, MX, NS, CAA, and DNSSEC records via DNS-over-HTTPS.">
-    <meta property="og:url" content="https://rogbolt.com/dns-email-checker/">
-    <meta property="og:image" content="https://rogbolt.com/logo-full.webp">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          "name": "ROGBOLT Public DNS & Email Security Checker",
-          "url": "https://rogbolt.com/dns-email-checker/",
-          "applicationCategory": "SecurityApplication",
-          "operatingSystem": "Web Browser",
-          "provider": {
-            "@type": "Organization",
-            "@id": "https://rogbolt.com/#organization",
-            "name": "ROGBOLT CLOUD",
-            "legalName": "ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED",
-            "url": "https://rogbolt.com/",
-            "telephone": "+919547772348",
-            "email": "thamarai@rogbolt.com"
-          }
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rogbolt.com/" },
-            { "@type": "ListItem", "position": 2, "name": "Cybersecurity", "item": "https://rogbolt.com/cybersecurity/" },
-            { "@type": "ListItem", "position": 3, "name": "DNS & Email Security Checker", "item": "https://rogbolt.com/dns-email-checker/" }
-          ]
-        }
-      ]
-    }
-    </script>
+    <link rel="icon" href="/logo-icon.webp" type="image/webp">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
     <style>
         :root {
             --bg-deep: #040916;
-            --bg-card: rgba(11, 22, 44, 0.92);
+            --bg-panel: #081226;
+            --bg-card: rgba(10, 21, 44, 0.94);
             --text-main: #F8FAFC;
             --text-muted: #94A3B8;
             --cyan: #00D2FF;
             --royal: #0066FF;
             --emerald: #10B981;
             --amber: #F59E0B;
-            --rose: #F43F5E;
-            --border: rgba(0, 210, 255, 0.25);
+            --rose: #EF4444;
+            --border: rgba(0, 210, 255, 0.28);
+            --border-soft: rgba(255, 255, 255, 0.08);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
         body {
-            background: radial-gradient(circle at 50% 0%, #0D2247 0%, var(--bg-deep) 80%);
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(circle at 18% 0%, rgba(0, 102, 255, 0.22) 0%, transparent 46%),
+                radial-gradient(circle at 86% 6%, rgba(0, 210, 255, 0.14) 0%, transparent 42%),
+                linear-gradient(rgba(0, 210, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 210, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
             color: var(--text-main);
             min-height: 100vh;
+            display: flex; flex-direction: column; justify-content: space-between;
             line-height: 1.6;
-            display: flex;
-            flex-direction: column;
         }
+
+        /* Header */
         header {
             padding: 12px 5%;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            background: rgba(4, 9, 22, 0.95);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 50;
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+            background: rgba(4, 9, 22, 0.95); backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100;
         }
-        .brand { display: flex; align-items: center; gap: 10px; color: #FFF; text-decoration: none; }
-        .brand img { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(0, 210, 255, 0.48); object-fit: cover; }
-        .brand-title { font-size: 1.1rem; font-weight: 800; letter-spacing: 1.4px; line-height: 1.1; }
-        .brand-sub { font-size: 0.58rem; color: var(--cyan); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-        nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.84rem; }
-        nav a { color: var(--text-muted); text-decoration: none; font-weight: 700; }
-        nav a:hover, nav a.active { color: var(--cyan); }
+        .brand-link { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFF; }
+        .brand-link img { width: 36px; height: 36px; border-radius: 9px; border: 1px solid rgba(0, 210, 255, 0.5); }
+        .brand-title { font-size: 1.05rem; font-weight: 800; letter-spacing: 1.3px; line-height: 1.1; }
+        .brand-sub { font-size: 0.56rem; color: var(--cyan); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        nav.top-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+        nav.top-nav a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 700; transition: color 0.2s; }
+        nav.top-nav a:hover, nav.top-nav a.active { color: var(--cyan); }
 
-        main { flex: 1; max-width: 1060px; width: 100%; margin: 0 auto; padding: 26px 20px 68px; }
-        .breadcrumb { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; }
+        main { flex: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: 24px 18px 64px; }
+
+        .breadcrumb { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
         .breadcrumb a { color: var(--cyan); text-decoration: none; }
-        .kicker {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: var(--cyan);
-            background: rgba(0, 210, 255, 0.12);
-            border: 1px solid rgba(0, 210, 255, 0.35);
-            padding: 4px 10px;
-            border-radius: 50px;
-            margin-bottom: 10px;
+        .kicker-pill {
+            display: inline-block; background: rgba(0, 210, 255, 0.12); border: 1px solid rgba(0, 210, 255, 0.42);
+            color: var(--cyan); font-size: 0.68rem; font-weight: 800; letter-spacing: 1px;
+            text-transform: uppercase; padding: 4px 11px; border-radius: 50px; margin-bottom: 10px;
         }
         h1 {
-            font-size: clamp(1.7rem, 3.8vw, 2.45rem);
-            line-height: 1.18;
-            margin-bottom: 8px;
-            background: linear-gradient(95deg, #FFFFFF 30%, #7DD3FC 70%, var(--cyan) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 8px;
+            background: linear-gradient(95deg, #FFFFFF 30%, #7DD3FC 72%, var(--cyan) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .lead { color: #CBD5E1; font-size: 0.92rem; max-width: 780px; margin-bottom: 18px; }
+        .lead { color: #CBD5E1; font-size: 0.92rem; max-width: 780px; margin-bottom: 20px; }
 
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 22px;
-            margin-bottom: 18px;
+        /* Input Card */
+        .scanner-card {
+            background: linear-gradient(160deg, rgba(10, 22, 48, 0.96), rgba(5, 11, 26, 0.98));
+            border: 1px solid rgba(0, 210, 255, 0.42); border-radius: 20px; padding: 22px;
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5); margin-bottom: 24px;
         }
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 14px;
-            margin-bottom: 12px;
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+        .field-group label { display: block; font-size: 0.78rem; font-weight: 700; color: #E2E8F0; margin-bottom: 5px; }
+        .field-group input {
+            width: 100%; padding: 12px 14px; border-radius: 11px; background: #030914;
+            border: 1px solid rgba(0, 210, 255, 0.34); color: #FFF; font-size: 0.94rem; outline: none;
         }
-        .field label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #E2E8F0;
-            margin-bottom: 6px;
-        }
-        .field input[type="text"] {
-            width: 100%;
-            padding: 11px 13px;
-            border-radius: 10px;
-            border: 1px solid rgba(0, 210, 255, 0.32);
-            background: #030914;
-            color: #FFFFFF;
-            font-size: 0.92rem;
-            outline: none;
-        }
-        .field input[type="text"]:focus { border-color: var(--cyan); }
+        .field-group input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.16); }
         .selector-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
         .sel-chip {
-            background: rgba(255, 255, 255, 0.06);
-            color: #CBD5E1;
-            border: 1px solid rgba(0, 210, 255, 0.28);
-            border-radius: 999px;
-            padding: 2px 9px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            cursor: pointer;
+            background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.26); color: #CBD5E1;
+            font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; cursor: pointer;
         }
-        .sel-chip:hover { background: rgba(0, 210, 255, 0.18); color: #FFFFFF; }
+        .sel-chip:hover { border-color: var(--cyan); color: #FFF; background: rgba(0, 210, 255, 0.16); }
 
-        .consent-row {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.35);
-            border-radius: 12px;
-            padding: 12px;
-            margin: 12px 0 14px;
-            font-size: 0.8rem;
-            color: #FDE68A;
-            cursor: pointer;
+        .auth-check-box {
+            display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px;
+            background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35);
+            font-size: 0.8rem; color: #FDE68A; margin-bottom: 14px; cursor: pointer;
         }
-        .consent-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--amber); flex-shrink: 0; }
+        .auth-check-box input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--cyan); flex-shrink: 0; }
 
-        .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+        .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
         .btn-primary {
-            background: linear-gradient(90deg, var(--royal), var(--cyan));
-            color: #030A17;
-            font-weight: 800;
-            font-size: 0.88rem;
-            padding: 12px 22px;
-            border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            text-decoration: none;
+            background: linear-gradient(90deg, var(--royal), var(--cyan)); color: #030A17; font-weight: 800;
+            padding: 11px 22px; border-radius: 50px; border: none; font-size: 0.86rem; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
         }
         .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.08);
-            color: #FFFFFF;
-            font-weight: 700;
-            font-size: 0.84rem;
-            padding: 10px 18px;
-            border-radius: 50px;
-            border: 1px solid rgba(0, 210, 255, 0.35);
-            text-decoration: none;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            background: rgba(255, 255, 255, 0.07); color: #FFF; font-weight: 700;
+            padding: 10px 16px; border-radius: 50px; border: 1px solid rgba(0, 210, 255, 0.35);
+            font-size: 0.82rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
         }
-        .micro { font-size: 0.74rem; color: var(--text-muted); line-height: 1.5; }
-        .error-box {
-            display: none;
-            margin-top: 10px;
-            background: rgba(244, 63, 94, 0.14);
-            border: 1px solid rgba(244, 63, 94, 0.45);
-            color: #FECDD3;
-            border-radius: 10px;
-            padding: 9px 12px;
-            font-size: 0.8rem;
-            font-weight: 600;
+        .btn-sample {
+            background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #FBBF24; padding: 10px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
         }
-        .info-note {
-            display: none;
-            margin-top: 10px;
-            background: rgba(0, 210, 255, 0.1);
-            border: 1px solid rgba(0, 210, 255, 0.32);
-            color: #BAE6FD;
-            border-radius: 10px;
-            padding: 8px 12px;
-            font-size: 0.78rem;
+        .btn-sample:hover { background: rgba(245, 158, 11, 0.24); color: #FFF; }
+        .rate-note { font-size: 0.74rem; color: var(--text-muted); margin-left: auto; }
+        .err-msg { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #FCA5A5; font-size: 0.82rem; font-weight: 600; }
+
+        /* Progress Bar */
+        .scan-loader { display: none; margin-top: 16px; padding: 16px; border-radius: 14px; background: #030914; border: 1px dashed rgba(0, 210, 255, 0.42); }
+        .loader-track { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; margin: 8px 0; }
+        .loader-fill { height: 100%; width: 15%; background: linear-gradient(90deg, var(--royal), var(--cyan), var(--emerald)); transition: width 0.4s ease; }
+
+        /* ======================================================
+           ULTRA-REALISTIC VISUAL RESULTS STAGE
+           ====================================================== */
+        #resultsStage { display: none; animation: fadeIn 0.32s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .sample-banner {
+            display: none; margin-bottom: 16px; padding: 11px 14px; border-radius: 12px;
+            background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.48);
+            color: #FDE68A; font-size: 0.8rem;
+        }
+        .meta-bar {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+            background: rgba(3, 9, 20, 0.88); border: 1px solid var(--border-soft); border-radius: 14px;
+            padding: 12px 16px; margin-bottom: 18px; font-size: 0.8rem; color: #CBD5E1;
         }
 
-        #resultsWrap { display: none; }
-        .summary-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            background: rgba(4, 11, 24, 0.9);
-            border: 1px solid rgba(0, 210, 255, 0.35);
-            border-radius: 16px;
-            padding: 16px 18px;
-            margin-bottom: 16px;
+        /* 1. 3 Circular Trust Rings + Grade Shield */
+        .rings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+        .ring-card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+            padding: 18px; text-align: center; display: flex; flex-direction: column; align-items: center;
         }
-        .summary-meta h2 { font-size: 1.15rem; color: #FFFFFF; word-break: break-all; }
-        .summary-meta p { font-size: 0.78rem; color: var(--text-muted); }
-        .count-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-        .pill {
-            font-size: 0.72rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 999px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-        .st-ok { background: rgba(16, 185, 129, 0.16); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.42); }
-        .st-warn { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.42); }
-        .st-fail { background: rgba(244, 63, 94, 0.16); color: #FB7185; border: 1px solid rgba(244, 63, 94, 0.45); }
-        .st-info { background: rgba(0, 210, 255, 0.14); color: #7DD3FC; border: 1px solid rgba(0, 210, 255, 0.38); }
+        .svg-ring-wrap { position: relative; width: 104px; height: 104px; margin-bottom: 10px; }
+        .svg-ring { width: 104px; height: 104px; transform: rotate(-90deg); }
+        .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 8; }
+        .ring-arc { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+        .ring-center { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.55rem; font-weight: 800; }
+        .ring-label { font-size: 0.88rem; font-weight: 800; color: #FFF; }
+        .ring-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
 
-        .checks-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-        .check-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .check-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-        .check-head h3 { font-size: 0.96rem; color: #FFFFFF; }
-        .check-desc { font-size: 0.8rem; color: #CBD5E1; }
-        .check-code {
-            background: #030914;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            padding: 8px 10px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.72rem;
-            color: #93C5FD;
-            overflow-wrap: anywhere;
-            word-break: break-word;
-            white-space: pre-wrap;
-            max-height: 150px;
-            overflow-y: auto;
+        .grade-shield {
+            width: 104px; height: 104px; border-radius: 24px; margin-bottom: 10px;
+            display: grid; place-items: center; font-size: 2.4rem; font-weight: 900;
+            border: 3px solid currentColor; box-shadow: 0 0 28px rgba(0, 0, 0, 0.45);
         }
 
-        .limit-card {
-            background: rgba(4, 11, 24, 0.9);
-            border: 1px dashed rgba(0, 210, 255, 0.35);
-            border-radius: 14px;
-            padding: 16px 18px;
-            font-size: 0.82rem;
-            color: #CBD5E1;
+        /* Section Panels */
+        .viz-panel {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px;
+            padding: 18px; margin-bottom: 20px;
         }
-        .limit-card h3 { font-size: 0.92rem; color: #FFFFFF; margin-bottom: 6px; }
-        .limit-card ul { padding-left: 18px; line-height: 1.6; }
+        .panel-kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--cyan); margin-bottom: 4px; }
+        .panel-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; }
 
+        /* 2. Interactive Email Journey Flow Map */
+        .journey-map {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px;
+            align-items: stretch;
+        }
+        .j-node {
+            background: #030914; border: 1px solid var(--border-soft); border-radius: 14px;
+            padding: 12px 10px; position: relative; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .j-node.pass { border-color: rgba(16, 185, 129, 0.6); background: rgba(16, 185, 129, 0.08); }
+        .j-node.warn { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.08); }
+        .j-node.fail { border-color: rgba(239, 68, 68, 0.65); background: rgba(239, 68, 68, 0.1); }
+        .j-step-num { font-size: 0.62rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.85; }
+        .j-node.pass .j-step-num { color: #34D399; }
+        .j-node.warn .j-step-num { color: #FBBF24; }
+        .j-node.fail .j-step-num { color: #FB7185; }
+        .j-title { font-size: 0.86rem; font-weight: 800; color: #FFF; margin: 3px 0; }
+        .j-desc { font-size: 0.72rem; color: #CBD5E1; word-break: break-word; }
+
+        /* 3. Two-Column Split: Spoofing Simulation + Latency & SPF Meter */
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 20px; }
+
+        /* Gmail-Style Spoofing Simulation Mockup */
+        .inbox-mock {
+            background: #0B1220; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
+            overflow: hidden; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+        .inbox-topbar {
+            background: #111C33; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.74rem; font-weight: 700; color: #CBD5E1;
+        }
+        .inbox-dots { display: flex; gap: 5px; }
+        .inbox-dots span { width: 8px; height: 8px; border-radius: 50%; }
+        .inbox-body { padding: 14px; }
+        .mail-alert-strip {
+            padding: 9px 11px; border-radius: 9px; font-size: 0.76rem; font-weight: 700; margin-bottom: 12px; line-height: 1.45;
+        }
+        .mail-alert-strip.danger { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.55); color: #FCA5A5; }
+        .mail-alert-strip.safe { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.55); color: #6EE7B7; }
+        .mail-header-line { font-size: 0.78rem; color: #94A3B8; margin-bottom: 4px; }
+        .mail-header-line strong { color: #FFF; }
+        .mail-preview-box {
+            margin-top: 10px; padding: 11px; border-radius: 10px; background: rgba(255, 255, 255, 0.04);
+            border: 1px dashed rgba(255, 255, 255, 0.12); font-size: 0.76rem; color: #CBD5E1;
+        }
+
+        /* 4 & 5. Latency Bar Chart + SPF 10-Lookup Gauge */
+        .bar-item { margin-bottom: 12px; }
+        .bar-head { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 5px; }
+        .bar-bg { width: 100%; height: 11px; background: rgba(255, 255, 255, 0.07); border-radius: 99px; overflow: hidden; }
+        .bar-fg { height: 100%; border-radius: 99px; transition: width 0.8s ease; }
+
+        .spf-meter-box {
+            margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft);
+        }
+        .spf-segments { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 8px 0; }
+        .spf-seg { height: 12px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); }
+        .spf-seg.used-ok { background: var(--emerald); }
+        .spf-seg.used-warn { background: var(--amber); }
+        .spf-seg.used-bad { background: var(--rose); }
+
+        /* 6. 1-Click Copy-Paste DNS Fix Cards */
+        .fix-card {
+            background: #030914; border: 1px solid rgba(0, 210, 255, 0.28); border-radius: 14px;
+            padding: 14px; margin-bottom: 12px;
+        }
+        .fix-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .fix-badge { font-size: 0.66rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; text-transform: uppercase; }
+        .fix-badge.critical { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.45); }
+        .fix-badge.recommend { background: rgba(245, 158, 11, 0.18); color: #FDE68A; border: 1px solid rgba(245, 158, 11, 0.45); }
+        .fix-badge.good { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .code-line {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            background: #0A152B; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9px;
+            padding: 9px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.78rem; color: #7DD3FC; overflow-x: auto;
+        }
+        .copy-rec-btn {
+            background: rgba(0, 210, 255, 0.16); border: 1px solid rgba(0, 210, 255, 0.45); color: #FFF;
+            padding: 5px 10px; border-radius: 7px; font-size: 0.72rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
+        }
+        .copy-rec-btn:hover { background: var(--cyan); color: #030A17; }
+
+        /* Raw Records Accordion */
+        .raw-acc { background: #030914; border: 1px solid var(--border-soft); border-radius: 12px; margin-bottom: 8px; overflow: hidden; }
+        .raw-acc summary {
+            padding: 11px 14px; cursor: pointer; font-size: 0.84rem; font-weight: 700;
+            display: flex; justify-content: space-between; align-items: center; list-style: none;
+        }
+        .raw-acc summary::-webkit-details-marker { display: none; }
+        .raw-body {
+            padding: 10px 14px 12px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.76rem; color: #CBD5E1; word-break: break-all;
+        }
+        .raw-row { padding: 4px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.06); }
+        .raw-row:last-child { border-bottom: none; }
+
+        /* CTA Banner & Honest Limitations Box */
         .cta-box {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
-            background: linear-gradient(135deg, rgba(11, 28, 58, 0.95), rgba(6, 15, 34, 0.95));
-            border: 1px solid rgba(16, 185, 129, 0.42);
-            border-radius: 16px;
-            padding: 18px;
-            margin-top: 16px;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.22), rgba(16, 185, 129, 0.16));
+            border: 1px solid rgba(0, 210, 255, 0.45); border-radius: 18px; padding: 20px;
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+            margin-bottom: 24px;
         }
-        .cta-box h3 { font-size: 1rem; color: #FFFFFF; margin-bottom: 3px; }
-        .cta-box p { font-size: 0.8rem; color: #CBD5E1; max-width: 560px; }
+        .limits-card {
+            background: rgba(8, 18, 38, 0.82); border: 1px solid var(--border-soft); border-radius: 16px;
+            padding: 18px; font-size: 0.8rem; color: var(--text-muted);
+        }
+        .limits-card h3 { font-size: 0.92rem; color: #E2E8F0; margin-bottom: 8px; }
+        .limits-card ul { padding-left: 18px; }
+        .limits-card li { margin-bottom: 5px; }
+        .limits-card strong { color: #CBD5E1; }
 
-        #netToast {
-            display: none;
-            position: fixed;
-            top: 74px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #7C2D12;
-            border: 1px solid #FDBA74;
-            color: #FFEDD5;
-            font-size: 0.76rem;
-            font-weight: 700;
-            padding: 7px 15px;
-            border-radius: 50px;
-            z-index: 99;
-        }
         footer {
-            text-align: center;
-            padding: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            color: var(--text-muted);
-            font-size: 0.78rem;
+            text-align: center; padding: 18px; color: var(--text-muted); font-size: 0.76rem;
+            border-top: 1px solid var(--border-soft);
         }
         footer a { color: var(--cyan); text-decoration: none; }
     </style>
 </head>
 <body>
     <header>
-        <a class="brand" href="/">
-            <img src="/logo-icon.webp" alt="ROGBOLT Logo" width="38" height="38">
+        <a class="brand-link" href="/">
+            <img src="/logo-icon.webp" alt="ROGBOLT" width="36" height="36">
             <div>
                 <div class="brand-title">ROGBOLT</div>
                 <div class="brand-sub">CLOUD, WEB &amp; AI</div>
             </div>
         </a>
-        <nav aria-label="Primary navigation">
+        <nav class="top-nav">
             <a href="/">Home</a>
             <a href="/cloud-infrastructure/">Cloud</a>
             <a href="/website-development/">Websites</a>
@@ -368,688 +311,684 @@
         </nav>
     </header>
 
-    <div id="netToast" role="status">Offline mode: live DNS checks require internet connection.</div>
-
     <main>
         <div class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/cybersecurity/">Cybersecurity</a> &rsaquo; DNS &amp; Email Security Checker</div>
-
-        <span class="kicker">Public DNS-over-HTTPS Lookup &bull; Read-Only</span>
+        <div class="kicker-pill">Public DNS-over-HTTPS Lookup &bull; Visual Security Lab</div>
         <h1>DNS &amp; Email Security Checker</h1>
-        <p class="lead">Inspect public DNS records (<strong>A, AAAA, MX, NS, CAA, SPF, DMARC, DKIM, and DNSSEC</strong>) directly from your browser using public DNS-over-HTTPS (Cloudflare with Google fallback). No data is saved to a ROGBOLT database.</p>
+        <p class="lead">Inspect public DNS records (A, AAAA, MX, NS, CAA, SPF, DMARC, DKIM, and DNSSEC) directly from your browser using dual Cloudflare + Google DNS-over-HTTPS resolvers. Zero backend tracking — nothing is stored in a database.</p>
 
-        <section class="card">
-            <form id="checkForm" novalidate>
+        <!-- Scanner Form -->
+        <section class="scanner-card">
+            <form id="dnsForm" onsubmit="runLiveDnsCheck(event)">
                 <div class="form-grid">
-                    <div class="field">
+                    <div class="field-group">
                         <label for="domainInput">Domain Name *</label>
-                        <input type="text" id="domainInput" placeholder="e.g., yourbusiness.com" autocomplete="off" spellcheck="false" required>
+                        <input type="text" id="domainInput" placeholder="e.g., yourbusiness.com" required autocomplete="off">
                     </div>
-                    <div class="field">
+                    <div class="field-group">
                         <label for="dkimInput">DKIM Selector (optional)</label>
-                        <input type="text" id="dkimInput" placeholder="e.g., google, default, selector1" autocomplete="off" spellcheck="false">
-                        <div class="selector-chips" aria-label="Common DKIM selectors">
-                            <button type="button" class="sel-chip" data-sel="google">google</button>
-                            <button type="button" class="sel-chip" data-sel="default">default</button>
-                            <button type="button" class="sel-chip" data-sel="selector1">selector1</button>
-                            <button type="button" class="sel-chip" data-sel="zoho">zoho</button>
-                            <button type="button" class="sel-chip" data-sel="k1">k1</button>
+                        <input type="text" id="dkimInput" placeholder="e.g., google, default, selector1" autocomplete="off">
+                        <div class="selector-chips">
+                            <button type="button" class="sel-chip" onclick="pickSelector('google')">google</button>
+                            <button type="button" class="sel-chip" onclick="pickSelector('default')">default</button>
+                            <button type="button" class="sel-chip" onclick="pickSelector('selector1')">selector1</button>
+                            <button type="button" class="sel-chip" onclick="pickSelector('zoho')">zoho</button>
+                            <button type="button" class="sel-chip" onclick="pickSelector('k1')">k1</button>
                         </div>
                     </div>
                 </div>
 
-                <label class="consent-row" for="authCheck">
-                    <input type="checkbox" id="authCheck">
+                <label class="auth-check-box">
+                    <input type="checkbox" id="authConfirm">
                     <span><strong>Domain Authorization Confirmation:</strong> I confirm that I own this domain or have written permission from the domain owner to run this read-only public DNS lookup.</span>
                 </label>
 
                 <div class="action-row">
-                    <button type="submit" class="btn-primary" id="submitBtn">Run Public DNS Check &rarr;</button>
-                    <button type="button" class="btn-secondary" id="clearBtn">Clear</button>
-                    <span class="micro" id="cooldownNote">Client-side limit: 10s cooldown &amp; max 5 checks/min per tab.</span>
+                    <button type="submit" class="btn-primary" id="runBtn">Run Public DNS Check &rarr;</button>
+                    <button type="button" class="btn-secondary" onclick="clearResults()">Clear</button>
+                    <button type="button" class="btn-sample" onclick="runSampleDnsAudit()">&#9654; Preview Sample Visual Audit</button>
+                    <span class="rate-note">Client-side limit: 10s cooldown &amp; max 5 checks/min per tab.</span>
                 </div>
-
-                <div class="error-box" id="formError" role="alert"></div>
-                <div class="info-note" id="wwwNote"></div>
+                <div class="err-msg" id="errBox"></div>
             </form>
+
+            <div class="scan-loader" id="scanLoader">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700;">
+                    <span id="loaderMsg" style="color:var(--cyan);">Querying Cloudflare &amp; Google DoH resolvers...</span>
+                    <span id="loaderPct">25%</span>
+                </div>
+                <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+            </div>
         </section>
 
-        <section id="resultsWrap" aria-live="polite">
-            <div class="summary-bar">
-                <div class="summary-meta">
-                    <h2 id="summaryDomain">—</h2>
-                    <p id="summaryProvider">—</p>
-                </div>
-                <div class="count-pills" id="summaryCounts"></div>
+        <!-- ULTRA-REALISTIC VISUAL RESULTS STAGE -->
+        <section id="resultsStage">
+            <div class="sample-banner" id="sampleBanner"></div>
+
+            <div class="meta-bar">
+                <div><strong>Audited Domain:</strong> <span id="resDomain" style="color:var(--cyan); font-weight:800;">—</span></div>
+                <div><strong>Resolver Engine:</strong> Cloudflare DoH + Google DoH &bull; <span id="resTime">—</span></div>
             </div>
 
-            <div class="checks-grid" id="checksGrid"></div>
+            <!-- 1. 3 Circular Security Gauges & Trust Grade -->
+            <div class="rings-grid" id="ringsGrid"></div>
 
+            <!-- 2. Interactive Email Journey Flow Map -->
+            <div class="viz-panel">
+                <div class="panel-kicker">Visual Email &amp; DNS Security Journey</div>
+                <div class="panel-sub">End-to-end authentication trace from your domain nameservers to your customer's inbox:</div>
+                <div class="journey-map" id="journeyMap"></div>
+            </div>
+
+            <!-- 3, 4 & 5. Live Spoofing Attack Simulation + Resolver Latency Chart & SPF 10-Lookup Meter -->
+            <div class="two-col">
+                <div class="viz-panel" style="margin-bottom:0;">
+                    <div class="panel-kicker">Live Spoofing Simulation (Inbox View)</div>
+                    <div class="panel-sub">How an attacker attempting to forge your business email behaves under your current DMARC policy:</div>
+                    <div class="inbox-mock" id="spoofMockup"></div>
+                </div>
+
+                <div class="viz-panel" style="margin-bottom:0;">
+                    <div class="panel-kicker">Live Resolver Speed Benchmark (ms)</div>
+                    <div class="panel-sub">Real-time browser query latency comparing Cloudflare (1.1.1.1) vs Google (8.8.8.8) DoH:</div>
+                    <div id="latencyChart"></div>
+
+                    <div class="spf-meter-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
+                            <strong style="color:#FFF;">SPF 10-Lookup RFC Limit Meter</strong>
+                            <span id="spfCountLabel" style="font-weight:800; color:var(--cyan);">0 / 10 Lookups</span>
+                        </div>
+                        <div class="spf-segments" id="spfSegments"></div>
+                        <div id="spfMeterNote" style="font-size:0.74rem; color:var(--text-muted);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. 1-Click Copy-Paste DNS Fix Cards -->
+            <div class="viz-panel">
+                <div class="panel-kicker">1-Click Recommended DNS Fixes (Copy &amp; Paste)</div>
+                <div class="panel-sub">Exact DNS records to add in Cloudflare or your domain registrar to reach Grade A+:</div>
+                <div id="fixCardsContainer"></div>
+            </div>
+
+            <!-- Raw Public DNS Records Inspector -->
+            <div class="viz-panel">
+                <div class="panel-kicker">Verified Public DNS Records (Raw Inspector)</div>
+                <div class="panel-sub">Expand any record type below to verify exact live values returned over HTTPS:</div>
+                <div id="rawRecordsBox"></div>
+            </div>
+
+            <!-- 7. PDF Certificate & WhatsApp Fix CTA -->
             <div class="cta-box">
                 <div>
-                    <h3>Need Help Fixing SPF, DKIM, DMARC, or Cloudflare DNS?</h3>
-                    <p>Send these public findings to our team on WhatsApp to request a manual Diagnostic Audit (&#8377;4,999 fixed — 100% credited toward Growth) covering full DNS review, HTTP headers, SSL/TLS expiry, and mobile speed.</p>
+                    <strong style="color:#FFF; font-size:1rem; display:block;">Need ROGBOLT CLOUD to configure Cloudflare DNS + SPF/DKIM/DMARC safely?</strong>
+                    <span style="font-size:0.82rem; color:#CBD5E1;">Zero-downtime migration &amp; full email hardening at a fixed price (&#8377;8,999) or Diagnostic Audit (&#8377;4,999).</span>
                 </div>
-                <button type="button" class="btn-primary" id="waSendBtn">Send Findings on WhatsApp &rarr;</button>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <button type="button" class="btn-secondary" onclick="downloadDnsPdf()">&#128196; Download PDF Certificate</button>
+                    <button type="button" class="btn-primary" onclick="sendDnsToWhatsApp()">Fix via WhatsApp &rarr;</button>
+                </div>
             </div>
         </section>
 
-        <section class="limit-card" style="margin-top: 18px;">
+        <!-- Honest Scope & Limitations -->
+        <section class="limits-card">
             <h3>What This Browser Tool Cannot Check (Honest Scope &amp; Limitations)</h3>
             <ul>
-                <li><strong>HTTP Security Headers, SSL Expiry &amp; WAF Detection:</strong> Static browser JavaScript cannot inspect response headers (CSP, HSTS, X-Frame-Options), exact certificate expiry dates, or firewall signatures due to CORS restrictions.</li>
-                <li><strong>DKIM Auto-Discovery:</strong> DKIM selectors cannot be listed automatically via public DNS; enter your email provider's selector above to test it.</li>
-                <li><strong>True Server-Side Rate Limiting:</strong> This page enforces a polite cooldown in <code>sessionStorage</code>; full IP-level rate limiting requires a server-side proxy (such as a Cloudflare Worker).</li>
-                <li><strong>Not a Penetration Test:</strong> Clean DNS records reduce common spoofing and misconfiguration risks, but do not guarantee complete immunity from attacks.</li>
+                <li><strong>HTTP Security Headers, SSL Expiry &amp; WAF Detection:</strong> Static browser JavaScript cannot inspect remote server response headers (CSP, HSTS, X-Frame-Options), exact TLS expiry dates, or WAF signatures due to CORS rules.</li>
+                <li><strong>DKIM Auto-Discovery:</strong> DKIM selectors cannot be enumerated publicly via DNS; enter your provider's selector above (e.g., <code>google</code>, <code>selector1</code>, <code>zoho</code>) to verify your public key.</li>
+                <li><strong>Client-Side Rate Limiting:</strong> This page enforces a polite 10s cooldown &amp; 5/min cap in <code>sessionStorage</code>; full IP-level rate limiting requires a server-side proxy such as a Cloudflare Worker.</li>
+                <li><strong>Not a Penetration Test:</strong> Clean DNS records drastically reduce spoofing and misconfiguration risks, but do not replace endpoint or application security reviews.</li>
             </ul>
         </section>
     </main>
 
     <footer>
-        <div>&copy; 2026 <strong>ROGBOLT CLOUD</strong> (<em>ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED</em>) &bull; <a href="/">Home</a> &bull; <a href="/cybersecurity/">Cybersecurity</a> &bull; <a href="/.well-known/security.txt">security.txt</a> &bull; <a href="/offline.html">Offline guide</a></div>
+        &copy; 2026 <strong>ROGBOLT CLOUD</strong> (ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED) &bull; Sri Vijaya Puram &bull; <a href="/">Back to Home</a>
     </footer>
 
     <script>
-        (function () {
-            const COOLDOWN_MS = 10000;
-            const MAX_PER_MIN = 5;
-            const STORE_KEY = 'rb_dns_check_times_v1';
-            const TYPE_CODES = { A: 1, NS: 2, CNAME: 5, MX: 15, TXT: 16, AAAA: 28, DS: 43, CAA: 257 };
+        let lastDnsReport = null;
+        const RATE_KEY = 'rb_dns_rate_v2';
 
-            const form = document.getElementById('checkForm');
-            const domainInput = document.getElementById('domainInput');
-            const dkimInput = document.getElementById('dkimInput');
-            const authCheck = document.getElementById('authCheck');
-            const submitBtn = document.getElementById('submitBtn');
-            const clearBtn = document.getElementById('clearBtn');
-            const formError = document.getElementById('formError');
-            const wwwNote = document.getElementById('wwwNote');
-            const resultsWrap = document.getElementById('resultsWrap');
-            const summaryDomain = document.getElementById('summaryDomain');
-            const summaryProvider = document.getElementById('summaryProvider');
-            const summaryCounts = document.getElementById('summaryCounts');
-            const checksGrid = document.getElementById('checksGrid');
-            const waSendBtn = document.getElementById('waSendBtn');
-            const cooldownNote = document.getElementById('cooldownNote');
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
 
-            let cooldownTimer = null;
-            let lastReportText = '';
+        function pickSelector(val) {
+            document.getElementById('dkimInput').value = val;
+        }
 
-            function updateNetStatus() {
-                const t = document.getElementById('netToast');
-                if (t) t.style.display = navigator.onLine ? 'none' : 'block';
-            }
-            window.addEventListener('online', updateNetStatus);
-            window.addEventListener('offline', updateNetStatus);
-            updateNetStatus();
+        function showError(msg) {
+            const box = document.getElementById('errBox');
+            if (!msg) { box.style.display = 'none'; return; }
+            box.textContent = msg;
+            box.style.display = 'block';
+        }
 
-            document.querySelectorAll('.sel-chip').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    dkimInput.value = btn.getAttribute('data-sel') || '';
-                    dkimInput.focus();
-                });
-            });
+        function clearResults() {
+            document.getElementById('domainInput').value = '';
+            document.getElementById('dkimInput').value = '';
+            document.getElementById('resultsStage').style.display = 'none';
+            showError('');
+            lastDnsReport = null;
+        }
 
-            clearBtn.addEventListener('click', () => {
-                domainInput.value = '';
-                dkimInput.value = '';
-                authCheck.checked = false;
-                formError.style.display = 'none';
-                wwwNote.style.display = 'none';
-                resultsWrap.style.display = 'none';
-                checksGrid.textContent = '';
-                summaryCounts.textContent = '';
-                lastReportText = '';
-            });
+        function cleanDomain(raw) {
+            let d = raw.trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0].replace(/^www\./, '');
+            if (!/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9-]+)+$/.test(d)) return '';
+            return d;
+        }
 
-            function showError(msg) {
-                formError.textContent = msg;
-                formError.style.display = 'block';
-            }
-
-            function hideError() {
-                formError.style.display = 'none';
-            }
-
-            function readTimestamps() {
-                try {
-                    const raw = sessionStorage.getItem(STORE_KEY);
-                    const arr = raw ? JSON.parse(raw) : [];
-                    const cutoff = Date.now() - 60000;
-                    return Array.isArray(arr) ? arr.filter((t) => typeof t === 'number' && t > cutoff) : [];
-                } catch (_) {
-                    return [];
-                }
-            }
-
-            function writeTimestamps(arr) {
-                try {
-                    sessionStorage.setItem(STORE_KEY, JSON.stringify(arr));
-                } catch (_) {}
-            }
-
-            function startCooldownDisplay(waitMs) {
-                if (cooldownTimer) clearInterval(cooldownTimer);
-                const end = Date.now() + waitMs;
-                submitBtn.disabled = true;
-                const tick = () => {
-                    const left = Math.ceil((end - Date.now()) / 1000);
-                    if (left <= 0) {
-                        clearInterval(cooldownTimer);
-                        cooldownTimer = null;
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'Run Public DNS Check →';
-                        cooldownNote.textContent = 'Client-side limit: 10s cooldown & max 5 checks/min per tab.';
-                    } else {
-                        submitBtn.textContent = 'Please wait ' + left + 's…';
-                        cooldownNote.textContent = 'Cooldown active (' + left + 's) to respect public DoH resolvers.';
-                    }
-                };
-                tick();
-                cooldownTimer = setInterval(tick, 500);
-            }
-
-            function sanitizeDomain(raw) {
-                let s = (raw || '').trim().toLowerCase();
-                s = s.replace(/^https?:\/\//, '');
-                s = s.split(/[/?#]/)[0];
-                s = s.replace(/:\d+$/, '');
-                s = s.replace(/\.+$/, '');
-                let strippedWww = false;
-                if (s.startsWith('www.')) {
-                    s = s.slice(4);
-                    strippedWww = true;
-                }
-                const valid = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$/.test(s);
-                return { domain: s, valid, strippedWww };
-            }
-
-            function sanitizeSelector(raw) {
-                const s = (raw || '').trim().toLowerCase();
-                if (!s) return { selector: '', valid: true };
-                const valid = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(s);
-                return { selector: s, valid };
-            }
-
-            function cleanTxt(str) {
-                if (typeof str !== 'string') return '';
-                const trimmed = str.trim();
-                const parts = [];
-                const re = /"((?:\\.|[^"\\])*)"/g;
-                let m;
-                while ((m = re.exec(trimmed)) !== null) {
-                    parts.push(m[1].replace(/\\"/g, '"').replace(/\\\\/g, '\\'));
-                }
-                return parts.length ? parts.join('') : trimmed.replace(/^"|"$/g, '');
-            }
-
-            async function fetchWithTimeout(url, options, timeoutMs) {
-                const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), timeoutMs);
-                try {
-                    return await fetch(url, Object.assign({}, options, { signal: controller.signal }));
-                } finally {
-                    clearTimeout(timer);
-                }
-            }
-
-            async function dohQuery(name, type, wantDnssec) {
-                const qs = 'name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(type) + (wantDnssec ? '&do=1' : '');
-                try {
-                    const res = await fetchWithTimeout(
-                        'https://cloudflare-dns.com/dns-query?' + qs,
-                        { headers: { Accept: 'application/dns-json' }, cache: 'no-store' },
-                        6000
-                    );
-                    if (!res.ok) throw new Error('CF HTTP ' + res.status);
-                    const data = await res.json();
-                    return { data, provider: 'Cloudflare DoH' };
-                } catch (_) {
-                    const res2 = await fetchWithTimeout(
-                        'https://dns.google/resolve?' + qs,
-                        { cache: 'no-store' },
-                        6000
-                    );
-                    if (!res2.ok) throw new Error('Google HTTP ' + res2.status);
-                    const data2 = await res2.json();
-                    return { data: data2, provider: 'Google DoH (fallback)' };
-                }
-            }
-
-            function filterRecords(dohData, typeName) {
-                const code = TYPE_CODES[typeName];
-                const ans = dohData && Array.isArray(dohData.Answer) ? dohData.Answer : [];
-                return ans.filter((r) => r && r.type === code && typeof r.data === 'string').map((r) => r.data);
-            }
-
-            async function checkHttpsHint(domain) {
-                try {
-                    await fetchWithTimeout(
-                        'https://' + domain + '/',
-                        { mode: 'no-cors', cache: 'no-store' },
-                        5000
-                    );
-                    return {
-                        title: 'HTTPS Reachability (Hint)',
-                        status: 'info',
-                        label: 'Reachable',
-                        summary: 'Browser reached https://' + domain + '/ without a network/TLS block. Certificate expiry, TLS version, HSTS, and HTTP security headers cannot be read from static JS due to CORS.',
-                        raw: 'Checked via opaque browser fetch (no headers visible).'
-                    };
-                } catch (_) {
-                    return {
-                        title: 'HTTPS Reachability (Hint)',
-                        status: 'warn',
-                        label: 'Unconfirmed',
-                        summary: 'Could not confirm HTTPS reachability from this browser (could be timeout, firewall/ad-blocker, missing HTTPS, or certificate error). Check manually or via a server-side tool.',
-                        raw: 'No response or connection error within 5s.'
-                    };
-                }
-            }
-
-            function makeEl(tag, className, text) {
-                const node = document.createElement(tag);
-                if (className) node.className = className;
-                if (typeof text === 'string') node.textContent = text;
-                return node;
-            }
-
-            function renderCheckCard(item) {
-                const card = makeEl('article', 'check-card');
-                const head = makeEl('div', 'check-head');
-                head.appendChild(makeEl('h3', '', item.title));
-                const badgeClass = 'pill st-' + item.status;
-                head.appendChild(makeEl('span', badgeClass, item.label));
-                card.appendChild(head);
-                card.appendChild(makeEl('p', 'check-desc', item.summary));
-                if (item.raw) {
-                    card.appendChild(makeEl('pre', 'check-code', item.raw));
-                }
-                checksGrid.appendChild(card);
-            }
-
-            function evaluateSpf(txtRecords) {
-                const spf = txtRecords.filter((t) => /^v=spf1(\s|$)/i.test(t.trim()));
-                if (spf.length === 0) {
-                    return {
-                        title: 'SPF (Email Sender Auth)',
-                        status: 'fail',
-                        label: 'Missing',
-                        summary: 'No v=spf1 TXT record found. Without SPF, receiving servers cannot verify authorized mail senders for this domain.',
-                        raw: ''
-                    };
-                }
-                if (spf.length > 1) {
-                    return {
-                        title: 'SPF (Email Sender Auth)',
-                        status: 'fail',
-                        label: 'Duplicate',
-                        summary: 'Multiple v=spf1 records found (' + spf.length + '). RFC standards allow only one SPF record per domain — duplicates can cause validation errors.',
-                        raw: spf.join('\n')
-                    };
-                }
-                const rec = spf[0];
-                if (/\+all\b/i.test(rec)) {
-                    return {
-                        title: 'SPF (Email Sender Auth)',
-                        status: 'fail',
-                        label: 'Unsafe (+all)',
-                        summary: 'Record contains +all, which allows any IP to send email on your domain. Replace with ~all or -all after listing authorized servers.',
-                        raw: rec
-                    };
-                }
-                if (/-all\b/i.test(rec)) {
-                    return {
-                        title: 'SPF (Email Sender Auth)',
-                        status: 'ok',
-                        label: 'Strong (-all)',
-                        summary: 'Single SPF record ending in -all (hardfail). Ensure all legitimate mail services are included so mail is not blocked.',
-                        raw: rec
-                    };
-                }
-                if (/~all\b/i.test(rec)) {
-                    return {
-                        title: 'SPF (Email Sender Auth)',
-                        status: 'ok',
-                        label: 'Good (~all)',
-                        summary: 'Single SPF record ending in ~all (softfail) — a common baseline configuration.',
-                        raw: rec
-                    };
-                }
-                if (/\?all\b/i.test(rec)) {
-                    return {
-                        title: 'SPF (Email Sender Auth)',
-                        status: 'warn',
-                        label: 'Weak (?all)',
-                        summary: 'SPF uses ?all (neutral), offering very limited spoofing protection.',
-                        raw: rec
-                    };
-                }
-                return {
-                    title: 'SPF (Email Sender Auth)',
-                    status: 'warn',
-                    label: 'Review Needed',
-                    summary: 'SPF record found, but no explicit -all / ~all mechanism detected (or it redirects elsewhere).',
-                    raw: rec
-                };
-            }
-
-            function evaluateDmarc(dmarcTxt) {
-                const recs = dmarcTxt.filter((t) => /^v=DMARC1(\s|;|$)/i.test(t.trim()));
-                if (recs.length === 0) {
-                    return {
-                        title: 'DMARC (_dmarc Policy)',
-                        status: 'fail',
-                        label: 'Missing',
-                        summary: 'No v=DMARC1 record found at _dmarc. Adding at least p=none with rua reporting helps monitor spoofing.',
-                        raw: ''
-                    };
-                }
-                if (recs.length > 1) {
-                    return {
-                        title: 'DMARC (_dmarc Policy)',
-                        status: 'fail',
-                        label: 'Duplicate',
-                        summary: 'Multiple DMARC records found (' + recs.length + '). Only one v=DMARC1 record should exist at _dmarc.',
-                        raw: recs.join('\n')
-                    };
-                }
-                const rec = recs[0];
-                const pm = rec.match(/(?:^|;\s*)p\s*=\s*(none|quarantine|reject)/i);
-                const policy = pm ? pm[1].toLowerCase() : 'missing';
-                const hasRua = /(?:^|;\s*)rua\s*=/i.test(rec);
-                if (policy === 'reject') {
-                    return {
-                        title: 'DMARC (_dmarc Policy)',
-                        status: 'ok',
-                        label: 'Enforced (reject)',
-                        summary: 'Strong policy: unauthenticated spoofed mail is instructed to be rejected.' + (hasRua ? ' Aggregate reporting (rua) is configured.' : ' Tip: consider adding rua= for reports.'),
-                        raw: rec
-                    };
-                }
-                if (policy === 'quarantine') {
-                    return {
-                        title: 'DMARC (_dmarc Policy)',
-                        status: 'ok',
-                        label: 'Enforced (quarantine)',
-                        summary: 'Enforced policy: failing mail is sent to spam/quarantine.' + (hasRua ? ' Aggregate reporting (rua) is configured.' : ' Tip: consider adding rua= for reports.'),
-                        raw: rec
-                    };
-                }
-                if (policy === 'none') {
-                    return {
-                        title: 'DMARC (_dmarc Policy)',
-                        status: 'warn',
-                        label: 'Monitor Only',
-                        summary: 'Policy p=none monitors email without blocking spoofed messages. Once SPF/DKIM pass cleanly, moving to quarantine or reject helps improve protection.' + (hasRua ? ' Reporting (rua) is set.' : ' Tip: add rua= to receive reports.'),
-                        raw: rec
-                    };
-                }
-                return {
-                    title: 'DMARC (_dmarc Policy)',
-                    status: 'warn',
-                    label: 'Review Needed',
-                    summary: 'DMARC record present, but a valid p= policy tag was not clearly matched.',
-                    raw: rec
-                };
-            }
-
-            function evaluateDkim(selector, dkimTxt) {
-                if (!selector) {
-                    return {
-                        title: 'DKIM (Selector Lookup)',
-                        status: 'info',
-                        label: 'Selector Needed',
-                        summary: 'DKIM keys cannot be auto-discovered in public DNS. Enter your mail provider selector (e.g., google, zoho, selector1) and run again.',
-                        raw: ''
-                    };
-                }
-                const matches = dkimTxt.filter((t) => /v=DKIM1|p=/i.test(t));
-                if (matches.length === 0) {
-                    return {
-                        title: 'DKIM (' + selector + '._domainkey)',
-                        status: 'warn',
-                        label: 'Not Found',
-                        summary: 'No DKIM TXT record found for selector "' + selector + '". Verify the exact selector name in your Google Workspace, Zoho, or mail host settings.',
-                        raw: ''
-                    };
-                }
-                const rec = matches[0];
-                const emptyKey = /(?:^|;\s*)p\s*=\s*(?:;|$)/i.test(rec.trim());
-                if (emptyKey) {
-                    return {
-                        title: 'DKIM (' + selector + '._domainkey)',
-                        status: 'warn',
-                        label: 'Revoked / Empty Key',
-                        summary: 'Record exists with an empty p= value, which indicates this DKIM key is revoked or inactive.',
-                        raw: rec
-                    };
-                }
-                return {
-                    title: 'DKIM (' + selector + '._domainkey)',
-                    status: 'ok',
-                    label: 'Found',
-                    summary: 'Active-looking DKIM public key found for selector "' + selector + '".',
-                    raw: rec
-                };
-            }
-
-            function evaluateDnssec(dsRecords, aData) {
-                const ad = !!(aData && aData.AD === true);
-                if (dsRecords.length > 0 && ad) {
-                    return {
-                        title: 'DNSSEC Validation',
-                        status: 'ok',
-                        label: 'Signed & Valid',
-                        summary: 'DS record found and resolver reported AD=true (cryptographically validated).',
-                        raw: dsRecords.join('\n')
-                    };
-                }
-                if (dsRecords.length > 0 && !ad) {
-                    return {
-                        title: 'DNSSEC Validation',
-                        status: 'warn',
-                        label: 'Review Needed',
-                        summary: 'DS record exists, but the resolver did not set AD=true for validation. Verify registrar DS keys match your DNS host.',
-                        raw: dsRecords.join('\n')
-                    };
-                }
-                if (ad) {
-                    return {
-                        title: 'DNSSEC Validation',
-                        status: 'ok',
-                        label: 'Validated (AD=true)',
-                        summary: 'Resolver reported AD=true for this response.',
-                        raw: ''
-                    };
-                }
-                return {
-                    title: 'DNSSEC Validation',
-                    status: 'warn',
-                    label: 'Not Enabled',
-                    summary: 'No DS record found. Enabling DNSSEC at your DNS host (e.g., Cloudflare) and registrar helps protect against DNS spoofing.',
-                    raw: ''
-                };
-            }
-
-            form.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                hideError();
-                wwwNote.style.display = 'none';
-
-                if (!navigator.onLine) {
-                    showError('You are offline. Live public DNS-over-HTTPS checks require an active internet connection.');
-                    return;
-                }
-
-                const parsed = sanitizeDomain(domainInput.value);
-                if (!parsed.valid) {
-                    showError('Enter a valid public domain name (e.g., yourbusiness.com), without IP addresses or invalid symbols.');
-                    domainInput.focus();
-                    return;
-                }
-
-                const selParsed = sanitizeSelector(dkimInput.value);
-                if (!selParsed.valid) {
-                    showError('Invalid DKIM selector. Use letters, numbers, and hyphens only (e.g., google or selector1).');
-                    dkimInput.focus();
-                    return;
-                }
-
-                if (!authCheck.checked) {
-                    showError('Please tick the authorization confirmation checkbox before running this lookup.');
-                    authCheck.focus();
-                    return;
-                }
-
-                const times = readTimestamps();
+        function checkRateLimit() {
+            try {
                 const now = Date.now();
-                if (times.length && now - times[times.length - 1] < COOLDOWN_MS) {
-                    const left = Math.ceil((COOLDOWN_MS - (now - times[times.length - 1])) / 1000);
-                    showError('Please wait ' + left + 's before running another check.');
-                    startCooldownDisplay(COOLDOWN_MS - (now - times[times.length - 1]));
-                    return;
+                const arr = JSON.parse(sessionStorage.getItem(RATE_KEY) || '[]').filter(t => now - t < 60000);
+                if (arr.length > 0 && now - arr[arr.length - 1] < 10000) {
+                    const wait = Math.ceil((10000 - (now - arr[arr.length - 1])) / 1000);
+                    return `Please wait ${wait}s before running another live DNS check.`;
                 }
-                if (times.length >= MAX_PER_MIN) {
-                    const wait = Math.max(1000, 60000 - (now - times[0]));
-                    showError('Rate limit reached (max 5 checks/min). Try again in ' + Math.ceil(wait / 1000) + 's.');
-                    startCooldownDisplay(wait);
-                    return;
-                }
+                if (arr.length >= 5) return 'Tab limit reached (5 live checks/minute). Please wait a moment.';
+                arr.push(now);
+                sessionStorage.setItem(RATE_KEY, JSON.stringify(arr));
+            } catch (_) {}
+            return '';
+        }
 
-                times.push(now);
-                writeTimestamps(times);
-                startCooldownDisplay(COOLDOWN_MS);
-
-                if (parsed.strippedWww) {
-                    wwwNote.textContent = 'Note: Removed "www." to check root domain records for ' + parsed.domain + '.';
-                    wwwNote.style.display = 'block';
-                }
-
-                const domain = parsed.domain;
-                const selector = selParsed.selector;
-
-                resultsWrap.style.display = 'block';
-                summaryDomain.textContent = domain;
-                summaryProvider.textContent = 'Querying public DNS-over-HTTPS resolvers…';
-                summaryCounts.textContent = '';
-                checksGrid.textContent = '';
-
-                try {
-                    const tasks = [
-                        dohQuery(domain, 'A', true),
-                        dohQuery(domain, 'AAAA', false),
-                        dohQuery(domain, 'MX', false),
-                        dohQuery(domain, 'NS', false),
-                        dohQuery(domain, 'TXT', false),
-                        dohQuery('_dmarc.' + domain, 'TXT', false),
-                        dohQuery(domain, 'DS', true),
-                        dohQuery(domain, 'CAA', false),
-                        selector ? dohQuery(selector + '._domainkey.' + domain, 'TXT', false) : Promise.resolve(null),
-                        checkHttpsHint(domain)
-                    ];
-
-                    const [aRes, aaaaRes, mxRes, nsRes, txtRes, dmarcRes, dsRes, caaRes, dkimRes, httpsItem] = await Promise.all(tasks);
-
-                    const providerUsed = aRes.provider;
-                    if (aRes.data && aRes.data.Status === 3) {
-                        summaryProvider.textContent = 'Resolver: ' + providerUsed + ' • NXDOMAIN (Domain not found)';
-                        renderCheckCard({
-                            title: 'Domain Resolution',
-                            status: 'fail',
-                            label: 'NXDOMAIN',
-                            summary: 'Public DNS reported that "' + domain + '" does not exist. Check spelling and domain registration status.',
-                            raw: 'DNS Status: 3 (NXDOMAIN)'
-                        });
-                        summaryCounts.appendChild(makeEl('span', 'pill st-fail', '1 Issue'));
-                        lastReportText = 'Domain: ' + domain + ' — NXDOMAIN (not found via ' + providerUsed + ').';
-                        return;
-                    }
-
-                    const aRecs = filterRecords(aRes.data, 'A');
-                    const aaaaRecs = filterRecords(aaaaRes.data, 'AAAA');
-                    const mxRecs = filterRecords(mxRes.data, 'MX');
-                    const nsRecs = filterRecords(nsRes.data, 'NS');
-                    const txtRecs = filterRecords(txtRes.data, 'TXT').map(cleanTxt);
-                    const dmarcTxt = filterRecords(dmarcRes.data, 'TXT').map(cleanTxt);
-                    const dsRecs = filterRecords(dsRes.data, 'DS');
-                    const caaRecs = filterRecords(caaRes.data, 'CAA');
-                    const dkimTxt = dkimRes ? filterRecords(dkimRes.data, 'TXT').map(cleanTxt) : [];
-
-                    const items = [
-                        evaluateSpf(txtRecs),
-                        evaluateDmarc(dmarcTxt),
-                        evaluateDkim(selector, dkimTxt),
-                        evaluateDnssec(dsRecs, aRes.data),
-                        {
-                            title: 'MX (Mail Exchange)',
-                            status: mxRecs.length ? 'ok' : 'warn',
-                            label: mxRecs.length ? mxRecs.length + ' Record(s)' : 'None Found',
-                            summary: mxRecs.length
-                                ? 'Mail servers configured for incoming business email.'
-                                : 'No MX records found — normal if this domain does not receive email.',
-                            raw: mxRecs.join('\n')
-                        },
-                        {
-                            title: 'NS (Nameservers)',
-                            status: nsRecs.length >= 2 ? 'ok' : 'warn',
-                            label: nsRecs.length + ' Found',
-                            summary: nsRecs.some((n) => /cloudflare\.com/i.test(n))
-                                ? 'Domain appears to use Cloudflare authoritative DNS.'
-                                : 'Verify at least two redundant nameservers are active at your registrar.',
-                            raw: nsRecs.join('\n')
-                        },
-                        {
-                            title: 'A / AAAA (Web IP)',
-                            status: (aRecs.length || aaaaRecs.length) ? 'ok' : 'warn',
-                            label: (aRecs.length + aaaaRecs.length) ? 'Resolved' : 'Empty',
-                            summary: (aRecs.length || aaaaRecs.length)
-                                ? 'IPv4 (' + aRecs.length + ') and IPv6 (' + aaaaRecs.length + ') address records found.'
-                                : 'No apex A/AAAA records found (site may live on www or another host).',
-                            raw: aRecs.concat(aaaaRecs).join('\n')
-                        },
-                        {
-                            title: 'CAA (Cert Authority)',
-                            status: caaRecs.length ? 'ok' : 'info',
-                            label: caaRecs.length ? 'Set' : 'Optional',
-                            summary: caaRecs.length
-                                ? 'CAA records restrict which Certificate Authorities can issue SSL certificates for this domain.'
-                                : 'No CAA record configured (optional hardening recommended for business domains).',
-                            raw: caaRecs.join('\n')
-                        },
-                        httpsItem
-                    ];
-
-                    let okC = 0, warnC = 0, failC = 0;
-                    items.forEach((it) => {
-                        if (it.status === 'ok') okC++;
-                        else if (it.status === 'warn') warnC++;
-                        else if (it.status === 'fail') failC++;
-                        renderCheckCard(it);
-                    });
-
-                    summaryProvider.textContent = 'Resolver: ' + providerUsed + ' • Checked ' + new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST';
-                    if (okC) summaryCounts.appendChild(makeEl('span', 'pill st-ok', okC + ' Pass'));
-                    if (warnC) summaryCounts.appendChild(makeEl('span', 'pill st-warn', warnC + ' Review'));
-                    if (failC) summaryCounts.appendChild(makeEl('span', 'pill st-fail', failC + ' Missing/Fail'));
-
-                    const lines = items.slice(0, 6).map((it) => '• ' + it.title + ': ' + it.label);
-                    lastReportText = 'Domain: ' + domain + ' (' + providerUsed + ')\n' + lines.join('\n');
-                } catch (_) {
-                    summaryProvider.textContent = 'Lookup could not be completed';
-                    showError('Public DNS-over-HTTPS request failed or timed out. Please retry in a moment.');
-                }
-            });
-
-            waSendBtn.addEventListener('click', () => {
-                const body = lastReportText || 'Public DNS lookup requested.';
-                const msg = 'Hi ROGBOLT CLOUD,\nI ran the public DNS & Email Security Checker on my authorized domain:\n' + body + '\n\nPlease share details about the Diagnostic Audit (₹4,999 fixed) covering HTTP headers, SSL expiry & speed.';
-                window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
-            });
-
-            if ('serviceWorker' in navigator) {
-                window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+        async function queryCloudflareDoH(name, type) {
+            const t0 = performance.now();
+            try {
+                const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`, {
+                    headers: { 'Accept': 'application/dns-json' }
+                });
+                const ms = Math.round(performance.now() - t0);
+                if (!res.ok) return { Answer: [], AD: false, ms, ok: false };
+                const j = await res.json();
+                return { Answer: j.Answer || [], AD: !!j.AD, ms, ok: true };
+            } catch (_) {
+                return { Answer: [], AD: false, ms: Math.round(performance.now() - t0), ok: false };
             }
-        })();
+        }
+
+        async function queryGoogleDoH(name, type) {
+            const t0 = performance.now();
+            try {
+                const res = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}`);
+                const ms = Math.round(performance.now() - t0);
+                if (!res.ok) return { Answer: [], AD: false, ms, ok: false };
+                const j = await res.json();
+                return { Answer: j.Answer || [], AD: !!j.AD, ms, ok: true };
+            } catch (_) {
+                return { Answer: [], AD: false, ms: Math.round(performance.now() - t0), ok: false };
+            }
+        }
+
+        async function smartDoH(name, type) {
+            const cf = await queryCloudflareDoH(name, type);
+            if (cf.ok) return cf;
+            return await queryGoogleDoH(name, type);
+        }
+
+        function countSpfLookups(spfStr) {
+            if (!spfStr) return 0;
+            const tokens = spfStr.toLowerCase().split(/\s+/);
+            let count = 0;
+            tokens.forEach(t => {
+                const clean = t.replace(/^[+\-~?]/, '');
+                if (clean.startsWith('include:') || clean === 'a' || clean.startsWith('a:') || clean.startsWith('a/') ||
+                    clean === 'mx' || clean.startsWith('mx:') || clean.startsWith('mx/') ||
+                    clean.startsWith('ptr') || clean.startsWith('exists:') || clean.startsWith('redirect=')) {
+                    count++;
+                }
+            });
+            return count;
+        }
+
+        function setLoader(pct, txt) {
+            document.getElementById('loaderFill').style.width = pct + '%';
+            document.getElementById('loaderPct').textContent = pct + '%';
+            document.getElementById('loaderMsg').textContent = txt;
+        }
+
+        async function runLiveDnsCheck(e) {
+            e.preventDefault();
+            showError('');
+
+            const domain = cleanDomain(document.getElementById('domainInput').value);
+            if (!domain) { showError('Please enter a valid domain name (e.g., rogbolt.com).'); return; }
+            if (!document.getElementById('authConfirm').checked) {
+                showError('Please tick the Domain Authorization Confirmation checkbox before running a live lookup.');
+                return;
+            }
+            const limitErr = checkRateLimit();
+            if (limitErr) { showError(limitErr); return; }
+
+            const selector = document.getElementById('dkimInput').value.trim().replace(/[^a-zA-Z0-9._-]/g, '');
+            const btn = document.getElementById('runBtn');
+            const loader = document.getElementById('scanLoader');
+            btn.disabled = true;
+            document.getElementById('resultsStage').style.display = 'none';
+            loader.style.display = 'block';
+            setLoader(20, `Benchmarking Cloudflare vs Google DoH for ${domain}...`);
+
+            // Simultaneous latency test on Cloudflare & Google DoH
+            const [cfA, ggA] = await Promise.all([
+                queryCloudflareDoH(domain, 'A'),
+                queryGoogleDoH(domain, 'A')
+            ]);
+
+            setLoader(55, 'Inspecting AAAA, NS, MX, CAA, SPF, DMARC & DNSSEC...');
+            const [aaaaRec, nsRec, mxRec, txtRec, dmarcRec, caaRec, dkimRec] = await Promise.all([
+                smartDoH(domain, 'AAAA'),
+                smartDoH(domain, 'NS'),
+                smartDoH(domain, 'MX'),
+                smartDoH(domain, 'TXT'),
+                smartDoH('_dmarc.' + domain, 'TXT'),
+                smartDoH(domain, 'CAA'),
+                selector ? smartDoH(`${selector}._domainkey.${domain}`, 'TXT') : Promise.resolve(null)
+            ]);
+
+            setLoader(100, 'Building visual security report...');
+
+            const aRec = cfA.ok ? cfA : ggA;
+            const records = {
+                A: aRec.Answer.map(x => x.data),
+                AAAA: aaaaRec.Answer.map(x => x.data),
+                NS: nsRec.Answer.map(x => x.data),
+                MX: mxRec.Answer.map(x => x.data),
+                CAA: caaRec.Answer.map(x => x.data),
+                TXT: txtRec.Answer.map(x => (x.data || '').replace(/^"|"$/g, '').replace(/"\s*"/g, '')),
+                DMARC: dmarcRec.Answer.map(x => (x.data || '').replace(/^"|"$/g, '').replace(/"\s*"/g, '')),
+                DKIM: dkimRec ? dkimRec.Answer.map(x => (x.data || '').replace(/^"|"$/g, '').replace(/"\s*"/g, '')) : []
+            };
+
+            const report = buildAnalysisModel({
+                domain,
+                selector,
+                isSample: false,
+                dnssec: !!(cfA.AD || ggA.AD),
+                cfMs: cfA.ms,
+                ggMs: ggA.ms,
+                records
+            });
+
+            setTimeout(() => {
+                loader.style.display = 'none';
+                btn.disabled = false;
+                renderDnsReport(report);
+            }, 250);
+        }
+
+        function runSampleDnsAudit() {
+            showError('');
+            document.getElementById('domainInput').value = 'sample-andaman-resort.in';
+            document.getElementById('dkimInput').value = 'google';
+
+            const report = buildAnalysisModel({
+                domain: 'sample-andaman-resort.in',
+                selector: 'google',
+                isSample: true,
+                dnssec: false,
+                cfMs: 36,
+                ggMs: 68,
+                records: {
+                    A: ['103.21.58.192'],
+                    AAAA: [],
+                    NS: ['ns1.sharedhosting.in.', 'ns2.sharedhosting.in.'],
+                    MX: ['1 aspmx.l.google.com.', '5 alt1.aspmx.l.google.com.'],
+                    CAA: [],
+                    TXT: [
+                        'v=spf1 include:_spf.google.com include:spf.protection.outlook.com include:servers.mcsv.net include:sendgrid.net include:zoho.com mx a ~all',
+                        'google-site-verification=sample12345'
+                    ],
+                    DMARC: [],
+                    DKIM: []
+                }
+            });
+            renderDnsReport(report);
+        }
+
+        function buildAnalysisModel({ domain, selector, isSample, dnssec, cfMs, ggMs, records }) {
+            const hasA = records.A.length > 0;
+            const hasAAAA = records.AAAA.length > 0;
+            const nsLower = records.NS.map(n => n.toLowerCase());
+            const onCloudflare = nsLower.some(n => n.includes('cloudflare'));
+            const hasMx = records.MX.length > 0;
+            const spf = records.TXT.find(t => t.toLowerCase().includes('v=spf1')) || '';
+            const spfStrict = /-all/i.test(spf);
+            const spfSoft = /~all/i.test(spf);
+            const spfLookups = countSpfLookups(spf);
+            const dmarc = records.DMARC.find(t => t.toLowerCase().includes('v=dmarc1')) || '';
+            const dmarcPolicy = /p=reject/i.test(dmarc) ? 'reject' : (/p=quarantine/i.test(dmarc) ? 'quarantine' : (/p=none/i.test(dmarc) ? 'none' : 'missing'));
+            const hasCaa = records.CAA.length > 0;
+            const hasDkim = records.DKIM.some(t => /v=dkim1|p=/i.test(t));
+
+            // Calculate Scores
+            let secScore = 10;
+            if (hasA) secScore += 10;
+            if (hasMx) secScore += 10;
+            if (spf) secScore += (spfStrict ? 20 : (spfSoft ? 16 : 10));
+            if (spfLookups > 10) secScore -= 10;
+            if (dmarcPolicy === 'reject') secScore += 25;
+            else if (dmarcPolicy === 'quarantine') secScore += 22;
+            else if (dmarcPolicy === 'none') secScore += 10;
+            if (dnssec) secScore += 10;
+            if (hasCaa) secScore += 5;
+            if (hasDkim) secScore += 10;
+            secScore = Math.max(0, Math.min(100, secScore));
+
+            let resilience = 20;
+            if (records.NS.length >= 2) resilience += 25;
+            if (onCloudflare) resilience += 20;
+            if (hasAAAA) resilience += 15;
+            if (dnssec) resilience += 15;
+            if (hasCaa) resilience += 5;
+            resilience = Math.min(100, resilience);
+
+            let grade = 'F', gradeColor = '#EF4444', gradeNote = 'High Spoofing & Spam Risk';
+            if (secScore >= 90 && (dmarcPolicy === 'reject' || dmarcPolicy === 'quarantine')) {
+                grade = 'A+'; gradeColor = '#10B981'; gradeNote = 'Enterprise Spoof Protection';
+            } else if (secScore >= 75) {
+                grade = 'A'; gradeColor = '#10B981'; gradeNote = 'Strong Authentication';
+            } else if (secScore >= 60) {
+                grade = 'B'; gradeColor = '#F59E0B'; gradeNote = 'Moderate — Tighten DMARC';
+            } else if (secScore >= 40) {
+                grade = 'C'; gradeColor = '#F59E0B'; gradeNote = 'Partial Protection Only';
+            } else {
+                grade = 'D'; gradeColor = '#EF4444'; gradeNote = 'Vulnerable to Impersonation';
+            }
+            if (!spf && dmarcPolicy === 'missing') { grade = 'F'; gradeColor = '#EF4444'; gradeNote = 'Unprotected Domain Email'; }
+
+            const mailProvider = records.MX.some(m => m.toLowerCase().includes('google')) ? 'Google Workspace'
+                : records.MX.some(m => m.toLowerCase().includes('zoho')) ? 'Zoho Mail'
+                : records.MX.some(m => m.toLowerCase().includes('outlook') || m.toLowerCase().includes('protection')) ? 'Microsoft 365'
+                : hasMx ? records.MX[0].split(' ').pop() : 'No MX Configured';
+
+            return {
+                domain, selector, isSample, dnssec, cfMs, ggMs, records,
+                hasA, hasAAAA, onCloudflare, hasMx, mailProvider,
+                spf, spfStrict, spfSoft, spfLookups,
+                dmarc, dmarcPolicy, hasCaa, hasDkim,
+                secScore, resilience, grade, gradeColor, gradeNote
+            };
+        }
+
+        function scoreColor(v) { return v >= 85 ? '#10B981' : (v >= 55 ? '#F59E0B' : '#EF4444'); }
+
+        function copyText(btn, text) {
+            navigator.clipboard?.writeText(text);
+            const orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => btn.textContent = orig, 1800);
+        }
+
+        function renderDnsReport(r) {
+            lastDnsReport = r;
+            const stage = document.getElementById('resultsStage');
+            stage.style.display = 'block';
+
+            const sb = document.getElementById('sampleBanner');
+            if (r.isSample) {
+                sb.style.display = 'block';
+                sb.innerHTML = '<strong>SAMPLE VISUAL AUDIT MODE:</strong> Showing how an unprotected business domain appears in the ROGBOLT DNS Lab. Enter your authorized domain above and tick the confirmation box to run a real-time lookup.';
+            } else {
+                sb.style.display = 'none';
+            }
+
+            document.getElementById('resDomain').textContent = r.domain;
+            document.getElementById('resTime').textContent = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }) + ' IST';
+
+            // 1. 3 Security Rings & Trust Grade Shield
+            const circ = 2 * Math.PI * 42;
+            const makeRing = (val, title, sub) => {
+                const col = scoreColor(val);
+                const off = circ - (val / 100) * circ;
+                return `
+                    <div class="ring-card">
+                        <div class="svg-ring-wrap">
+                            <svg class="svg-ring" viewBox="0 0 104 104">
+                                <circle class="ring-bg" cx="52" cy="52" r="42"></circle>
+                                <circle class="ring-arc" cx="52" cy="52" r="42" stroke="${col}"
+                                    stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"></circle>
+                            </svg>
+                            <div class="ring-center" style="color:${col};">${val}</div>
+                        </div>
+                        <div class="ring-label">${title}</div>
+                        <div class="ring-sub">${sub}</div>
+                    </div>`;
+            };
+
+            document.getElementById('ringsGrid').innerHTML =
+                makeRing(r.secScore, 'Overall Security Score', 'Out of 100 points') +
+                `<div class="ring-card">
+                    <div class="grade-shield" style="color:${r.gradeColor}; background:${r.gradeColor}18;">${r.grade}</div>
+                    <div class="ring-label">Email Trust Grade</div>
+                    <div class="ring-sub">${r.gradeNote}</div>
+                </div>` +
+                makeRing(r.resilience, 'DNS Resilience & Edge', r.onCloudflare ? 'Cloudflare Edge Active' : 'Standard Nameservers');
+
+            // 2. Interactive Email Journey Flow Map
+            const inboxState = (r.dmarcPolicy === 'reject' || r.dmarcPolicy === 'quarantine') && r.spf ? 'pass'
+                : (r.spf ? 'warn' : 'fail');
+            const journeyNodes = [
+                { step: '1. Origin', title: 'Domain A/AAAA', state: r.hasA ? 'pass' : 'fail', desc: r.hasA ? `${r.records.A[0]}${r.hasAAAA ? ' + IPv6' : ''}` : 'No IPv4 A record' },
+                { step: '2. Routing', title: 'Nameservers', state: r.onCloudflare ? 'pass' : (r.records.NS.length >= 2 ? 'warn' : 'fail'), desc: r.onCloudflare ? 'Cloudflare Edge CDN' : (r.records.NS[0] || 'Missing NS') },
+                { step: '3. Mail Host', title: 'MX Records', state: r.hasMx ? 'pass' : 'warn', desc: r.mailProvider },
+                { step: '4. Sender ID', title: 'SPF Policy', state: r.spf ? (r.spfLookups > 10 ? 'fail' : 'pass') : 'fail', desc: r.spf ? `${r.spfLookups}/10 lookups (${r.spfStrict ? '-all' : (r.spfSoft ? '~all' : 'weak')})` : 'Missing v=spf1' },
+                { step: '5. Signature', title: 'DKIM Key', state: r.hasDkim ? 'pass' : 'warn', desc: r.hasDkim ? `Verified (${r.selector})` : (r.selector ? `Not found for "${r.selector}"` : 'Enter selector to test') },
+                { step: '6. Gatekeeper', title: 'DMARC Policy', state: (r.dmarcPolicy === 'reject' || r.dmarcPolicy === 'quarantine') ? 'pass' : (r.dmarcPolicy === 'none' ? 'warn' : 'fail'), desc: r.dmarcPolicy === 'missing' ? 'No _dmarc record' : `Policy: p=${r.dmarcPolicy}` },
+                { step: '7. Outcome', title: 'Client Inbox', state: inboxState, desc: inboxState === 'pass' ? 'Verified Brand Mail' : (inboxState === 'warn' ? 'Spoofing Possible' : 'High Spam / Spoof Risk') }
+            ];
+            document.getElementById('journeyMap').innerHTML = journeyNodes.map(n => `
+                <div class="j-node ${n.state}">
+                    <div class="j-step-num">${n.state === 'pass' ? '✓ ' : (n.state === 'warn' ? '! ' : '✕ ')}${n.step}</div>
+                    <div class="j-title">${n.title}</div>
+                    <div class="j-desc">${escapeHtml(n.desc)}</div>
+                </div>`).join('');
+
+            // 3. Live Spoofing Simulation Mockup
+            const spoofSafe = r.dmarcPolicy === 'reject' || r.dmarcPolicy === 'quarantine';
+            document.getElementById('spoofMockup').innerHTML = `
+                <div class="inbox-topbar">
+                    <div class="inbox-dots"><span style="background:#EF4444;"></span><span style="background:#F59E0B;"></span><span style="background:#10B981;"></span></div>
+                    <span>Simulated Client Inbox Test</span>
+                </div>
+                <div class="inbox-body">
+                    ${spoofSafe ? `
+                        <div class="mail-alert-strip safe">
+                            &#128737; SPOOFED ATTACK BLOCKED (${r.dmarcPolicy.toUpperCase()}): Because <strong>${escapeHtml(r.domain)}</strong> enforces <code>p=${r.dmarcPolicy}</code>, forged emails sent from unauthorized servers are automatically ${r.dmarcPolicy === 'reject' ? 'rejected' : 'quarantined'}.
+                        </div>
+                        <div class="mail-header-line"><strong>Attacker Attempt:</strong> billing@${escapeHtml(r.domain)}</div>
+                        <div class="mail-header-line"><strong>DMARC Alignment:</strong> <span style="color:#34D399; font-weight:700;">ENFORCED (Protected)</span></div>
+                        <div class="mail-preview-box">Your clients receive only verified quotes and booking confirmations signed by your authorized mail servers.</div>
+                    ` : `
+                        <div class="mail-alert-strip danger">
+                            &#9888; SPOOFING RISK DETECTED: Without enforced DMARC (<code>p=quarantine</code> or <code>p=reject</code>), an attacker can send fake payment requests pretending to be <strong>bookings@${escapeHtml(r.domain)}</strong>!
+                        </div>
+                        <div class="mail-header-line"><strong>Forged From:</strong> bookings@${escapeHtml(r.domain)}</div>
+                        <div class="mail-header-line"><strong>Subject:</strong> Urgent: Updated Bank Account for Your Invoice</div>
+                        <div class="mail-preview-box">"Dear Guest, please transfer your advance payment to our new account..." — <em>Receivers may trust this email unless DMARC is locked down.</em></div>
+                    `}
+                </div>`;
+
+            // 4. Resolver Latency Bar Chart
+            const maxMs = Math.max(r.cfMs, r.ggMs, 100);
+            const cfPct = Math.min(100, Math.max(12, Math.round((r.cfMs / maxMs) * 100)));
+            const ggPct = Math.min(100, Math.max(12, Math.round((r.ggMs / maxMs) * 100)));
+            document.getElementById('latencyChart').innerHTML = `
+                <div class="bar-item">
+                    <div class="bar-head"><span>Cloudflare DoH (1.1.1.1)</span><span style="color:#00D2FF;">${r.cfMs} ms</span></div>
+                    <div class="bar-bg"><div class="bar-fg" style="width:${cfPct}%; background:linear-gradient(90deg,#0066FF,#00D2FF);"></div></div>
+                </div>
+                <div class="bar-item" style="margin-bottom:0;">
+                    <div class="bar-head"><span>Google Public DoH (8.8.8.8)</span><span style="color:#A78BFA;">${r.ggMs} ms</span></div>
+                    <div class="bar-bg"><div class="bar-fg" style="width:${ggPct}%; background:linear-gradient(90deg,#6366F1,#A78BFA);"></div></div>
+                </div>`;
+
+            // 5. SPF 10-Lookup Meter
+            document.getElementById('spfCountLabel').textContent = `${r.spfLookups} / 10 Lookups`;
+            document.getElementById('spfCountLabel').style.color = r.spfLookups > 10 ? '#EF4444' : (r.spfLookups >= 8 ? '#F59E0B' : '#10B981');
+            let segHtml = '';
+            for (let i = 1; i <= 10; i++) {
+                let cls = '';
+                if (i <= r.spfLookups) cls = r.spfLookups > 10 ? 'used-bad' : (r.spfLookups >= 8 ? 'used-warn' : 'used-ok');
+                segHtml += `<div class="spf-seg ${cls}"></div>`;
+            }
+            document.getElementById('spfSegments').innerHTML = segHtml;
+            document.getElementById('spfMeterNote').textContent = !r.spf
+                ? 'No SPF record found. Create one immediately to authorize your email provider.'
+                : (r.spfLookups > 10
+                    ? `CRITICAL: ${r.spfLookups} lookups exceeds RFC 7208 limit (10) — causes SPF PermError and delivery failures!`
+                    : (r.spfLookups >= 8 ? 'Approaching the 10-lookup limit. Flatten unused includes soon.' : 'Healthy lookup count within RFC 7208 limits.'));
+
+            // 6. 1-Click Copy-Paste DNS Fix Cards
+            const fixes = [];
+            if (r.dmarcPolicy === 'missing' || r.dmarcPolicy === 'none') {
+                const recVal = `v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@${r.domain}; adkim=r; aspf=r`;
+                fixes.push({
+                    badge: 'critical', label: r.dmarcPolicy === 'missing' ? 'Missing DMARC' : 'Upgrade DMARC',
+                    title: 'Add / Upgrade DMARC TXT Record',
+                    desc: 'Add this TXT record at host _dmarc to block spoofed emails (start with p=quarantine, then move to p=reject):',
+                    copyVal: recVal,
+                    display: `TXT  |  _dmarc.${r.domain}  |  ${recVal}`
+                });
+            }
+            if (!r.spf) {
+                const spfVal = 'v=spf1 include:_spf.google.com ~all';
+                fixes.push({
+                    badge: 'critical', label: 'Missing SPF',
+                    title: 'Add SPF TXT Record (Adjust for your mail host)',
+                    desc: 'Replace _spf.google.com with zoho.com or spf.protection.outlook.com if you use Zoho or Microsoft 365:',
+                    copyVal: spfVal,
+                    display: `TXT  |  @ (${r.domain})  |  ${spfVal}`
+                });
+            }
+            if (!r.hasCaa) {
+                const caaVal = '0 issue "letsencrypt.org"';
+                fixes.push({
+                    badge: 'recommend', label: 'SSL Hardening',
+                    title: 'Add CAA Record to Restrict SSL Certificate Issuers',
+                    desc: 'Prevents unauthorized certificate authorities from issuing SSL certificates for your domain:',
+                    copyVal: caaVal,
+                    display: `CAA  |  @ (${r.domain})  |  ${caaVal}`
+                });
+            }
+            if (!r.onCloudflare || !r.dnssec) {
+                fixes.push({
+                    badge: 'recommend', label: 'Edge & DNSSEC',
+                    title: 'Move DNS to Cloudflare Edge & Enable 1-Click DNSSEC',
+                    desc: 'Export your existing MX/TXT zone first, switch nameservers to Cloudflare, and enable DNSSEC + Universal TLS 1.3.',
+                    copyVal: `https://rogbolt.com/cloud-infrastructure/`,
+                    display: `Recommended: Zero-Downtime Cloudflare Migration via ROGBOLT CLOUD`
+                });
+            }
+            if (fixes.length === 0) {
+                fixes.push({
+                    badge: 'good', label: 'Hardened',
+                    title: 'Core DNS & Email Authentication Records Are Properly Configured',
+                    desc: 'Your domain has SPF, enforced DMARC, CAA, Cloudflare Edge, and DNSSEC enabled.',
+                    copyVal: r.domain,
+                    display: `Status: Verified A+ Baseline for ${r.domain}`
+                });
+            }
+
+            document.getElementById('fixCardsContainer').innerHTML = fixes.map((f, idx) => `
+                <div class="fix-card">
+                    <div class="fix-head">
+                        <strong style="font-size:0.88rem; color:#FFF;">${escapeHtml(f.title)}</strong>
+                        <span class="fix-badge ${f.badge}">${escapeHtml(f.label)}</span>
+                    </div>
+                    <p style="font-size:0.76rem; color:var(--text-muted); margin-bottom:8px;">${escapeHtml(f.desc)}</p>
+                    <div class="code-line">
+                        <span>${escapeHtml(f.display)}</span>
+                        <button type="button" class="copy-rec-btn" data-copy-idx="${idx}">Copy Value</button>
+                    </div>
+                </div>`).join('');
+
+            document.querySelectorAll('.copy-rec-btn').forEach(btn => {
+                btn.addEventListener('click', () => copyText(btn, fixes[parseInt(btn.dataset.copyIdx, 10)].copyVal));
+            });
+
+            // Raw Records Inspector
+            const rawSections = [
+                { name: 'A (IPv4 Addresses)', items: r.records.A },
+                { name: 'AAAA (IPv6 Addresses)', items: r.records.AAAA },
+                { name: 'NS (Nameservers)', items: r.records.NS },
+                { name: 'MX (Mail Exchange Servers)', items: r.records.MX },
+                { name: 'TXT (SPF & Domain Verification)', items: r.records.TXT },
+                { name: '_dmarc TXT (DMARC Policy)', items: r.records.DMARC },
+                { name: `DKIM TXT ${r.selector ? '(' + r.selector + '._domainkey)' : ''}`, items: r.records.DKIM },
+                { name: 'CAA (Certificate Authority Authorization)', items: r.records.CAA }
+            ];
+            document.getElementById('rawRecordsBox').innerHTML = rawSections.map((s, i) => `
+                <details class="raw-acc" ${i < 2 || s.name.includes('_dmarc') ? 'open' : ''}>
+                    <summary>
+                        <span>${escapeHtml(s.name)}</span>
+                        <span style="font-size:0.74rem; color:${s.items.length ? '#34D399' : '#94A3B8'};">${s.items.length} record(s)</span>
+                    </summary>
+                    <div class="raw-body">
+                        ${s.items.length ? s.items.map(v => `<div class="raw-row">${escapeHtml(v)}</div>`).join('') : '<span style="color:#64748B;">No public records returned.</span>'}
+                    </div>
+                </details>`).join('');
+
+            stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function downloadDnsPdf() {
+            if (!lastDnsReport) return;
+            if (!window.jspdf || !window.jspdf.jsPDF) { alert('PDF engine is still loading, please tap again.'); return; }
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const r = lastDnsReport;
+            const ref = 'RB-DNS-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+
+            doc.setFillColor(4, 9, 22); doc.rect(0, 0, 210, 38, 'F');
+            doc.setTextColor(0, 210, 255); doc.setFontSize(18); doc.setFont('helvetica', 'bold');
+            doc.text('ROGBOLT CLOUD — DNS & EMAIL SECURITY CERTIFICATE', 15, 17);
+            doc.setTextColor(248, 250, 252); doc.setFontSize(9); doc.setFont('helvetica', 'normal');
+            doc.text(`Domain: ${r.domain} | Ref: ${ref} | Date: ${new Date().toLocaleDateString('en-IN')} IST`, 15, 26);
+            doc.text('Verified via Cloudflare + Google DNS-over-HTTPS | https://rogbolt.com/dns-email-checker/', 15, 33);
+
+            let y = 50;
+            doc.setTextColor(15, 23, 42); doc.setFontSize(12); doc.setFont('helvetica', 'bold');
+            doc.text('1. Executive Security Grade', 15, y); y += 8;
+            doc.setFontSize(10); doc.setFont('helvetica', 'normal');
+            doc.text(`Trust Grade: ${r.grade} (${r.gradeNote})  |  Security Score: ${r.secScore}/100  |  DNS Resilience: ${r.resilience}/100`, 15, y);
+            y += 7;
+            doc.text(`Resolver Speed: Cloudflare DoH ${r.cfMs}ms vs Google DoH ${r.ggMs}ms  |  DNSSEC: ${r.dnssec ? 'Signed' : 'Unsigned'}`, 15, y);
+            y += 12;
+
+            doc.setFontSize(12); doc.setFont('helvetica', 'bold');
+            doc.text('2. Email Authentication Summary', 15, y); y += 8;
+            doc.setFontSize(9.5); doc.setFont('helvetica', 'normal');
+            doc.text(`• Mail Host (MX): ${r.mailProvider}`, 18, y); y += 6.5;
+            doc.text(`• SPF Policy: ${r.spf ? 'Present (' + r.spfLookups + '/10 lookups)' : 'MISSING'}`, 18, y); y += 6.5;
+            doc.text(`• DMARC Policy: ${r.dmarcPolicy.toUpperCase()}`, 18, y); y += 6.5;
+            doc.text(`• DKIM (${r.selector || 'not specified'}): ${r.hasDkim ? 'Verified' : 'Not verified'}`, 18, y); y += 6.5;
+            doc.text(`• Cloudflare Edge DNS: ${r.onCloudflare ? 'Active' : 'Not Detected'}`, 18, y); y += 12;
+
+            doc.setFontSize(12); doc.setFont('helvetica', 'bold');
+            doc.text('3. Recommended Action Plan', 15, y); y += 8;
+            doc.setFontSize(9.5); doc.setFont('helvetica', 'normal');
+            if (r.dmarcPolicy === 'missing' || r.dmarcPolicy === 'none') { doc.text('• Enforce DMARC (p=quarantine or p=reject) to stop email spoofing.', 18, y); y += 6.5; }
+            if (!r.spf) { doc.text('• Publish an SPF TXT record authorizing only legitimate mail servers.', 18, y); y += 6.5; }
+            if (r.spfLookups > 10) { doc.text('• Flatten SPF includes to stay under the 10-lookup RFC 7208 limit.', 18, y); y += 6.5; }
+            if (!r.onCloudflare) { doc.text('• Migrate DNS to Cloudflare Edge with DNSSEC & CAA records enabled.', 18, y); y += 6.5; }
+            if (r.secScore >= 90) { doc.text('• Domain meets ROGBOLT A+ DNS & email baseline standards.', 18, y); y += 6.5; }
+
+            y += 10;
+            doc.setDrawColor(0, 102, 255); doc.line(15, y, 195, y); y += 8;
+            doc.setFontSize(8.5); doc.setTextColor(71, 85, 105);
+            doc.text('ROGBOLT TECHNOLOGIES (OPC) PRIVATE LIMITED | Fixed-Price Hardening at https://rogbolt.com/', 15, y);
+            doc.save(`ROGBOLT-DNS-Audit-${r.domain}-${ref}.pdf`);
+        }
+
+        function sendDnsToWhatsApp() {
+            if (!lastDnsReport) return;
+            const r = lastDnsReport;
+            const msg = `Hi ROGBOLT CLOUD,\nI ran the DNS & Email Security Checker on ${r.domain}:\n• Trust Grade: ${r.grade} (${r.secScore}/100)\n• SPF: ${r.spf ? r.spfLookups + '/10 lookups' : 'Missing'}\n• DMARC: ${r.dmarcPolicy.toUpperCase()}\n• Cloudflare Edge: ${r.onCloudflare ? 'Active' : 'Not Detected'}\nPlease help me harden this domain with fixed pricing.`;
+            window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+        }
     </script>
     <script src="/assistant.js" defer></script>
 </body>
