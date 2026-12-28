@@ -242,9 +242,7 @@
         .signature-motto { font-size: 0.86rem; font-weight: 700; color: var(--cyan); margin-bottom: 18px; }
         .hero-cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 26px; }
 
-        /* ==============================================================
-           ULTRA-REALISTIC PAGESPEED + DNS VISUAL AUDIT ENGINE
-           ============================================================== */
+        /* Visual Audit Engine */
         .audit-engine-card {
             background: linear-gradient(160deg, rgba(10, 22, 48, 0.96), rgba(5, 11, 26, 0.98));
             border: 1px solid rgba(0, 210, 255, 0.45);
@@ -254,10 +252,7 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             margin-bottom: 28px;
         }
-        .audit-top-bar {
-            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-            margin-bottom: 14px;
-        }
+        .audit-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
         .audit-brand-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
         .audit-badge-live {
             background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
@@ -267,8 +262,7 @@
         .audit-input-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
         .audit-input-row input {
             flex: 1; min-width: 210px; padding: 13px 16px; border-radius: 12px;
-            border: 1px solid rgba(0, 210, 255, 0.36); background: #030914; color: #FFF;
-            font-size: 0.95rem; outline: none;
+            border: 1px solid rgba(0, 210, 255, 0.36); background: #030914; color: #FFF; font-size: 0.95rem; outline: none;
         }
         .audit-input-row input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.16); }
         .audit-analyze-btn {
@@ -285,7 +279,6 @@
         .dev-tab {
             background: transparent; border: none; color: var(--text-muted); padding: 7px 14px;
             border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-            transition: background 0.2s, color 0.2s;
         }
         .dev-tab.active { background: linear-gradient(90deg, rgba(0, 102, 255, 0.35), rgba(0, 210, 255, 0.28)); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.55); }
         .sample-btn {
@@ -294,7 +287,6 @@
         }
         .sample-btn:hover { background: rgba(245, 158, 11, 0.22); color: #FFF; }
 
-        /* Animated Scan Progress */
         .audit-loader {
             display: none; margin-top: 16px; padding: 18px; border-radius: 14px;
             background: rgba(3, 9, 20, 0.9); border: 1px dashed rgba(0, 210, 255, 0.4);
@@ -303,7 +295,6 @@
         .loader-fill { height: 100%; width: 12%; background: linear-gradient(90deg, var(--royal), var(--cyan), var(--emerald)); transition: width 0.5s ease; border-radius: 99px; }
         .loader-step-txt { font-size: 0.82rem; color: var(--cyan); font-weight: 700; }
 
-        /* Report Container */
         .audit-report { display: none; margin-top: 18px; }
         .report-meta-strip {
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
@@ -316,7 +307,6 @@
             color: #FDE68A; font-size: 0.8rem; line-height: 1.5;
         }
 
-        /* 4 PageSpeed Circular Donut Gauges */
         .gauges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 14px; margin-bottom: 14px; }
         .gauge-card {
             background: rgba(3, 9, 20, 0.88); border: 1px solid var(--border-soft); border-radius: 16px;
@@ -334,11 +324,7 @@
         .shape-sq { width: 9px; height: 9px; background: var(--amber); border-radius: 2px; display: inline-block; flex-shrink: 0; }
         .shape-cir { width: 9px; height: 9px; background: var(--emerald); border-radius: 50%; display: inline-block; flex-shrink: 0; }
 
-        /* Split Visual Area: Live Phone / Desktop Mockup + Core Web Vitals */
-        .visual-split {
-            display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start;
-            margin-bottom: 20px;
-        }
+        .visual-split { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; margin-bottom: 20px; }
         .visual-split.desktop-layout { grid-template-columns: 340px 1fr; }
         .device-bezel {
             background: #020611; border: 3px solid #263653; border-radius: 24px; padding: 10px 8px;
@@ -365,7 +351,6 @@
         .cwv-name { display: flex; align-items: center; gap: 9px; font-size: 0.86rem; font-weight: 600; color: #E2E8F0; }
         .cwv-val { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 
-        /* Loading Filmstrip */
         .filmstrip-box { background: rgba(3, 9, 20, 0.85); border: 1px solid var(--border-soft); border-radius: 14px; padding: 14px; margin-bottom: 20px; }
         .filmstrip-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-top: 10px; -webkit-overflow-scrolling: touch; }
         .film-frame {
@@ -377,7 +362,6 @@
         .filmstrip-strip.desktop-film .film-frame { flex: 0 0 122px; }
         .filmstrip-strip.desktop-film .film-frame img { height: 76px; }
 
-        /* Visual DNS & Email Security Pipeline Diagram */
         .pipeline-box { background: rgba(3, 9, 20, 0.88); border: 1px solid rgba(0, 210, 255, 0.28); border-radius: 16px; padding: 16px; margin-bottom: 20px; }
         .pipeline-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
         .pipe-node { background: rgba(11, 22, 44, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 11px; }
@@ -391,7 +375,6 @@
         .pipe-title { font-size: 0.84rem; font-weight: 800; color: #FFF; }
         .pipe-detail { font-size: 0.72rem; color: #CBD5E1; margin-top: 3px; word-break: break-word; }
 
-        /* Comparison Bar Chart */
         .chart-box { background: rgba(3, 9, 20, 0.88); border: 1px solid var(--border-soft); border-radius: 16px; padding: 16px; margin-bottom: 20px; }
         .bar-row { margin-top: 12px; }
         .bar-labels { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 5px; gap: 8px; }
@@ -399,7 +382,6 @@
         .bar-target-ghost { position: absolute; inset: 0; width: 95%; background: rgba(0, 210, 255, 0.14); border-right: 2px dashed var(--cyan); }
         .bar-actual { position: relative; height: 100%; border-radius: 99px; transition: width 0.8s ease; }
 
-        /* Expandable Insights & Diagnostics Accordions */
         .diag-group { margin-bottom: 16px; }
         .diag-item { background: rgba(3, 9, 20, 0.85); border: 1px solid var(--border-soft); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
         .diag-item summary {
@@ -417,7 +399,7 @@
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
         }
 
-        /* Standard Grids & Cards */
+        /* Grids & Cards */
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
         .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; text-align: left; margin-bottom: 24px; }
@@ -521,7 +503,7 @@
         .cs-step { background: rgba(4, 11, 24, 0.8); border-left: 3px solid var(--cyan); border-radius: 0 8px 8px 0; padding: 9px 12px; margin-bottom: 9px; font-size: 0.84rem; }
         .cs-step strong { display: block; font-size: 0.72rem; text-transform: uppercase; color: var(--cyan); margin-bottom: 2px; }
 
-        /* Mobile Bottom Navigation Dock */
+        /* Mobile Bottom Dock */
         .dot-dock {
             position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
             background: rgba(5, 12, 27, 0.96); border: 1px solid rgba(0, 210, 255, 0.38);
@@ -589,7 +571,7 @@
         </div>
     </header>
 
-    <!-- Clean Navigation Drawer -->
+    <!-- Navigation Drawer -->
     <div class="enterprise-drawer" id="enterpriseDrawer">
         <div>
             <div class="drawer-top">
@@ -619,7 +601,7 @@
     </div>
 
     <main>
-        <!-- PAGE 0: HERO + ULTRA-REALISTIC PAGESPEED & DNS VISUAL ANALYZER -->
+        <!-- PAGE 0: HERO + VISUAL AUDIT ENGINE -->
         <section class="view-section active" id="page-0">
             <div class="hero-box">
                 <div class="pioneer-crest">
@@ -632,7 +614,7 @@
                 </div>
 
                 <h1>Faster Websites.<br>Secure Cloud &amp; Direct Bookings.</h1>
-                <div class="hero-sub">Helping hotels, resorts &amp; businesses build sub-2s mobile sites, hardened DNS, and secure business email — with fixed pricing and 100% code ownership.</div>
+                <div class="hero-sub">Helping hotels, resorts &amp; businesses build fast mobile sites, hardened DNS, and secure business email — with fixed pricing and full code ownership.</div>
                 <div class="signature-motto">Anchored Like Rock. Engineered Like Lightning.</div>
 
                 <div class="hero-cta-row">
@@ -641,7 +623,7 @@
                     <a class="btn-secondary" href="/dns-email-checker/">Deep DNS &amp; Email Audit &rarr;</a>
                 </div>
 
-                <!-- ULTRA-REALISTIC PAGESPEED + DNS VISUAL AUDIT ENGINE -->
+                <!-- PAGESPEED + DNS VISUAL AUDIT ENGINE -->
                 <div class="audit-engine-card" id="visualAuditEngine">
                     <div class="audit-top-bar">
                         <div class="audit-brand-head">
@@ -664,17 +646,15 @@
                         <span style="font-size:0.74rem; color:var(--text-muted);">Checks Core Web Vitals, Live Screenshot, Filmstrip, SPF, DMARC &amp; DNSSEC</span>
                     </div>
 
-                    <!-- Multi-Step Progress Loader -->
                     <div class="audit-loader" id="auditLoader">
                         <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
                             <span class="loader-step-txt" id="loaderStepTxt">Initializing Cloudflare DoH lookup...</span>
                             <span id="loaderPct" style="color:#FFF; font-weight:800;">15%</span>
                         </div>
                         <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
-                        <div class="micro-note">Running real Google Lighthouse + live public DNS security checks. Typically takes 10–18 seconds.</div>
+                        <div class="micro-note">Running Google Lighthouse + live public DNS security checks. Typically takes ~10–20 seconds.</div>
                     </div>
 
-                    <!-- Full Visual Report Stage -->
                     <div class="audit-report" id="auditReport">
                         <div class="report-notice-banner" id="reportNotice"></div>
 
@@ -683,7 +663,6 @@
                             <div><strong>Mode:</strong> <span id="repStrategy">Mobile</span> &bull; <span id="repTimestamp">—</span></div>
                         </div>
 
-                        <!-- 4 Circular Donut Gauges -->
                         <div class="gauges-grid" id="gaugesGrid"></div>
 
                         <div class="score-legend">
@@ -692,7 +671,6 @@
                             <span class="leg-item"><span class="shape-cir"></span> 90–100 Excellent</span>
                         </div>
 
-                        <!-- Live Screenshot Mockup + Core Web Vitals Metrics -->
                         <div class="visual-split" id="visualSplit">
                             <div>
                                 <div class="device-bezel" id="deviceBezel">
@@ -710,14 +688,12 @@
                             </div>
                         </div>
 
-                        <!-- Loading Filmstrip -->
                         <div class="filmstrip-box" id="filmstripBox" style="display:none;">
                             <div class="cwv-title" style="margin-bottom:2px;">Visual Loading Timeline (Filmstrip)</div>
-                            <div style="font-size:0.74rem; color:var(--text-muted);">How quickly your visitor actually sees content render on screen:</div>
+                            <div style="font-size:0.74rem; color:var(--text-muted);">How quickly your visitor sees content render on screen:</div>
                             <div class="filmstrip-strip" id="filmstripStrip"></div>
                         </div>
 
-                        <!-- Visual DNS & Email Security Flow Diagram -->
                         <div class="pipeline-box">
                             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
                                 <div>
@@ -729,23 +705,20 @@
                             <div class="pipeline-flow" id="securityPipeline"></div>
                         </div>
 
-                        <!-- Benchmark Comparison Bar Chart -->
                         <div class="chart-box">
                             <div class="cwv-title" style="margin-bottom:4px;">Benchmark Chart: Your Website vs. ROGBOLT Standard (95+)</div>
                             <div id="benchmarkBars"></div>
                         </div>
 
-                        <!-- Expandable Insights & Diagnostics Accordions -->
                         <div class="diag-group">
                             <div class="cwv-title">Actionable Insights &amp; Diagnostics</div>
                             <div id="diagnosticsList"></div>
                         </div>
 
-                        <!-- Conversion CTA + PDF Export -->
                         <div class="audit-cta-banner">
                             <div>
-                                <strong style="color:#FFF; font-size:0.96rem; display:block;">Want ROGBOLT CLOUD to push your site to 90+ &amp; secure your email?</strong>
-                                <span style="font-size:0.8rem; color:#CBD5E1;">Fixed-price hardening starting at &#8377;4,999 &bull; 100% code &amp; domain ownership.</span>
+                                <strong style="color:#FFF; font-size:0.96rem; display:block;">Want ROGBOLT CLOUD to optimize your speed &amp; secure your email?</strong>
+                                <span style="font-size:0.8rem; color:#CBD5E1;">Fixed-price hardening starting at &#8377;4,999 &bull; Full code &amp; domain ownership.</span>
                             </div>
                             <div style="display:flex; flex-wrap:wrap; gap:8px;">
                                 <button type="button" class="btn-secondary" style="padding:9px 15px; font-size:0.8rem;" onclick="downloadAuditPdf()">&#128196; Download PDF Report</button>
@@ -761,7 +734,7 @@
                     <div class="pillar-box" onclick="switchPage(1)">
                         <div class="pillar-icon">&#128187;</div>
                         <h3>Websites &amp; Bookings <span class="status-badge status-now">Now</span></h3>
-                        <p>Fast mobile-first websites and direct resort/business booking flows with zero OTA lock-in.</p>
+                        <p>Fast mobile-first websites and direct resort/business booking flows with no OTA lock-in.</p>
                     </div>
                     <div class="pillar-box" onclick="switchPage(1)">
                         <div class="pillar-icon">&#9729;</div>
@@ -807,11 +780,11 @@
         <section class="view-section" id="page-1">
             <div class="section-header">
                 <h2>Fixed-Price Services &amp; Instant Quote</h2>
-                <p>Transparent fixed rates with zero hidden fees and 100% code &amp; domain ownership.</p>
+                <p>Transparent fixed rates with no hidden fees and full code &amp; domain ownership.</p>
             </div>
 
             <div class="sla-clarity-banner">
-                <strong>Support Clarity:</strong> Automated uptime alerts run 24/7 on managed plans. Human support &amp; the 4-hour local Severity-1 response target (Sri Vijaya Puram, active AMC) operate strictly <strong>9:00 AM – 9:00 PM IST</strong>. Prices are in INR (excl. GST if applicable).
+                <strong>Support Clarity:</strong> Automated uptime alerts run 24/7 on managed plans. Human support &amp; the 4-hour local Severity-1 response target (Sri Vijaya Puram, active AMC) operate <strong>9:00 AM – 9:00 PM IST</strong>. Prices are in INR (excl. GST if applicable).
             </div>
 
             <div class="pkg-grid">
@@ -853,7 +826,7 @@
                         <span class="pkg-tag" style="background:rgba(0,210,255,0.14); color:var(--cyan);">Starter &bull; Diagnostic</span>
                         <h3>Audit &amp; Hardening</h3>
                         <div class="pkg-price">&#8377; 4,999</div>
-                        <div class="pkg-recur">One-Time &bull; 100% Credited Toward Growth</div>
+                        <div class="pkg-recur">One-Time &bull; Credited Toward Growth Upgrade</div>
                         <ul class="pkg-list">
                             <li class="inc">Deep Speed, UX &amp; Mobile Audit</li>
                             <li class="inc">Cloudflare DNS &amp; SSL Review</li>
@@ -866,7 +839,6 @@
                 </div>
             </div>
 
-            <!-- 3 Core Divisions -->
             <div class="sub-divider">Service Divisions &amp; Dedicated Pages</div>
             <div class="grid-3">
                 <div class="panel-card">
@@ -876,7 +848,7 @@
                             <h3>Cloud &amp; Infrastructure</h3>
                             <ul class="capability-list">
                                 <li>Cloudflare DNS, CDN &amp; SSL</li>
-                                <li>Cloud Hosting &amp; Zero-Downtime Migration</li>
+                                <li>Cloud Hosting &amp; Safe Migration</li>
                                 <li>Automated Offsite Backups</li>
                             </ul>
                         </div>
@@ -913,7 +885,7 @@
                             <ul class="capability-list">
                                 <li>SPF / DKIM / DMARC Hardening</li>
                                 <li>WhatsApp / Web AI Assistant Setup</li>
-                                <li>Managed AMC (&#8377;4,500/mo or &#8377;45k/yr)</li>
+                                <li>Managed AMC (&#8377;4,500/mo or &#8377;45,000/yr)</li>
                             </ul>
                         </div>
                         <div>
@@ -924,10 +896,9 @@
                 </div>
             </div>
 
-            <!-- Official PDF Quote Builder -->
             <div class="quote-box">
                 <h3 style="color:var(--cyan); font-size:1.05rem;">&#129518; Fixed Module Quote Builder &amp; Official PDF Generator</h3>
-                <p class="micro-note">Select modules to calculate the exact fixed INR total and download an official PDF quotation:</p>
+                <p class="micro-note">Select modules to calculate the fixed INR total and download a PDF quotation:</p>
                 <div class="quote-options">
                     <label class="quote-option selected">
                         <input type="checkbox" checked value="4999" data-type="onetime" data-name="Diagnostic Speed & Security Audit (₹4,999)" onchange="updateQuoteBuilder()">
@@ -966,7 +937,6 @@
                 </div>
             </div>
 
-            <!-- OTA Savings Calculator -->
             <div class="calc-box">
                 <div class="calc-hero-strip">
                     <img src="pexels-resort.webp" alt="Island Resort Direct Booking Savings" loading="lazy">
@@ -1006,10 +976,10 @@
                 </div>
 
                 <div class="panel-card">
-                    <div class="card-media"><span class="card-tag-overlay">Reference Blueprint</span><img src="managed-it-noc.jpg" alt="Zero-Downtime DNS" loading="lazy"></div>
+                    <div class="card-media"><span class="card-tag-overlay">Reference Blueprint</span><img src="managed-it-noc.jpg" alt="DNS and Mail Cutover" loading="lazy"></div>
                     <div class="card-body">
                         <div>
-                            <h3>Zero-Downtime DNS &amp; Mail Cutover</h3>
+                            <h3>DNS &amp; Mail Cutover Protocol</h3>
                             <p>Standardized 4-step migration protocol preserving MX, SPF, DKIM, and DMARC records when moving domains to Cloudflare Edge.</p>
                         </div>
                         <button type="button" class="btn-secondary" style="width:100%; padding:8px; font-size:0.8rem;" onclick="openCaseStudy(1)">View 6-Step Breakdown &rarr;</button>
@@ -1021,7 +991,7 @@
                     <div class="card-body">
                         <div>
                             <h3>Direct Resort Booking &amp; AI FAQ</h3>
-                            <p>Working mobile blueprint pairing sub-2s room pages with direct UPI/WhatsApp inquiry flows to reduce OTA commissions.</p>
+                            <p>Working mobile blueprint pairing fast room pages with direct UPI/WhatsApp inquiry flows to reduce OTA commissions.</p>
                         </div>
                         <button type="button" class="btn-secondary" style="width:100%; padding:8px; font-size:0.8rem;" onclick="openCaseStudy(2)">View 6-Step Breakdown &rarr;</button>
                     </div>
@@ -1079,7 +1049,7 @@
                 </div>
                 <div class="trust-card">
                     <div>
-                        <h4 style="color:#FFF;">&#128220; Privacy &amp; Zero Trackers</h4>
+                        <h4 style="color:#FFF;">&#128220; Privacy &amp; Trackers</h4>
                         <ul class="trust-bullets"><li>No ad cookies or data resale</li><li>Live DNS runs directly via DoH</li><li>Static site with no hidden database</li></ul>
                     </div>
                     <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:0.76rem; align-self:flex-start;" onclick="openGovModal('privacy')">Read Policy &rarr;</button>
@@ -1094,7 +1064,7 @@
                 <div class="trust-card">
                     <div>
                         <h4 style="color:#FFF;">&#128196; IP Ownership &amp; Warranty</h4>
-                        <ul class="trust-bullets"><li>100% code &amp; domain ownership</li><li>90-day scope-covered defect warranty</li><li>Transparent milestone billing</li></ul>
+                        <ul class="trust-bullets"><li>Full code &amp; domain ownership</li><li>90-day scope-covered defect warranty</li><li>Transparent milestone billing</li></ul>
                     </div>
                     <button type="button" class="btn-secondary" style="padding:6px 12px; font-size:0.76rem; align-self:flex-start;" onclick="openGovModal('terms')">Read Policy &rarr;</button>
                 </div>
@@ -1176,7 +1146,7 @@
         </div>
     </div>
 
-    <!-- Clean Mobile Dock -->
+    <!-- Mobile Dock -->
     <nav class="dot-dock" aria-label="Mobile navigation">
         <button type="button" class="dock-btn active" onclick="switchPage(0)">Audit</button>
         <button type="button" class="dock-btn" onclick="switchPage(1)">Pricing</button>
@@ -1207,8 +1177,14 @@
     </footer>
 
     <script>
-        /* Optional: Paste free Google PageSpeed Insights API key to avoid public HTTP 429 rate limits */
-        const GOOGLE_PSI_API_KEY = '';
+        /* ==============================================================
+           CONFIG: Paste your Google PageSpeed API key below (Method 1)
+           Make sure Google Cloud Website restrictions include:
+             https://rogbolt.com/*
+             https://www.rogbolt.com/*
+           And API restrictions include ONLY: PageSpeed Insights API
+           ============================================================== */
+        const GOOGLE_PSI_API_KEY = 'AIzaSyCV60bHURrpH8D2kmrkWI6jYIYsv63NBSg';
 
         let currentIndex = 0;
         let currentStrategy = 'mobile';
@@ -1227,7 +1203,6 @@
             return `RB-${prefix}-${r}`;
         }
 
-        /* Navigation */
         function switchPage(index) {
             currentIndex = index;
             document.querySelectorAll('.view-section').forEach((s, i) => s.classList.toggle('active', i === index));
@@ -1244,9 +1219,6 @@
             if (e.key === 'Escape') { closeDrawer(); closeModal('govModal'); }
         });
 
-        /* ==============================================================
-           ULTRA-REALISTIC LIVE PAGESPEED + CLOUDFLARE DoH VISUAL ENGINE
-           ============================================================== */
         function setAuditStrategy(mode) {
             currentStrategy = mode;
             document.getElementById('tabMobile').classList.toggle('active', mode === 'mobile');
@@ -1374,15 +1346,23 @@
             let psiError = '';
             try {
                 let api = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(target.fullUrl)}&strategy=${currentStrategy}&category=performance&category=accessibility&category=best-practices&category=seo`;
-                if (GOOGLE_PSI_API_KEY) api += `&key=${encodeURIComponent(GOOGLE_PSI_API_KEY)}`;
+                const hasCustomKey = GOOGLE_PSI_API_KEY && GOOGLE_PSI_API_KEY !== 'PASTE_YOUR_API_KEY_HERE';
+                if (hasCustomKey) {
+                    api += `&key=${encodeURIComponent(GOOGLE_PSI_API_KEY.trim())}`;
+                }
 
                 const timer = setTimeout(() => setLoader(76, `Capturing live ${currentStrategy} viewport screenshot & loading filmstrip...`), 3500);
-                const res = await fetch(api);
+                const res = await fetch(api, { referrerPolicy: 'strict-origin-when-cross-origin' });
                 clearTimeout(timer);
+
                 if (res.ok) {
                     psiJson = await res.json();
+                } else if (res.status === 403) {
+                    psiError = 'Google PageSpeed rejected the API key (HTTP 403). Confirm Website restrictions include https://rogbolt.com/* and https://www.rogbolt.com/*, wait ~2–5 minutes after saving, and retry. Live DNS results are shown below.';
                 } else if (res.status === 429) {
-                    psiError = 'Google PageSpeed public quota is temporarily busy (HTTP 429). Your LIVE Cloudflare DNS & Email Security audit is displayed below.';
+                    psiError = 'Google PageSpeed quota is temporarily busy (HTTP 429). Your LIVE Cloudflare DNS & Email Security audit is displayed below.';
+                } else if (res.status === 400) {
+                    psiError = `Google PageSpeed could not analyze ${target.host} (HTTP 400 — verify the site is publicly reachable or check API key format). Live DNS results are shown below.`;
                 } else {
                     psiError = `Could not fetch Google PageSpeed for ${target.host} (HTTP ${res.status}). Live DNS & Email Security results are displayed below.`;
                 }
@@ -1422,7 +1402,7 @@
             const diagnostics = [];
             if (!dnsData.hasDmarc) diagnostics.push({ title: 'Missing DMARC Record (Email Spoofing Risk)', saving: 'High Security Risk', ok: false, desc: 'Without a DMARC TXT record, spammers can impersonate your business email and legitimate quotes may land in Spam.' });
             if (!dnsData.hasSpf) diagnostics.push({ title: 'Missing SPF Record', saving: 'Deliverability Risk', ok: false, desc: 'Add an SPF record specifying authorized mail servers (Google Workspace / Zoho) to protect inbox delivery.' });
-            if (!dnsData.onCloudflare) diagnostics.push({ title: 'No Cloudflare Edge CDN Detected', saving: 'Speed + WAF Opportunity', ok: false, desc: 'Routing DNS through Cloudflare Edge accelerates mobile load times in Andaman & globally while blocking bot attacks.' });
+            if (!dnsData.onCloudflare) diagnostics.push({ title: 'No Cloudflare Edge CDN Detected', saving: 'Speed + WAF Opportunity', ok: false, desc: 'Routing DNS through Cloudflare Edge helps speed up mobile loads in Andaman & globally while filtering bot traffic.' });
 
             if (audits) {
                 const checkKeys = ['render-blocking-resources', 'uses-optimized-images', 'modern-image-formats', 'unused-javascript', 'uses-long-cache-ttl', 'server-response-time', 'image-alt'];
@@ -1549,9 +1529,9 @@
                     { title: 'DNSSEC / CAA', state: 'fail', label: 'Unsigned', detail: 'No DNSSEC signature' }
                 ],
                 diagnostics: [
-                    { title: 'Improve image delivery (Convert heavy JPGs to WebP)', saving: isDesk ? 'Est savings of 3,180 KiB' : 'Est savings of 4,520 KiB', ok: false, desc: 'Large uncompressed resort banners cause slow LCP on mobile 4G networks. Converting to WebP cuts load time by 70%+.' },
-                    { title: 'Render-blocking scripts & stylesheets', saving: isDesk ? 'Est savings of 540 ms' : 'Est savings of 1,610 ms', ok: false, desc: 'Defer non-critical JavaScript and inline critical above-the-fold CSS so guests see booking buttons instantly.' },
-                    { title: 'Missing DMARC Policy on Business Domain', saving: 'High Security Risk', ok: false, desc: 'Configuring DMARC (p=quarantine/reject) with SPF & DKIM stops spoofing and protects reservation confirmations.' },
+                    { title: 'Improve image delivery (Convert heavy JPGs to WebP)', saving: isDesk ? 'Est savings of 3,180 KiB' : 'Est savings of 4,520 KiB', ok: false, desc: 'Large uncompressed resort banners cause slow LCP on mobile 4G networks. Converting to WebP cuts image payload substantially.' },
+                    { title: 'Render-blocking scripts & stylesheets', saving: isDesk ? 'Est savings of 540 ms' : 'Est savings of 1,610 ms', ok: false, desc: 'Defer non-critical JavaScript and inline critical above-the-fold CSS so guests see booking buttons quickly.' },
+                    { title: 'Missing DMARC Policy on Business Domain', saving: 'High Security Risk', ok: false, desc: 'Configuring DMARC (p=quarantine/reject) with SPF & DKIM helps stop spoofing and protects reservation confirmations.' },
                     { title: 'Use efficient Cloudflare Edge cache lifetimes', saving: 'Est savings of 1,129 KiB', ok: false, desc: 'Serving static assets via Cloudflare Edge lowers repeat-visit latency across Andaman & mainland India.' }
                 ]
             });
@@ -1729,7 +1709,7 @@
             y += 10;
             doc.setDrawColor(0, 102, 255); doc.line(15, y, 195, y); y += 8;
             doc.setFontSize(9); doc.setTextColor(71, 85, 105);
-            doc.text('Upgrade your site to 90+ speed & full SPF/DKIM/DMARC protection with fixed pricing at https://rogbolt.com/', 15, y);
+            doc.text('Upgrade your site speed & SPF/DKIM/DMARC protection with fixed pricing at https://rogbolt.com/', 15, y);
             doc.save(`ROGBOLT-Audit-${lastAuditState.host}-${ref}.pdf`);
         }
 
@@ -1741,9 +1721,6 @@
             window.open('https://wa.me/919547772348?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         }
 
-        /* ==============================================================
-           QUOTE BUILDER, PDF QUOTE, OTA CALCULATOR & BOOKING
-           ============================================================== */
         function updateQuoteBuilder() {
             let oneTime = 0, monthly = 0;
             document.querySelectorAll('.quote-option').forEach(label => {
@@ -1835,11 +1812,10 @@
             setTimeout(() => btn.textContent = 'Copy Email', 2000);
         }
 
-        /* Case Studies & Trust Modals */
         const caseStudies = [
             { title: 'Proof 01: ROGBOLT Edge PWA Architecture', body: "<div class='cs-step'><strong>1. Problem</strong>Heavy videos and bloated scripts stall mobile sites on 4G island networks.</div><div class='cs-step'><strong>2. Solution</strong>Zero-framework HTML/CSS/JS, WebP assets, live PageSpeed + Cloudflare DoH audit dashboard, PDF generator, and offline Service Worker.</div><div class='cs-step'><strong>3. Status</strong>Internal Engineering Benchmark running live on rogbolt.com.</div>" },
-            { title: 'Proof 02: Zero-Downtime DNS & Mail Cutover', body: "<div class='cs-step'><strong>1. Problem</strong>Unplanned nameserver changes break Google Workspace / Zoho business mail.</div><div class='cs-step'><strong>2. Solution</strong>Full zone export, DNS-only mail replication, TTL reduction, and post-cutover SPF/DKIM/DMARC alignment checks.</div><div class='cs-step'><strong>3. Status</strong>Standardized Reference Architecture.</div>" },
-            { title: 'Proof 03: Direct Resort Booking Blueprint', body: "<div class='cs-step'><strong>1. Problem</strong>Resorts lose 15%–25% margin to OTA commissions on repeat and mobile inquiries.</div><div class='cs-step'><strong>2. Solution</strong>Sub-2s room showcase paired with 3-step direct WhatsApp / UPI booking flow (~2% gateway fee only).</div><div class='cs-step'><strong>3. Status</strong>Customizable Proof of Concept.</div>" }
+            { title: 'Proof 02: DNS & Mail Cutover Protocol', body: "<div class='cs-step'><strong>1. Problem</strong>Unplanned nameserver changes break Google Workspace / Zoho business mail.</div><div class='cs-step'><strong>2. Solution</strong>Full zone export, DNS-only mail replication, TTL reduction, and post-cutover SPF/DKIM/DMARC alignment checks.</div><div class='cs-step'><strong>3. Status</strong>Standardized Reference Architecture.</div>" },
+            { title: 'Proof 03: Direct Resort Booking Blueprint', body: "<div class='cs-step'><strong>1. Problem</strong>Resorts lose 15%–25% margin to OTA commissions on repeat and mobile inquiries.</div><div class='cs-step'><strong>2. Solution</strong>Fast room showcase paired with 3-step direct WhatsApp / UPI booking flow (~2% gateway fee only).</div><div class='cs-step'><strong>3. Status</strong>Customizable Proof of Concept.</div>" }
         ];
         function openCaseStudy(i) {
             document.getElementById('govModalTitle').textContent = caseStudies[i].title;
@@ -1851,7 +1827,7 @@
             security: { title: 'Security & Access Control', body: '<p>We use temporary scoped IAM/collaborator roles instead of shared master passwords, enforce HTTPS/TLS 1.3, Cloudflare WAF, DNSSEC, and SPF/DKIM/DMARC authentication.</p>' },
             privacy: { title: 'Privacy Policy', body: '<p>No ad cookies or cross-site trackers. Live DNS audits run directly via Cloudflare DoH from your browser, and consultation forms route to WhatsApp only when you tap Send.</p>' },
             backup_sla: { title: 'Backup & SLA Policy', body: '<p>Automated uptime alerts run 24/7. Human emergency support under active AMC plans (₹4,500/mo or ₹45,000/yr) operates 9:00 AM – 9:00 PM IST with a 4-hour local Severity-1 response target in Sri Vijaya Puram.</p>' },
-            terms: { title: 'IP Ownership & Warranty', body: '<p>100% code and domain ownership transfers to the client upon milestone completion. Includes a 90-day scope-covered code defect warranty.</p>' }
+            terms: { title: 'IP Ownership & Warranty', body: '<p>Full code and domain ownership transfers to the client upon milestone completion. Includes a 90-day scope-covered code defect warranty.</p>' }
         };
         function openGovModal(k) {
             document.getElementById('govModalTitle').textContent = govPolicies[k].title;
@@ -1859,7 +1835,6 @@
             openModal('govModal');
         }
 
-        /* Offline Toast & PWA */
         window.addEventListener('online', () => document.getElementById('netToast').style.display = 'none');
         window.addEventListener('offline', () => document.getElementById('netToast').style.display = 'block');
         if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
