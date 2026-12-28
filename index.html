@@ -258,15 +258,13 @@
             display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
             margin-bottom: 14px;
         }
-        .audit-brand-head { display: flex; align-items: center; gap: 10px; }
+        .audit-brand-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
         .audit-badge-live {
             background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.45);
             color: #34D399; font-size: 0.68rem; font-weight: 800; padding: 3px 10px; border-radius: 50px;
             text-transform: uppercase; letter-spacing: 0.6px;
         }
-        .audit-input-row {
-            display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
-        }
+        .audit-input-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
         .audit-input-row input {
             flex: 1; min-width: 210px; padding: 13px 16px; border-radius: 12px;
             border: 1px solid rgba(0, 210, 255, 0.36); background: #030914; color: #FFF;
@@ -285,10 +283,11 @@
         }
         .device-tabs { display: inline-flex; background: #030914; border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 4px; }
         .dev-tab {
-            background: transparent; border: none; color: var(--text-muted); padding: 6px 14px;
+            background: transparent; border: none; color: var(--text-muted); padding: 7px 14px;
             border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+            transition: background 0.2s, color 0.2s;
         }
-        .dev-tab.active { background: rgba(0, 210, 255, 0.18); color: var(--cyan); }
+        .dev-tab.active { background: linear-gradient(90deg, rgba(0, 102, 255, 0.35), rgba(0, 210, 255, 0.28)); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(0, 210, 255, 0.55); }
         .sample-btn {
             background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4);
             color: #FBBF24; padding: 6px 12px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
@@ -318,10 +317,7 @@
         }
 
         /* 4 PageSpeed Circular Donut Gauges */
-        .gauges-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 14px;
-            margin-bottom: 14px;
-        }
+        .gauges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 14px; margin-bottom: 14px; }
         .gauge-card {
             background: rgba(3, 9, 20, 0.88); border: 1px solid var(--border-soft); border-radius: 16px;
             padding: 16px 10px; text-align: center; display: flex; flex-direction: column; align-items: center;
@@ -329,29 +325,25 @@
         .gauge-svg-wrap { position: relative; width: 92px; height: 92px; margin-bottom: 8px; }
         .gauge-svg { width: 92px; height: 92px; transform: rotate(-90deg); }
         .gauge-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 7; }
-        .gauge-arc { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1); }
-        .gauge-val {
-            position: absolute; inset: 0; display: grid; place-items: center;
-            font-size: 1.4rem; font-weight: 800;
-        }
+        .gauge-arc { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+        .gauge-val { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.4rem; font-weight: 800; }
         .gauge-title { font-size: 0.82rem; font-weight: 700; color: #E2E8F0; }
-        .score-legend {
-            display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
-            font-size: 0.74rem; color: var(--text-muted); margin-bottom: 20px;
-        }
+        .score-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 20px; }
         .leg-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-        .shape-tri { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid var(--rose); }
-        .shape-sq { width: 9px; height: 9px; background: var(--amber); border-radius: 2px; }
-        .shape-cir { width: 9px; height: 9px; background: var(--emerald); border-radius: 50%; }
+        .shape-tri { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid var(--rose); display: inline-block; flex-shrink: 0; }
+        .shape-sq { width: 9px; height: 9px; background: var(--amber); border-radius: 2px; display: inline-block; flex-shrink: 0; }
+        .shape-cir { width: 9px; height: 9px; background: var(--emerald); border-radius: 50%; display: inline-block; flex-shrink: 0; }
 
-        /* Split Visual Area: Live Phone Mockup + Core Web Vitals */
+        /* Split Visual Area: Live Phone / Desktop Mockup + Core Web Vitals */
         .visual-split {
             display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start;
             margin-bottom: 20px;
         }
+        .visual-split.desktop-layout { grid-template-columns: 340px 1fr; }
         .device-bezel {
             background: #020611; border: 3px solid #263653; border-radius: 24px; padding: 10px 8px;
             box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55); margin: 0 auto; width: 100%; max-width: 220px;
+            transition: max-width 0.3s ease, border-radius 0.3s ease;
         }
         .device-bezel.desktop-mode { max-width: 100%; border-radius: 12px; padding: 8px; }
         .bezel-notch { width: 54px; height: 5px; background: #1E293B; border-radius: 99px; margin: 0 auto 8px; }
@@ -363,9 +355,7 @@
         .bezel-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
         .bezel-caption { font-size: 0.68rem; color: var(--text-muted); text-align: center; margin-top: 6px; }
 
-        .cwv-panel {
-            background: rgba(3, 9, 20, 0.85); border: 1px solid var(--border-soft); border-radius: 16px; padding: 16px;
-        }
+        .cwv-panel { background: rgba(3, 9, 20, 0.85); border: 1px solid var(--border-soft); border-radius: 16px; padding: 16px; }
         .cwv-title { font-size: 0.74rem; font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
         .cwv-row {
             display: flex; justify-content: space-between; align-items: center; padding: 10px 0;
@@ -376,33 +366,21 @@
         .cwv-val { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 
         /* Loading Filmstrip */
-        .filmstrip-box {
-            background: rgba(3, 9, 20, 0.85); border: 1px solid var(--border-soft); border-radius: 14px;
-            padding: 14px; margin-bottom: 20px;
-        }
-        .filmstrip-strip {
-            display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-top: 10px;
-            -webkit-overflow-scrolling: touch;
-        }
+        .filmstrip-box { background: rgba(3, 9, 20, 0.85); border: 1px solid var(--border-soft); border-radius: 14px; padding: 14px; margin-bottom: 20px; }
+        .filmstrip-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-top: 10px; -webkit-overflow-scrolling: touch; }
         .film-frame {
             flex: 0 0 74px; text-align: center; background: #0B1528; border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 8px; overflow: hidden; padding-bottom: 4px;
         }
         .film-frame img { width: 100%; height: 112px; object-fit: cover; object-position: top; display: block; }
         .film-frame span { font-size: 0.65rem; color: var(--text-muted); font-weight: 700; }
+        .filmstrip-strip.desktop-film .film-frame { flex: 0 0 122px; }
+        .filmstrip-strip.desktop-film .film-frame img { height: 76px; }
 
         /* Visual DNS & Email Security Pipeline Diagram */
-        .pipeline-box {
-            background: rgba(3, 9, 20, 0.88); border: 1px solid rgba(0, 210, 255, 0.28);
-            border-radius: 16px; padding: 16px; margin-bottom: 20px;
-        }
-        .pipeline-flow {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px;
-        }
-        .pipe-node {
-            background: rgba(11, 22, 44, 0.9); border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px; padding: 11px; position: relative;
-        }
+        .pipeline-box { background: rgba(3, 9, 20, 0.88); border: 1px solid rgba(0, 210, 255, 0.28); border-radius: 16px; padding: 16px; margin-bottom: 20px; }
+        .pipeline-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+        .pipe-node { background: rgba(11, 22, 44, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 11px; }
         .pipe-node.pass { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.08); }
         .pipe-node.warn { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.08); }
         .pipe-node.fail { border-color: rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.08); }
@@ -413,23 +391,17 @@
         .pipe-title { font-size: 0.84rem; font-weight: 800; color: #FFF; }
         .pipe-detail { font-size: 0.72rem; color: #CBD5E1; margin-top: 3px; word-break: break-word; }
 
-        /* Comparison Bar Chart (Your Site vs ROGBOLT Target) */
-        .chart-box {
-            background: rgba(3, 9, 20, 0.88); border: 1px solid var(--border-soft);
-            border-radius: 16px; padding: 16px; margin-bottom: 20px;
-        }
+        /* Comparison Bar Chart */
+        .chart-box { background: rgba(3, 9, 20, 0.88); border: 1px solid var(--border-soft); border-radius: 16px; padding: 16px; margin-bottom: 20px; }
         .bar-row { margin-top: 12px; }
-        .bar-labels { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 5px; }
+        .bar-labels { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; margin-bottom: 5px; gap: 8px; }
         .bar-track { width: 100%; height: 10px; background: rgba(255, 255, 255, 0.07); border-radius: 99px; position: relative; overflow: hidden; }
         .bar-target-ghost { position: absolute; inset: 0; width: 95%; background: rgba(0, 210, 255, 0.14); border-right: 2px dashed var(--cyan); }
-        .bar-actual { position: relative; height: 100%; border-radius: 99px; transition: width 0.9s ease; }
+        .bar-actual { position: relative; height: 100%; border-radius: 99px; transition: width 0.8s ease; }
 
         /* Expandable Insights & Diagnostics Accordions */
         .diag-group { margin-bottom: 16px; }
-        .diag-item {
-            background: rgba(3, 9, 20, 0.85); border: 1px solid var(--border-soft);
-            border-radius: 10px; margin-bottom: 8px; overflow: hidden;
-        }
+        .diag-item { background: rgba(3, 9, 20, 0.85); border: 1px solid var(--border-soft); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
         .diag-item summary {
             padding: 12px 14px; cursor: pointer; font-size: 0.84rem; font-weight: 700;
             display: flex; justify-content: space-between; align-items: center; gap: 10px; list-style: none;
@@ -437,7 +409,7 @@
         .diag-item summary::-webkit-details-marker { display: none; }
         .diag-saving { font-size: 0.76rem; font-weight: 800; color: #FB7185; white-space: nowrap; }
         .diag-saving.ok { color: #34D399; }
-        .diag-body { padding: 0 14px 12px; font-size: 0.78rem; color: #CBD5E1; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 10px; line-height: 1.55; }
+        .diag-body { padding: 10px 14px 12px; font-size: 0.78rem; color: #CBD5E1; border-top: 1px solid rgba(255, 255, 255, 0.06); line-height: 1.55; }
 
         .audit-cta-banner {
             background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(16, 185, 129, 0.16));
@@ -449,10 +421,7 @@
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
         .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; text-align: left; margin-bottom: 24px; }
-        .pillar-box {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
-            cursor: pointer; transition: transform 0.2s, border-color 0.2s;
-        }
+        .pillar-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
         .pillar-box:hover { transform: translateY(-3px); border-color: var(--cyan); }
         .pillar-icon {
             width: 36px; height: 36px; border-radius: 10px; background: rgba(0, 210, 255, 0.12);
@@ -566,7 +535,7 @@
         .social-icon-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
         .social-circle {
             width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(0, 210, 255, 0.34); color: #E2E8F0; display: grid; place-items: center; text-decoration: none;
+            border: 1px solid rgba(0, 210, 255, 0.34); color: #E2E8F0; display: grid; place-items: center; text-decoration: none; font-size: 0.74rem; font-weight: 800;
         }
         .social-circle:hover { background: var(--cyan); color: #030A17; }
         footer { text-align: center; padding: 20px 18px 78px; color: var(--text-muted); font-size: 0.78rem; border-top: 1px solid var(--border-soft); display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -575,8 +544,8 @@
 
         #netToast { display: none; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #7C2D12; border: 1px solid #FDBA74; color: #FFEDD5; font-size: 0.75rem; font-weight: 700; padding: 6px 14px; border-radius: 50px; z-index: 150; }
 
-        @media (max-width: 720px) {
-            .visual-split { grid-template-columns: 1fr; }
+        @media (max-width: 760px) {
+            .visual-split, .visual-split.desktop-layout { grid-template-columns: 1fr; }
             .audit-engine-card { padding: 16px; }
         }
         @media (min-width: 900px) {
@@ -669,7 +638,7 @@
                 <div class="hero-cta-row">
                     <button class="btn-primary" onclick="document.getElementById('auditUrlInput').focus()">Run Free Visual Audit &darr;</button>
                     <button class="btn-secondary" onclick="switchPage(1)">View Fixed Packages</button>
-                    <button class="btn-secondary" onclick="switchPage(4)">Book 30-Min Call</button>
+                    <a class="btn-secondary" href="/dns-email-checker/">Deep DNS &amp; Email Audit &rarr;</a>
                 </div>
 
                 <!-- ULTRA-REALISTIC PAGESPEED + DNS VISUAL AUDIT ENGINE -->
@@ -724,7 +693,7 @@
                         </div>
 
                         <!-- Live Screenshot Mockup + Core Web Vitals Metrics -->
-                        <div class="visual-split">
+                        <div class="visual-split" id="visualSplit">
                             <div>
                                 <div class="device-bezel" id="deviceBezel">
                                     <div class="bezel-notch" id="bezelNotch"></div>
@@ -750,8 +719,13 @@
 
                         <!-- Visual DNS & Email Security Flow Diagram -->
                         <div class="pipeline-box">
-                            <div class="cwv-title" style="margin-bottom:2px;">Visual DNS &amp; Business Email Security Pipeline</div>
-                            <div style="font-size:0.75rem; color:var(--text-muted);">Live Cloudflare DoH verification from domain to client inbox:</div>
+                            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                                <div>
+                                    <div class="cwv-title" style="margin-bottom:2px;">Visual DNS &amp; Business Email Security Pipeline</div>
+                                    <div style="font-size:0.75rem; color:var(--text-muted);">Live Cloudflare DoH verification from domain to client inbox:</div>
+                                </div>
+                                <a href="/dns-email-checker/" style="font-size:0.76rem; color:var(--cyan); font-weight:700; text-decoration:none;">Open Full DNS Lab &rarr;</a>
+                            </div>
                             <div class="pipeline-flow" id="securityPipeline"></div>
                         </div>
 
@@ -1233,10 +1207,7 @@
     </footer>
 
     <script>
-        /* ==============================================================
-           OPTIONAL CONFIG: Paste your free Google PageSpeed Insights API Key
-           or Cloudflare Worker Proxy URL below to avoid public rate limits.
-           ============================================================== */
+        /* Optional: Paste free Google PageSpeed Insights API key to avoid public HTTP 429 rate limits */
         const GOOGLE_PSI_API_KEY = '';
 
         let currentIndex = 0;
@@ -1244,6 +1215,10 @@
         let lastAuditState = null;
         let deferredInstallPrompt = null;
         let selectedSlot = '10:00 AM';
+
+        function escapeHtml(str) {
+            return String(str ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
 
         function makeRefId(prefix) {
             const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1276,8 +1251,13 @@
             currentStrategy = mode;
             document.getElementById('tabMobile').classList.toggle('active', mode === 'mobile');
             document.getElementById('tabDesktop').classList.toggle('active', mode === 'desktop');
+
+            if (lastAuditState && lastAuditState.isSample) {
+                runSampleAudit();
+                return;
+            }
             const urlVal = document.getElementById('auditUrlInput').value.trim();
-            if (urlVal && lastAuditState && !lastAuditState.isSample) {
+            if (urlVal && lastAuditState) {
                 startLiveAudit();
             }
         }
@@ -1387,29 +1367,27 @@
             loader.style.display = 'block';
             setLoader(18, `Querying live Cloudflare DoH records for ${target.host}...`);
 
-            // 1. Live DNS & Email Security Check (Fast & Always Works)
             const dnsData = await runLiveDnsSecurityAudit(target.host);
             setLoader(48, `Running Google Lighthouse (${currentStrategy.toUpperCase()}) speed & UX audit...`);
 
-            // 2. Live Google PageSpeed Insights v5 API
             let psiJson = null;
             let psiError = '';
             try {
                 let api = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(target.fullUrl)}&strategy=${currentStrategy}&category=performance&category=accessibility&category=best-practices&category=seo`;
                 if (GOOGLE_PSI_API_KEY) api += `&key=${encodeURIComponent(GOOGLE_PSI_API_KEY)}`;
 
-                const timer = setTimeout(() => setLoader(76, 'Capturing live mobile viewport screenshot & loading filmstrip...'), 3500);
+                const timer = setTimeout(() => setLoader(76, `Capturing live ${currentStrategy} viewport screenshot & loading filmstrip...`), 3500);
                 const res = await fetch(api);
                 clearTimeout(timer);
                 if (res.ok) {
                     psiJson = await res.json();
                 } else if (res.status === 429) {
-                    psiError = 'Google PageSpeed public quota is busy right now (HTTP 429). Your LIVE Cloudflare DNS & Email Security audit is shown below — click "Preview Sample Report" to view the full visual demo, or add a free Google PSI API key.';
+                    psiError = 'Google PageSpeed public quota is temporarily busy (HTTP 429). Your LIVE Cloudflare DNS & Email Security audit is displayed below.';
                 } else {
-                    psiError = `Could not fetch Google PageSpeed for ${target.host} (HTTP ${res.status}). Live DNS & Email Security results are shown below.`;
+                    psiError = `Could not fetch Google PageSpeed for ${target.host} (HTTP ${res.status}). Live DNS & Email Security results are displayed below.`;
                 }
             } catch (_) {
-                psiError = 'Network/CORS blocked Google PageSpeed fetch. Your LIVE DNS & Email Security audit is shown below.';
+                psiError = 'Network blocked Google PageSpeed fetch. Your LIVE DNS & Email Security audit is displayed below.';
             }
 
             setLoader(100, 'Rendering visual report & charts...');
@@ -1442,7 +1420,7 @@
             const filmstrip = audits && audits['screenshot-thumbnails']?.details?.items ? audits['screenshot-thumbnails'].details.items : [];
 
             const diagnostics = [];
-            if (!dnsData.hasDmarc) diagnostics.push({ title: 'Missing DMARC Record (Email Spoofing Risk)', saving: 'High Security Risk', ok: false, desc: 'Without a DMARC TXT record, spammers can impersonate your business email and your legitimate quotes may land in Spam.' });
+            if (!dnsData.hasDmarc) diagnostics.push({ title: 'Missing DMARC Record (Email Spoofing Risk)', saving: 'High Security Risk', ok: false, desc: 'Without a DMARC TXT record, spammers can impersonate your business email and legitimate quotes may land in Spam.' });
             if (!dnsData.hasSpf) diagnostics.push({ title: 'Missing SPF Record', saving: 'Deliverability Risk', ok: false, desc: 'Add an SPF record specifying authorized mail servers (Google Workspace / Zoho) to protect inbox delivery.' });
             if (!dnsData.onCloudflare) diagnostics.push({ title: 'No Cloudflare Edge CDN Detected', saving: 'Speed + WAF Opportunity', ok: false, desc: 'Routing DNS through Cloudflare Edge accelerates mobile load times in Andaman & globally while blocking bot attacks.' });
 
@@ -1461,7 +1439,7 @@
                 });
             }
             if (diagnostics.length === 0) {
-                diagnostics.push({ title: 'Core DNS & Audited Checks Look Healthy', saving: 'Passed', ok: true, desc: 'Your primary checked parameters meet modern standards. Request a manual deep audit for server/application security.' });
+                diagnostics.push({ title: 'Core DNS & Audited Checks Look Healthy', saving: 'Passed', ok: true, desc: 'Primary checked parameters meet modern standards. Request a manual deep audit for server/application security.' });
             }
 
             setTimeout(() => {
@@ -1481,12 +1459,14 @@
                     dnsNodes: dnsData.nodes,
                     diagnostics
                 });
-            }, 350);
+            }, 300);
         }
 
         function runSampleAudit() {
+            const isDesk = currentStrategy === 'desktop';
             document.getElementById('auditUrlInput').value = 'sample-island-resort.in';
-            const sampleSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+
+            const mobileSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 420">
                     <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0C4A6E"/><stop offset="100%" stop-color="#040916"/></linearGradient></defs>
                     <rect width="240" height="420" fill="url(#g)"/>
@@ -1494,7 +1474,7 @@
                     <text x="16" y="26" fill="#38BDF8" font-family="sans-serif" font-size="12" font-weight="bold">ISLAND RESORT</text>
                     <rect x="16" y="64" width="208" height="110" rx="12" fill="#0369A1" opacity="0.65"/>
                     <text x="120" y="114" fill="#FFF" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">EXPERIENCE ANDAMAN</text>
-                    <text x="120" y="136" fill="#BAE6FD" font-family="sans-serif" font-size="9" text-anchor="middle">Heavy Unoptimized Banner (4.5 MB)</text>
+                    <text x="120" y="136" fill="#BAE6FD" font-family="sans-serif" font-size="9" text-anchor="middle">Heavy Mobile Banner (4.5 MB)</text>
                     <rect x="20" y="192" width="200" height="130" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.4"/>
                     <text x="34" y="218" fill="#94A3B8" font-family="sans-serif" font-size="9">CHECK IN / CHECK OUT</text>
                     <rect x="34" y="228" width="172" height="26" rx="6" fill="#1E293B"/>
@@ -1505,26 +1485,60 @@
                 </svg>
             `);
 
+            const desktopSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 225">
+                    <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0C4A6E"/><stop offset="100%" stop-color="#040916"/></linearGradient></defs>
+                    <rect width="360" height="225" fill="url(#dg)"/>
+                    <rect x="0" y="0" width="360" height="24" fill="#020617"/>
+                    <circle cx="14" cy="12" r="3.5" fill="#EF4444"/><circle cx="26" cy="12" r="3.5" fill="#F59E0B"/><circle cx="38" cy="12" r="3.5" fill="#10B981"/>
+                    <rect x="64" y="5" width="230" height="14" rx="4" fill="#0F172A"/>
+                    <text x="179" y="15" fill="#94A3B8" font-family="sans-serif" font-size="7.5" text-anchor="middle">https://sample-island-resort.in</text>
+                    <rect x="16" y="38" width="328" height="96" rx="10" fill="#0369A1" opacity="0.55"/>
+                    <text x="180" y="78" fill="#FFF" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">EXPERIENCE ANDAMAN</text>
+                    <text x="180" y="98" fill="#BAE6FD" font-family="sans-serif" font-size="9" text-anchor="middle">Desktop Viewport Preview (1366 x 768)</text>
+                    <rect x="28" y="148" width="304" height="54" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+                    <rect x="42" y="164" width="84" height="22" rx="5" fill="#1E293B"/>
+                    <rect x="134" y="164" width="84" height="22" rx="5" fill="#1E293B"/>
+                    <rect x="228" y="164" width="90" height="22" rx="6" fill="#00D2FF"/>
+                    <text x="273" y="178" fill="#040916" font-family="sans-serif" font-size="9" font-weight="bold" text-anchor="middle">BOOK DIRECT</text>
+                </svg>
+            `);
+
+            const activeSvg = isDesk ? desktopSvg : mobileSvg;
+
             renderVisualAudit({
                 url: 'https://sample-island-resort.in/',
                 host: 'sample-island-resort.in',
                 strategy: currentStrategy,
                 isSample: true,
-                notice: 'SAMPLE PREVIEW MODE: Demonstrating how ROGBOLT Visual Insights displays a typical unoptimized resort website. Enter your real domain above to run a live scan.',
-                scores: { performance: 37, seo: 85, bestPractices: 92, security: 45 },
-                metrics: [
+                notice: `SAMPLE PREVIEW (${isDesk ? 'DESKTOP' : 'MOBILE'}): Demonstrating ROGBOLT Visual Insights on a sample resort website. Switch between Mobile & Desktop tabs or enter your real domain above for a live scan.`,
+                scores: isDesk
+                    ? { performance: 68, seo: 89, bestPractices: 96, security: 45 }
+                    : { performance: 37, seo: 85, bestPractices: 92, security: 45 },
+                metrics: isDesk ? [
+                    { name: 'First Contentful Paint (FCP)', val: '0.9 s', score: 0.95 },
+                    { name: 'Largest Contentful Paint (LCP)', val: '3.4 s', score: 0.55 },
+                    { name: 'Total Blocking Time (TBT)', val: '120 ms', score: 0.9 },
+                    { name: 'Cumulative Layout Shift (CLS)', val: '0.142', score: 0.6 },
+                    { name: 'Speed Index', val: '2.8 s', score: 0.7 }
+                ] : [
                     { name: 'First Contentful Paint (FCP)', val: '2.3 s', score: 0.6 },
                     { name: 'Largest Contentful Paint (LCP)', val: '14.7 s', score: 0.1 },
                     { name: 'Total Blocking Time (TBT)', val: '400 ms', score: 0.55 },
                     { name: 'Cumulative Layout Shift (CLS)', val: '0.348', score: 0.2 },
                     { name: 'Speed Index', val: '10.1 s', score: 0.15 }
                 ],
-                screenshotData: sampleSvg,
-                filmstrip: [
-                    { timing: 1200, data: sampleSvg },
-                    { timing: 4500, data: sampleSvg },
-                    { timing: 8900, data: sampleSvg },
-                    { timing: 14700, data: sampleSvg }
+                screenshotData: activeSvg,
+                filmstrip: isDesk ? [
+                    { timing: 600, data: desktopSvg },
+                    { timing: 1400, data: desktopSvg },
+                    { timing: 2400, data: desktopSvg },
+                    { timing: 3400, data: desktopSvg }
+                ] : [
+                    { timing: 1200, data: mobileSvg },
+                    { timing: 4500, data: mobileSvg },
+                    { timing: 8900, data: mobileSvg },
+                    { timing: 14700, data: mobileSvg }
                 ],
                 dnsNodes: [
                     { title: 'Domain & IP', state: 'pass', label: 'Resolved', detail: 'Shared Origin IP' },
@@ -1535,8 +1549,8 @@
                     { title: 'DNSSEC / CAA', state: 'fail', label: 'Unsigned', detail: 'No DNSSEC signature' }
                 ],
                 diagnostics: [
-                    { title: 'Improve image delivery (Convert heavy JPGs to WebP)', saving: 'Est savings of 4,520 KiB', ok: false, desc: 'Large uncompressed resort banners cause 14.7s LCP on mobile 4G networks. Converting to WebP cuts load time by 70%+.' },
-                    { title: 'Render-blocking scripts & stylesheets', saving: 'Est savings of 1,610 ms', ok: false, desc: 'Defer non-critical JavaScript and inline critical above-the-fold CSS so guests see booking buttons instantly.' },
+                    { title: 'Improve image delivery (Convert heavy JPGs to WebP)', saving: isDesk ? 'Est savings of 3,180 KiB' : 'Est savings of 4,520 KiB', ok: false, desc: 'Large uncompressed resort banners cause slow LCP on mobile 4G networks. Converting to WebP cuts load time by 70%+.' },
+                    { title: 'Render-blocking scripts & stylesheets', saving: isDesk ? 'Est savings of 540 ms' : 'Est savings of 1,610 ms', ok: false, desc: 'Defer non-critical JavaScript and inline critical above-the-fold CSS so guests see booking buttons instantly.' },
                     { title: 'Missing DMARC Policy on Business Domain', saving: 'High Security Risk', ok: false, desc: 'Configuring DMARC (p=quarantine/reject) with SPF & DKIM stops spoofing and protects reservation confirmations.' },
                     { title: 'Use efficient Cloudflare Edge cache lifetimes', saving: 'Est savings of 1,129 KiB', ok: false, desc: 'Serving static assets via Cloudflare Edge lowers repeat-visit latency across Andaman & mainland India.' }
                 ]
@@ -1545,6 +1559,7 @@
 
         function renderVisualAudit(data) {
             lastAuditState = data;
+            const isDesk = data.strategy === 'desktop';
             const report = document.getElementById('auditReport');
             report.style.display = 'block';
 
@@ -1557,10 +1572,9 @@
             }
 
             document.getElementById('repUrl').textContent = data.url;
-            document.getElementById('repStrategy').textContent = data.strategy === 'mobile' ? 'Mobile (4G Emulated)' : 'Desktop';
+            document.getElementById('repStrategy').textContent = isDesk ? 'Desktop (Broadband)' : 'Mobile (4G Emulated)';
             document.getElementById('repTimestamp').textContent = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }) + ' IST';
 
-            // 1. Render 4 Circular SVG Donut Gauges
             const gaugeDefs = [
                 { label: 'Performance', val: data.scores.performance },
                 { label: 'Security & Email', val: data.scores.security },
@@ -1586,36 +1600,40 @@
                     </div>`;
             }).join('');
 
-            // 2. Device Frame + Live Screenshot
             const bezel = document.getElementById('deviceBezel');
             const notch = document.getElementById('bezelNotch');
-            bezel.classList.toggle('desktop-mode', data.strategy === 'desktop');
-            notch.style.display = data.strategy === 'desktop' ? 'none' : 'block';
+            const split = document.getElementById('visualSplit');
+            const strip = document.getElementById('filmstripStrip');
+            bezel.classList.toggle('desktop-mode', isDesk);
+            split.classList.toggle('desktop-layout', isDesk);
+            strip.classList.toggle('desktop-film', isDesk);
+            notch.style.display = isDesk ? 'none' : 'block';
+
             const shotBox = document.getElementById('liveScreenshotBox');
             if (data.screenshotData) {
-                shotBox.innerHTML = `<img src="${data.screenshotData}" alt="Captured preview of ${data.host}">`;
-                document.getElementById('bezelCaption').textContent = data.isSample ? 'Sample Mobile Viewport' : `Live ${data.strategy} capture`;
+                shotBox.innerHTML = `<img src="${data.screenshotData}" alt="Captured preview of ${escapeHtml(data.host)}">`;
+                document.getElementById('bezelCaption').textContent = data.isSample
+                    ? (isDesk ? 'Sample Desktop Viewport' : 'Sample Mobile Viewport')
+                    : `Live ${isDesk ? 'Desktop' : 'Mobile'} Capture`;
             } else {
-                shotBox.innerHTML = `<div style="padding:14px; text-align:center; font-size:0.76rem; color:#94A3B8;">Live DNS checked for <strong style="color:#FFF;">${data.host}</strong>.<br><br><a href="https://pagespeed.web.dev/analysis?url=${encodeURIComponent(data.url)}" target="_blank" rel="noopener" style="color:#00D2FF;">Open PageSpeed Preview &rarr;</a></div>`;
+                shotBox.innerHTML = `<div style="padding:14px; text-align:center; font-size:0.76rem; color:#94A3B8;">Live DNS checked for <strong style="color:#FFF;">${escapeHtml(data.host)}</strong>.<br><br><a href="https://pagespeed.web.dev/analysis?url=${encodeURIComponent(data.url)}" target="_blank" rel="noopener" style="color:#00D2FF;">Open PageSpeed Preview &rarr;</a></div>`;
                 document.getElementById('bezelCaption').textContent = 'DNS-Only Mode';
             }
 
-            // 3. Core Web Vitals Metrics
             document.getElementById('cwvList').innerHTML = data.metrics.map(m => {
                 const st = m.score >= 0.9 ? 'good' : (m.score >= 0.5 ? 'warn' : 'bad');
                 const col = st === 'good' ? '#10B981' : (st === 'warn' ? '#F59E0B' : '#EF4444');
                 return `
                     <div class="cwv-row">
-                        <div class="cwv-name">${shapeHtml(st)} <span>${m.name}</span></div>
-                        <div class="cwv-val" style="color:${col};">${m.val}</div>
+                        <div class="cwv-name">${shapeHtml(st)} <span>${escapeHtml(m.name)}</span></div>
+                        <div class="cwv-val" style="color:${col};">${escapeHtml(m.val)}</div>
                     </div>`;
             }).join('');
 
-            // 4. Filmstrip
             const filmBox = document.getElementById('filmstripBox');
             if (data.filmstrip && data.filmstrip.length > 0) {
                 filmBox.style.display = 'block';
-                document.getElementById('filmstripStrip').innerHTML = data.filmstrip.slice(0, 8).map(f => `
+                strip.innerHTML = data.filmstrip.slice(0, 8).map(f => `
                     <div class="film-frame">
                         <img src="${f.data}" alt="Frame at ${f.timing}ms">
                         <span>${(f.timing / 1000).toFixed(1)}s</span>
@@ -1624,17 +1642,15 @@
                 filmBox.style.display = 'none';
             }
 
-            // 5. Visual DNS & Email Security Pipeline
             document.getElementById('securityPipeline').innerHTML = data.dnsNodes.map(n => `
                 <div class="pipe-node ${n.state}">
-                    <div class="pipe-status">${n.state === 'pass' ? '✓ ' : (n.state === 'warn' ? '! ' : '✕ ')}${n.label}</div>
-                    <div class="pipe-title">${n.title}</div>
-                    <div class="pipe-detail">${n.detail}</div>
+                    <div class="pipe-status">${n.state === 'pass' ? '✓ ' : (n.state === 'warn' ? '! ' : '✕ ')}${escapeHtml(n.label)}</div>
+                    <div class="pipe-title">${escapeHtml(n.title)}</div>
+                    <div class="pipe-detail">${escapeHtml(n.detail)}</div>
                 </div>`).join('');
 
-            // 6. Benchmark Comparison Bar Chart
             const bars = [
-                { name: 'Speed & Core Web Vitals', val: data.scores.performance !== null ? data.scores.performance : 50 },
+                { name: `Speed & Core Web Vitals (${isDesk ? 'Desktop' : 'Mobile'})`, val: data.scores.performance !== null ? data.scores.performance : 50 },
                 { name: 'DNS & Business Email Security', val: data.scores.security },
                 { name: 'Search Engine Readiness (SEO)', val: data.scores.seo !== null ? data.scores.seo : 75 }
             ];
@@ -1643,7 +1659,7 @@
                 return `
                     <div class="bar-row">
                         <div class="bar-labels">
-                            <span style="color:#E2E8F0;">${b.name}</span>
+                            <span style="color:#E2E8F0;">${escapeHtml(b.name)}</span>
                             <span><strong style="color:${col};">${b.val}/100</strong> <span style="color:var(--text-muted); font-weight:500;">vs ROGBOLT 95+</span></span>
                         </div>
                         <div class="bar-track">
@@ -1653,20 +1669,17 @@
                     </div>`;
             }).join('');
 
-            // 7. Diagnostics Accordions
             document.getElementById('diagnosticsList').innerHTML = data.diagnostics.map((d, idx) => `
                 <details class="diag-item" ${idx === 0 ? 'open' : ''}>
                     <summary>
                         <span style="display:flex; align-items:center; gap:8px;">
                             ${d.ok ? '<span class="shape-cir"></span>' : '<span class="shape-tri"></span>'}
-                            <span>${d.title}</span>
+                            <span>${escapeHtml(d.title)}</span>
                         </span>
-                        <span class="diag-saving ${d.ok ? 'ok' : ''}">${d.saving}</span>
+                        <span class="diag-saving ${d.ok ? 'ok' : ''}">${escapeHtml(d.saving)}</span>
                     </summary>
-                    <div class="diag-body">${d.desc}</div>
+                    <div class="diag-body">${escapeHtml(d.desc)}</div>
                 </details>`).join('');
-
-            report.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
         function downloadAuditPdf() {
@@ -1690,11 +1703,9 @@
 
             let y = 48;
             doc.setTextColor(15, 23, 42);
-            doc.setFontSize(12);
-            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(12); doc.setFont('helvetica', 'bold');
             doc.text('1. Executive Score Summary', 15, y); y += 8;
-            doc.setFontSize(10);
-            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10); doc.setFont('helvetica', 'normal');
             doc.text(`Performance: ${lastAuditState.scores.performance ?? 'N/A'}/100  |  Security & Email: ${lastAuditState.scores.security}/100  |  SEO: ${lastAuditState.scores.seo ?? 'N/A'}/100`, 15, y);
             y += 12;
 
@@ -1713,10 +1724,7 @@
             doc.setFontSize(12); doc.setFont('helvetica', 'bold');
             doc.text('4. Priority Fixes Recommended by ROGBOLT CLOUD', 15, y); y += 8;
             doc.setFontSize(9.5); doc.setFont('helvetica', 'normal');
-            lastAuditState.diagnostics.slice(0, 6).forEach(d => {
-                doc.text(`• ${d.title} (${d.saving})`, 18, y);
-                y += 6.5;
-            });
+            lastAuditState.diagnostics.slice(0, 6).forEach(d => { doc.text(`• ${d.title} (${d.saving})`, 18, y); y += 6.5; });
 
             y += 10;
             doc.setDrawColor(0, 102, 255); doc.line(15, y, 195, y); y += 8;
