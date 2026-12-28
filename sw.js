@@ -1,91 +1,106 @@
-const CACHE_NAME = 'rogbolt-cloud-v12';
+const CACHE_NAME = 'rogbolt-cloud-v13';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/offline.html',
   '/manifest.json',
+  '/assistant.js',
   '/logo-icon.webp',
-  '/logo-full.webp',
-  '/assistant.js'
-];
-const SERVICE_PAGES = [
-  '/cloud-infrastructure/',
-  '/cloud-infrastructure/index.html',
-  '/website-development/',
-  '/website-development/index.html',
-  '/cybersecurity/',
-  '/cybersecurity/index.html',
-  '/cloud-cost-estimator/',
-  '/cloud-cost-estimator/index.html',
-  '/dns-email-checker/',
-  '/dns-email-checker/index.html',
-  '/status/',
-  '/status/index.html'
+  '/logo-full.webp'
 ];
 
+// Install: cache lightweight core files individually so one missing file won't break install
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS);
-      await Promise.allSettled(SERVICE_PAGES.map((url) => cache.add(url)));
-    })
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        CORE_ASSETS.map((url) =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
+// Activate: remove old versions (v10, v11, v12, etc.) immediately
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
+// Fetch: keep live API calls & Range/206 media untouched; network-first for HTML/JS
 self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
+  const { request } = event;
 
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (request.method !== 'GET') return;
 
-  // Skip Range requests and video files (HTTP 206 cannot be stored via cache.put)
-  if (
-    req.headers.has('range') ||
-    req.destination === 'video' ||
-    url.pathname.endsWith('.mp4')
-  ) {
+  // Skip Range requests (media streaming safety)
+  if (request.headers.has('range')) return;
+
+  let reqUrl;
+  try {
+    reqUrl = new URL(request.url);
+  } catch (_) {
     return;
   }
 
+  // Never cache cross-origin calls (Google PageSpeed API, Cloudflare DoH, Google DoH, jsPDF CDN, WhatsApp)
+  if (reqUrl.origin !== self.location.origin) return;
+
+  // Page navigations: Network-first with offline fallback
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => null);
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match(request).then((cached) => cached || caches.match('/offline.html'))
+        )
+    );
+    return;
+  }
+
+  // Images / WebP / Icons: Cache-first with background refresh
+  if (/\.(webp|png|jpg|jpeg|svg|ico)$/i.test(reqUrl.pathname)) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const networkFetch = fetch(request)
+          .then((response) => {
+            if (response && response.status === 200) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => null);
+            }
+            return response;
+          })
+          .catch(() => cached);
+        return cached || networkFetch;
+      })
+    );
+    return;
+  }
+
+  // HTML, JS, JSON, CSS: Network-first so updates show immediately
   event.respondWith(
-    fetch(req)
+    fetch(request)
       .then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const clone = response.clone();
-          caches.open(CACHE_NAME)
-            .then((cache) => cache.put(req, clone))
-            .catch(() => {});
+        if (response && response.status === 200) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => null);
         }
         return response;
       })
-      .catch(async () => {
-        const cached = await caches.match(req, { ignoreSearch: true });
-        if (cached) return cached;
-
-        if (req.mode === 'navigate') {
-          const altPath = url.pathname.endsWith('/')
-            ? url.pathname + 'index.html'
-            : url.pathname + '/index.html';
-          const altCached = await caches.match(altPath, { ignoreSearch: true });
-          if (altCached) return altCached;
-
-          const offlinePage = await caches.match('/offline.html');
-          if (offlinePage) return offlinePage;
-        }
-        return new Response('Offline', { status: 503, statusText: 'Offline' });
-      })
+      .catch(() => caches.match(request))
   );
 });
